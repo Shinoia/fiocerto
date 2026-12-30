@@ -1,13 +1,13 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://shinoia.github.io/fiocerto/';BASE='/fiocerto/';VS,VP='0003','0002';NOME='Fio Certo'
-TIT='Fio Certo: orçamento de instalação elétrica'
+SITE='https://shinoia.github.io/fiocerto/';BASE='/fiocerto/';VS,VP='0004','0003';NOME='Qual Fio?'
+TIT='Qual Fio? Orçamento de instalação elétrica'
 DES='Descreva a instalação e receba a lista de material, com bitola, disjuntor e preço médio pesquisado no Google. Grátis para eletricistas.'
 def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
     og='' if not indexa else f'''<meta property="og:type" content="website"><meta property="og:site_name" content="{NOME}"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}{raiz and arq.replace('index.html','')}">
-<meta property="og:image" content="{SITE}og-fio-certo.png"><meta property="og:image:secure_url" content="{SITE}og-fio-certo.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{TIT}">
+<meta property="og:image" content="{SITE}og-qual-fio.png"><meta property="og:image:secure_url" content="{SITE}og-qual-fio.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{TIT}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{SITE}{raiz and arq.replace('index.html','')}">
 '''
@@ -94,7 +94,7 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 </div></section>''',('calculo.js','leitor.js','app.js'))
 ver=lambda i:f'<label class="ver"><input type="checkbox" data-ver="{i}"> Mostrar senha</label>'
 inp=lambda i,l,x='':f'<div><label for="{i}">{l}</label><input id="{i}" {x}></div>'
-pag('conta/index.html','Minha conta no Fio Certo','Entre para guardar seus orçamentos de instalação elétrica.',f'''<div class="meio sec"><h1>Minha conta</h1>
+pag('conta/index.html','Minha conta no Qual Fio','Entre para guardar seus orçamentos de instalação elétrica.',f'''<div class="meio sec"><h1>Minha conta</h1>
 <div id="fora"><p>A conta é grátis. Com ela você guarda os orçamentos e pesquisa mais preços por dia.</p>
 <form id="fent" class="form"><h2>Entrar</h2>{inp('u1','Usuário','autocomplete="username" autocapitalize="none" required')}{inp('s1','Senha','type="password" autocomplete="current-password" required')}{ver('s1')}<button class="botao">Entrar</button></form>
 <form id="fcri" class="form" hidden><h2>Criar conta</h2>{inp('c1','Nome','autocomplete="name" maxlength="60" required')}{inp('c2','Usuário, sem espaço','autocomplete="username" autocapitalize="none" maxlength="20" required')}{inp('c3','E-mail','type="email" autocomplete="email" required')}{inp('c4','Celular com DDD (se quiser)','type="tel" autocomplete="tel-national"')}{inp('c5','Senha, 6 ou mais','type="password" autocomplete="new-password" minlength="6" required')}{ver('c5')}<label class="ver"><input type="checkbox" id="c6" required><span>Li <a href="../como-funciona/#dados">como usamos os dados</a></span></label><button class="botao">Criar conta</button></form>
@@ -104,8 +104,8 @@ pag('conta/index.html','Minha conta no Fio Certo','Entre para guardar seus orça
 <div id="dentro" hidden><p id="ola"></p><div class="acoes"><a class="botao" href="../">Fazer orçamento</a><a class="botao claro" id="ladm" href="../admin/" hidden>Administração</a><button type="button" class="botao claro" id="sai">Sair</button></div>
 <h2 style="margin-top:30px">Orçamentos guardados</h2><ul class="circ" id="orcs"></ul>
 <h2 style="margin-top:36px">Trocar senha</h2><form id="ftro" class="form">{inp('t1','Senha atual','type="password" autocomplete="current-password" required')}{inp('t2','Senha nova','type="password" autocomplete="new-password" minlength="6" required')}{ver('t1 t2')}<button class="botao">Trocar senha</button><p class="msg" id="mtro" role="status"></p></form></div></div>''',('conta/conta.js',),'../',False)
-pag('admin/index.html','Administração do Fio Certo','Acesso restrito.','<div class="meio sec"><h1>Administração</h1><div id="painel"><p>Abrindo…</p></div></div>',('admin/admin.js',),'../',False)
-pag('como-funciona/index.html','Como o Fio Certo calcula o orçamento','De onde vêm as bitolas, os disjuntores e os preços, e o que você precisa conferir.','''<div class="meio sec texto"><h1>Como funciona</h1>
+pag('admin/index.html','Administração do Qual Fio','Acesso restrito.','<div class="meio sec"><h1>Administração</h1><div id="painel"><p>Abrindo…</p></div></div>',('admin/admin.js',),'../',False)
+pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde vêm as bitolas, os disjuntores e os preços, e o que você precisa conferir.','''<div class="meio sec texto"><h1>Como funciona</h1>
 <h2>Cabo e disjuntor</h2>
 <p>O site soma a carga do circuito, acha a corrente e escolhe o primeiro disjuntor que aguenta. Depois procura o cabo mais fino que atende a três regras:</p>
 <ul><li>bitola mínima de 1,5 mm² para luz e 2,5 mm² para tomadas e equipamentos;</li><li>o cabo suporta pelo menos a corrente do disjuntor;</li><li>a queda de tensão no circuito fica em até 4%.</li></ul>
@@ -122,7 +122,7 @@ pag('como-funciona/index.html','Como o Fio Certo calcula o orçamento','De onde 
 <p>O texto da descrição é lido no seu aparelho. Só quando sobra algo sem entender ele vai para uma inteligência artificial (Gemini, do Google). Ele não fica guardado na nossa planilha. Não escreva nome, endereço nem documento do cliente nele. Para apagar sua conta, use o contato abaixo.</p>
 <h2 id="contato">Contato</h2>
 <form id="fcont" class="form"><div><label for="cnome">Nome</label><input id="cnome" autocomplete="name" maxlength="80" required></div><div><label for="cmail">E-mail</label><input id="cmail" type="email" autocomplete="email" maxlength="80" required></div><div><label for="cmsg">Mensagem</label><textarea id="cmsg" rows="5" maxlength="2000" required></textarea></div><div class="pote" aria-hidden="true"><label for="csite">Não preencha</label><input id="csite" tabindex="-1" autocomplete="off"></div><button class="botao">Enviar</button><p class="msg" id="mcont" role="status"></p></form></div>''',(),'../')
-pag('404.html','Página não encontrada no Fio Certo','Página não encontrada','<div class="meio sec"><h1>Esta página não existe</h1><p>O endereço pode ter mudado. Volte ao início e faça seu orçamento.</p><p><a class="botao" href="./">Ir para o início</a></p></div>',(),'',False,f'<base href="{BASE}">')
+pag('404.html','Página não encontrada no Qual Fio','Página não encontrada','<div class="meio sec"><h1>Esta página não existe</h1><p>O endereço pode ter mudado. Volte ao início e faça seu orçamento.</p><p><a class="botao" href="./">Ir para o início</a></p></div>',(),'',False,f'<base href="{BASE}">')
 s=open('404.html').read().replace('href="#conteudo"',f'href="{BASE}404.html#conteudo"');open('404.html','w').write(s)
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: {BASE}admin/\nSitemap: {SITE}sitemap.xml\n')
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in('','como-funciona/'))+'</urlset>\n')

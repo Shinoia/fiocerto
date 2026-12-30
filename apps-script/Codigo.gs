@@ -1,15 +1,15 @@
 /**
- * FIO CERTO: orçamento de instalação elétrica.
+ * QUAL FIO?: orçamento de instalação elétrica.
  * Em EXECUTAR só aparece a função "executar". doGet e doPost são exigidas pelo Google: não rode.
  * Propriedades do script (Configurações do projeto):
  *   SERPER_KEY  pesquisa de preços no Google Shopping (serper.dev)
  *   GEMINI_KEY  entende a descrição escrita ou falada
  *   RESEND_KEY  envio de e-mail (sem ela, sai pela conta Google dona da planilha)
  */
-const VERSAO_PLANILHA = '0002';
-const NOME = 'Fio Certo';
+const VERSAO_PLANILHA = '0003';
+const NOME = 'Qual Fio?';
 const SITE = 'https://shinoia.github.io/fiocerto/';
-const REMETENTE = 'Fio Certo <fiocerto@estudaevai.com.br>';
+const REMETENTE = 'Qual Fio <qualfio@estudaevai.com.br>';
 const CONTATO_EMAIL = 'contato@estudaevai.com.br';
 const LINHA_USUARIOS = 21; // contas criadas no site ficam abaixo da linha 20
 const CAB = {
@@ -266,7 +266,7 @@ function esqueci_(ss, d) {
   const u = acha_(ss, nick);
   if (u && u.perfil === 'USER' && !u.bloqueado && u.email === email) {
     const nova = senhaSorteada_();
-    mandaEmail_(email, NOME + ': sua senha nova', 'Olá, ' + u.nome + '!\n\nVocê pediu uma senha nova no ' + NOME + '.\n\nUsuário: ' + u.nick + '\nSenha nova: ' + nova + '\n\nEntre em ' + SITE + 'conta/ com ela e depois troque por uma sua.\n\nNão foi você? A senha nova só chegou neste e-mail.');
+    mandaEmail_(email, NOME + ' sua senha nova', 'Olá, ' + u.nome + '!\n\nVocê pediu uma senha nova no ' + NOME + '.\n\nUsuário: ' + u.nick + '\nSenha nova: ' + nova + '\n\nEntre em ' + SITE + 'conta/ com ela e depois troque por uma sua.\n\nNão foi você? A senha nova só chegou neste e-mail.');
     u.sh.getRange(u.linha, 2).setNumberFormat('@').setValue(fecha_(nova));
   }
   return { ok: true };
@@ -313,7 +313,7 @@ function contato_(ss, d) {
   c.put('contatos', String(n + 1), 3600);
   const sh = aba_(ss, 'CONTATO'); sh.insertRowBefore(2);
   escreve_(sh, 2, [agora_(), nome, email, nick, msg]);
-  try { mandaEmail_(CONTATO_EMAIL, NOME + ': mensagem de ' + nome, 'Nome: ' + nome + '\nE-mail: ' + email + '\nUsuário: ' + (nick || 'sem conta') + '\n\n' + msg, email); } catch (e) { console.warn('aviso: ' + e.message); }
+  try { mandaEmail_(CONTATO_EMAIL, NOME + ' mensagem de ' + nome, 'Nome: ' + nome + '\nE-mail: ' + email + '\nUsuário: ' + (nick || 'sem conta') + '\n\n' + msg, email); } catch (e) { console.warn('aviso: ' + e.message); }
   return { ok: true };
 }
 /** Sai pelo Resend. Sem a chave, sai pela conta Google dona da planilha. */
