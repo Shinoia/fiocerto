@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://shinoia.github.io/fiocerto/';BASE='/fiocerto/';VS,VP='0006','0005';NOME='Qual Fio?'
+SITE='https://shinoia.github.io/fiocerto/';BASE='/fiocerto/';VS,VP='0007','0006';NOME='Qual Fio?'
 TIT='Qual Fio? Orçamento de instalação elétrica'
 DES='Descreva a instalação e receba a lista de material, com bitola, disjuntor e preço médio pesquisado no Google. Grátis para eletricistas.'
 def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
@@ -105,7 +105,8 @@ pag('conta/index.html','Minha conta no Qual Fio','Entre para guardar seus orçam
 <div class="acoes"><button type="button" class="liga" data-vai="fent">Já tenho conta</button><button type="button" class="liga" data-vai="fcri">Criar conta grátis</button><button type="button" class="liga" data-vai="fesq">Esqueci a senha</button></div></div>
 <div id="dentro" hidden><p id="ola"></p><div class="acoes"><a class="botao" href="../">Fazer orçamento</a><a class="botao claro" id="ladm" href="../admin/" hidden>Administração</a><button type="button" class="botao claro" id="sai">Sair</button></div>
 <h2 style="margin-top:30px">Orçamentos guardados</h2><ul class="circ" id="orcs"></ul>
-<h2 style="margin-top:36px">Trocar senha</h2><form id="ftro" class="form">{inp('t1','Senha atual','type="password" autocomplete="current-password" required')}{inp('t2','Senha nova','type="password" autocomplete="new-password" minlength="6" required')}{ver('t1 t2')}<button class="botao">Trocar senha</button><p class="msg" id="mtro" role="status"></p></form></div></div>''',('conta/conta.js',),'../',False)
+<h2 style="margin-top:36px">Trocar senha</h2><form id="ftro" class="form">{inp('t1','Senha atual','type="password" autocomplete="current-password" required')}{inp('t2','Senha nova','type="password" autocomplete="new-password" minlength="6" required')}{ver('t1 t2')}<button class="botao">Trocar senha</button><p class="msg" id="mtro" role="status"></p></form>
+<div id="bexc" hidden><h2 style="margin-top:36px">Excluir conta</h2><p>Apaga seu cadastro, os orçamentos guardados e suas mensagens. <b>Não dá para desfazer.</b></p><form id="fexc" class="form">{inp('x1','Sua senha','type="password" autocomplete="current-password" required')}{ver('x1')}<label class="ver"><input type="checkbox" id="x2" required><span>Quero apagar tudo para sempre</span></label><button class="botao claro">Excluir minha conta</button><p class="msg" id="mexc" role="status"></p></form></div></div></div>''',('conta/conta.js',),'../',False)
 pag('admin/index.html','Administração do Qual Fio','Acesso restrito.','<div class="meio sec"><h1>Administração</h1><div id="painel"><p>Abrindo…</p></div></div>',('admin/admin.js',),'../',False)
 pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde vêm as bitolas, os disjuntores e os preços, e o que você precisa conferir.','''<div class="meio sec texto"><h1>Como funciona</h1>
 <h2>Cabo e disjuntor</h2>
@@ -121,7 +122,7 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <p>Se o Google não responder, aparece o último preço guardado, com a data. O frete não entra.</p>
 <h2 id="dados">Seus dados</h2>
 <p>Sem conta, o orçamento fica só no seu aparelho. Com conta, guardamos seu nome, usuário, e-mail, celular se você informar, e os orçamentos que você mandar guardar. A senha fica embaralhada. Não vendemos nem repassamos esses dados.</p>
-<p>O texto da descrição é lido no seu aparelho. Só quando sobra algo sem entender ele vai para uma inteligência artificial (Gemini, do Google). Ele não fica guardado na nossa planilha. Não escreva nome, endereço nem documento do cliente nele. Para apagar sua conta, use o contato abaixo.</p>
+<p>O texto da descrição é lido no seu aparelho. Só quando sobra algo sem entender ele vai para uma inteligência artificial (Gemini, do Google). Ele não fica guardado na nossa planilha. Não escreva nome, endereço nem documento do cliente nele. Para apagar tudo, entre em <a href="../conta/">Minha conta</a> e use Excluir conta.</p>
 <h2 id="contato">Contato</h2>
 <form id="fcont" class="form"><div><label for="cnome">Nome</label><input id="cnome" autocomplete="name" maxlength="80" required></div><div><label for="cmail">E-mail</label><input id="cmail" type="email" autocomplete="email" maxlength="80" required></div><div><label for="cmsg">Mensagem</label><textarea id="cmsg" rows="5" maxlength="2000" required></textarea></div><div class="pote" aria-hidden="true"><label for="csite">Não preencha</label><input id="csite" tabindex="-1" autocomplete="off"></div><button class="botao">Enviar</button><p class="msg" id="mcont" role="status"></p></form></div>''',(),'../')
 pag('404.html','Página não encontrada no Qual Fio','Página não encontrada','<div class="meio sec"><h1>Esta página não existe</h1><p>O endereço pode ter mudado. Volte ao início e faça seu orçamento.</p><p><a class="botao" href="./">Ir para o início</a></p></div>',(),'',False,f'<base href="{BASE}">')

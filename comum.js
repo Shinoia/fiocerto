@@ -11,7 +11,7 @@ var W=window.FCW={
   if(!window.FC_API)return Promise.resolve({ok:false,desligado:true,erro:'Esta parte do site ainda está sendo ligada.'});
   d.aparelho=W.aparelho();if(S&&!d.senhaLogin){d.nick=d.nick||S.nick;d.token=S.token}delete d.senhaLogin;
   var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort()},90000);
-  return fetch(window.FC_API,{method:'POST',body:JSON.stringify(d),signal:c?c.signal:undefined}).then(function(r){return r.json()}).then(function(j){if(j.sair)W.guarda(null);return j},function(){return{ok:false,erro:'Sem resposta. Confira a internet e tente de novo.'}}).then(function(j){clearTimeout(t);return j})}
+  return fetch(window.FC_API,{method:'POST',body:JSON.stringify(d),signal:c?c.signal:undefined}).then(function(r){return r.json()}).then(function(j){if(j.versaoPlanilha)W.pla=j.versaoPlanilha;if(j.sair)W.guarda(null);return j},function(){return{ok:false,erro:'Sem resposta. Confira a internet e tente de novo.'}}).then(function(j){clearTimeout(t);return j})}
 };
 document.addEventListener('change',function(ev){var v=ev.target.getAttribute('data-ver');if(v)v.split(' ').forEach(function(i){document.getElementById(i).type=ev.target.checked?'text':'password'})});
 var ct=document.getElementById('fcont');

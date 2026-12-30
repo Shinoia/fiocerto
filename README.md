@@ -5,4 +5,4 @@ Orçamento de instalação elétrica: o eletricista descreve o serviço, o site 
 - Pesquisa de preços, leitura do texto e login: `apps-script/Codigo.gs`, ligado pelo endereço em `config.js`
 - Montar as páginas: `python3 ferramentas/monta.py` | Logo e cartão: `python3 ferramentas/logo.py` | Testar: `node ferramentas/teste.js`
 
-Versão: site 0006, planilha 0005. O registro de alterações fica na planilha.
+Versão: site 0007, planilha 0006. O registro de alterações fica na planilha.

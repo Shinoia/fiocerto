@@ -6,7 +6,7 @@
  *   GEMINI_KEY  entende a descrição escrita ou falada
  *   RESEND_KEY  envio de e-mail (sem ela, sai pela conta Google dona da planilha)
  */
-const VERSAO_PLANILHA = '0005';
+const VERSAO_PLANILHA = '0006';
 const NOME = 'Qual Fio?';
 const SITE = 'https://qualfio.com.br/';
 const ORIGEM = 'Google Shopping 3'; // mude o número quando a conta da média mudar: os preços antigos deixam de valer
@@ -60,7 +60,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents), ss = SpreadsheetApp.getActive();
     const livres = { aviso: aviso_, ler: ler_, precos: precos_ };
-    const comTrava = { criar: criar_, entrar: entrar_, esqueci: esqueci_, senha: senha_, salvar: salvar_, lista: lista_, abrir: abrir_, apagar: apagar_, contato: contato_, painel: painel_, usuario: usuario_, ajustar: ajustar_ };
+    const comTrava = { criar: criar_, entrar: entrar_, esqueci: esqueci_, senha: senha_, excluir: excluir_, salvar: salvar_, lista: lista_, abrir: abrir_, apagar: apagar_, contato: contato_, painel: painel_, usuario: usuario_, ajustar: ajustar_ };
     const tem = function (o) { return Object.prototype.hasOwnProperty.call(o, d.acao); };
     if (tem(livres)) r = livres[d.acao](ss, d);
     else if (tem(comTrava)) r = comTrava_(function () { return comTrava[d.acao](ss, d); });
@@ -264,6 +264,49 @@ function senha_(ss, d) {
   u.sh.getRange(u.linha, 2).setNumberFormat('@').setValue(u.senha);
   return logado_(u);
 }
+/** A própria pessoa exclui a conta. Pede a senha e apaga cadastro, orçamentos e mensagens. */
+function excluir_(ss, d) {
+  if (!sessao_(ss, d)) return sair_();
+  const u = confere_(ss, d.nick, d.senha);
+  if (u.erro) return erro_(/Muitas/.test(u.erro) ? u.erro : 'Senha errada. A conta não foi excluída.');
+  if (u.perfil !== 'USER') return erro_('Conta de administrador não pode ser excluída pelo site.');
+  apagaConta_(ss, u);
+  log_(ss, 'Planilha', 'Uma pessoa excluiu a própria conta pelo site');
+  return { ok: true, excluida: true };
+}
+function apagaConta_(ss, u) {
+  const eu = sem_(u.nick);
+  tiraLinhas_(ss.getSheetByName('ORCAMENTOS'), function (l) { return sem_(l[1]) === eu; });
+  tiraLinhas_(ss.getSheetByName('CONTATO'), function (l) { return (!!l[3] && sem_(l[3]) === eu) || (!!u.email && l[2].toLowerCase() === u.email); });
+  if (u.linha < LINHA_USUARIOS) u.sh.getRange(u.linha, 1, 1, 9).clearContent(); // não desloca as linhas de cima
+  else u.sh.deleteRow(u.linha);
+  tiraDoLog_(ss, u.nick);
+}
+
+/** Apaga as linhas de uma aba em que o teste dá certo, de baixo para cima. */
+function tiraLinhas_(sh, teste) {
+  const n = sh ? sh.getLastRow() : 0;
+  if (n < 2) return 0;
+  const v = sh.getRange(2, 1, n - 1, sh.getLastColumn()).getDisplayValues();
+  let q = 0;
+  for (let i = v.length - 1; i >= 0; i--) {
+    if (!teste(v[i].map(function (x) { return String(x).trim(); }))) continue;
+    try { sh.deleteRow(i + 2); } catch (e) { sh.getRange(i + 2, 1, 1, sh.getLastColumn()).clearContent(); } // a última linha solta não pode ser apagada
+    q++;
+  }
+  return q;
+}
+/** Tira o nome da conta das linhas antigas do LOG. */
+function tiraDoLog_(ss, nick) {
+  const sh = ss.getSheetByName('LOG'), n = sh ? sh.getLastRow() : 0;
+  if (n < 2) return;
+  const quem = nick.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp('(^|[Uu]suário |[Pp]rofessor |para |mudou |LIBERADO de |perfil de |senha de |conta |excluiu |excluirConta |entrarComo |liberar |liberou |bloqueou |tornou ADMIN |tornou USER )' + quem + '(?= |$)', 'g');
+  sh.getRange(2, 4, n - 1, 1).getDisplayValues().forEach(function (l, i) {
+    const novo = l[0].replace(re, '$1(conta excluída)');
+    if (novo !== l[0]) sh.getRange(i + 2, 4).setValue(novo);
+  });
+}
 function senhaRuim_(s) { return s.length < 6 || s.length > 60 ? 'A senha precisa ter de 6 a 60 letras ou números.' : /^[=+@-]/.test(s) || /^##/.test(s) ? 'A senha não pode começar com =, +, -, @ ou ##.' : ''; }
 function emailOk_(e) { return /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(e); }
 
@@ -362,11 +405,9 @@ function usuario_(ss, d) {
   if (d.op === 'admin' || d.op === 'comum') u.sh.getRange(u.linha, 3).setValue(d.op === 'admin' ? 'ADMIN' : 'USER');
   if (d.op === 'excluir') {
     if (u.linha < LINHA_USUARIOS) return erro_('Contas do topo só pela planilha.');
-    const o = aba_(ss, 'ORCAMENTOS'), ls = linhas_(o, 2);
-    for (let i = ls.length - 1; i >= 0; i--) if (sem_(ls[i][1]) === sem_(u.nick)) o.deleteRow(i + 2);
-    u.sh.deleteRow(u.linha);
+    apagaConta_(ss, u);
   }
-  log_(ss, 'Planilha', eu.nick + ' ' + nomes[d.op] + ' ' + u.nick);
+  log_(ss, 'Planilha', eu.nick + ' ' + nomes[d.op] + ' ' + (d.op === 'excluir' ? 'uma conta' : u.nick));
   extra.ok = true; return extra;
 }
 /** Só o SUPREME muda os ajustes. */
