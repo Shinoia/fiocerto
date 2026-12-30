@@ -13,8 +13,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://shinoia.github.io/fiocerto/">
 <link rel="icon" href="icones/icone.svg" type="image/svg+xml"><link rel="icon" href="icones/icone-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icones/icone-180.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="estilo.css?v=0005">
-<script src="kit.js?v=0005"></script>
+<link rel="stylesheet" href="estilo.css?v=0006">
+<script src="kit.js?v=0006"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -27,12 +27,12 @@
 <div class="acoes"><button class="botao" id="ler">Montar pela descrição</button><button type="button" class="botao claro" id="voz" hidden>Falar</button></div>
 <p class="msg" id="mler" role="status"></p></form>
 <p class="dica">Prefere tocar em vez de escrever? <a href="#circuitos">Monte circuito por circuito</a>.</p></div>
-<div class="quadro"><header><span id="qtit"></span><span id="qres"></span></header><div class="trilhos" id="trilhos"></div><p class="dica" id="qobs" style="margin:10px 0 0"></p></div>
+<div class="quadro"><header><span id="qtit"></span><span id="qres"></span></header><div class="trilhos" id="trilhos"></div><ol class="legenda" id="legenda" aria-label="Legenda do quadro"></ol><p class="dica" id="qobs" style="margin:10px 0 0"></p></div>
 </div></section>
 <section class="sec nimp" id="circuitos"><div class="meio">
 <h2>Circuitos</h2>
 <p id="ex">Isto é um exemplo de casa pequena. Mude o que quiser ou <button type="button" class="liga" id="limpa">comece do zero</button>.</p>
-<ol class="circ" id="circ"></ol>
+<ol class="circ" id="circ"></ol><datalist id="locais"><option value="Sala"><option value="Cozinha"><option value="Banheiro"><option value="Quarto"><option value="Suíte"><option value="Corredor"><option value="Lavanderia"><option value="Área externa"><option value="Garagem"><option value="Varanda"><option value="Escritório"><option value="Loja"><option value="Casa toda"></datalist>
 <p class="rot" style="margin-top:18px">Acrescentar circuito</p>
 <div class="novos" style="margin-top:0"><button type="button" data-novo="luz">Iluminação</button><button type="button" data-novo="tom">Tomadas</button><button type="button" data-novo="coz">Tomadas de cozinha</button><button type="button" data-novo="chu">Chuveiro</button><button type="button" data-novo="ar">Ar-condicionado</button><button type="button" data-novo="forno">Forno</button><button type="button" data-novo="cook">Cooktop</button><button type="button" data-novo="maq">Máquina de lavar</button><button type="button" data-novo="bomba">Bomba ou motor</button><button type="button" data-novo="carro">Carregador de carro</button><button type="button" data-novo="out">Outro</button></div>
 </div></section>
@@ -52,10 +52,11 @@
 </div></section>
 <section class="sec" id="material"><div class="meio">
 <p class="imp" id="icli"></p>
-<h2>Material e preço médio</h2>
+<h2>Material e preço</h2>
 <div class="nimp"><p>Os metros de cabo e eletroduto já têm 10% de sobra. Você pode mudar qualquer quantidade ou preço.</p>
 <button type="button" class="botao vai" id="buscar">Pesquisar preços no Google agora</button>
 <div class="barra" id="prog" hidden><i id="pbar"></i></div><p class="msg" id="mbusca" role="status" style="margin-top:10px"></p></div>
+<div class="tudo nimp" id="tudo" hidden><p class="rot">Preço usado em todos os materiais</p><div class="opc" id="otudo" role="group" aria-label="Preço usado em todos os materiais"></div><p class="dica">Também dá para escolher em cada material. O mais barato pode ser de marca sem selo do Inmetro: confira, principalmente cabo, disjuntor e DR.</p></div>
 <div class="cab" aria-hidden="true"><span>Material</span><span>Quantidade</span><span>Preço</span><span>Total</span></div>
 <div class="lista" id="lista"></div>
 <form id="fx" class="campos nimp" style="margin-top:22px"><div style="grid-column:span 2"><label for="xn">Outro material</label><input id="xn" maxlength="80" placeholder="Luminária de emergência"></div><div><label for="xq">Quantidade</label><input id="xq" type="number" min="1" value="1"></div><button class="botao claro">Pôr na lista</button></form>
@@ -63,18 +64,18 @@
 <section class="sec f"><div class="meio">
 <h2>Total do orçamento</h2>
 <div class="campos nimp" style="margin-bottom:22px"><div><label for="cli">Cliente</label><input id="cli" maxlength="60" autocomplete="off"></div><div><label for="mao">Mão de obra (R$)</label><input id="mao" inputmode="decimal"></div><div><label for="marg">Acréscimo no material (%)</label><input id="marg" inputmode="decimal"></div></div>
-<dl class="soma"><dt>Material</dt><dd id="smat"></dd><dt id="lmar">Acréscimo no material</dt><dd id="smar"></dd><dt>Mão de obra</dt><dd id="smao"></dd><dt class="g">Total</dt><dd class="g" id="stot"></dd></dl>
+<div class="imp"><h3>Legenda do quadro</h3><ol class="legenda" id="ilegenda"></ol></div><dl class="soma"><dt>Material</dt><dd id="smat"></dd><dt id="lmar">Acréscimo no material</dt><dd id="smar"></dd><dt>Mão de obra</dt><dd id="smao"></dd><dt class="g">Total</dt><dd class="g" id="stot"></dd></dl>
 <p class="alerta" id="sfal" role="status" style="margin-top:10px"></p>
-<p class="dica">Média de preços anunciados na internet, sem frete. A loja do bairro pode cobrar diferente.</p>
+<p class="dica">Preços anunciados na internet, sem frete. A loja do bairro pode cobrar diferente.</p>
 <div class="acoes nimp"><a class="botao" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Mandar no WhatsApp</a><button type="button" class="botao claro" id="salva">Guardar na conta</button><button type="button" class="botao claro" id="imprime">Imprimir ou PDF</button><button type="button" class="botao claro" id="copia">Copiar</button></div>
 <p class="msg nimp" id="msai" role="status"></p>
 </div></section>
 </main>
 <footer><div class="meio">
 <p>O cálculo é uma ajuda para orçar. O projeto e a execução são de profissional habilitado, que confere tudo na NBR 5410, na NR-10 e na norma da distribuidora.</p>
-<nav aria-label="Rodapé"><a href="./">Fazer orçamento</a><a href="como-funciona/">Como funciona</a><a href="como-funciona/#dados">Seus dados</a><a href="como-funciona/#contato">Contato</a></nav>
-<span class="versao">Si v005 - Pla v004</span>
+<nav aria-label="Rodapé"><a href="./">Fazer orçamento</a><a href="como-funciona/">Como funciona</a><a href="como-funciona/#dados">Seus dados</a><a href="como-funciona/#contato">Contato</a><a href="https://estudaevai.com.br/">Mais sites</a></nav>
+<span class="versao">Si v006 - Pla v005</span>
 </div></footer>
-<script src="config.js?v=0005"></script><script src="comum.js?v=0005"></script><script src="calculo.js?v=0005"></script><script src="leitor.js?v=0005"></script><script src="app.js?v=0005"></script>
+<script src="config.js?v=0006"></script><script src="comum.js?v=0006"></script><script src="calculo.js?v=0006"></script><script src="leitor.js?v=0006"></script><script src="app.js?v=0006"></script>
 </body>
 </html>

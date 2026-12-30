@@ -19,7 +19,11 @@ var TIPOS={
  carro:{n:'Carregador de carro',min:2.5,dj:16,w:7400,v:'220',ag:1,dr:1,q:1,fixo:1},
  out:{n:'Outro equipamento',min:2.5,dj:16,w:2000,v:'220',ag:1,dr:1,q:1}
 };
-function novo(tipo){var t=TIPOS[tipo];return{tipo:tipo,nome:t.n,qtd:t.q,w:t.w,v:t.v,dist:tipo==='luz'||tipo==='tom'?12:10,ag:t.ag,dr:!!t.dr,bit:0,dj:0,inter:tipo==='luz'?4:0}}
+var LOCAIS=['Sala','Cozinha','Banheiro','Quarto','Suíte','Corredor','Lavanderia','Área externa','Garagem','Varanda','Escritório','Loja','Casa toda'],
+ CURTO={luz:'Luz',tom:'Tomadas',coz:'Cozinha',chu:'Chuveiro',ar:'Ar',forno:'Forno',cook:'Cooktop',maq:'Máquina',bomba:'Bomba',carro:'Carro',out:'Outro'},PADRAO={coz:'Cozinha',chu:'Banheiro',forno:'Cozinha',cook:'Cozinha',maq:'Lavanderia',carro:'Garagem'};
+/* o que vai escrito no disjuntor: o cômodo; sem ele, o que o circuito alimenta */
+function etiqueta(c){if(c.local)return c.local;var n=String(c.nome||'').toLowerCase(),a=LOCAIS.filter(function(l){return n.indexOf(l.toLowerCase())>=0})[0];return a||PADRAO[c.tipo]||CURTO[c.tipo]}
+function novo(tipo){var t=TIPOS[tipo];return{tipo:tipo,nome:t.n,local:PADRAO[tipo]||'',qtd:t.q,w:t.w,v:t.v,dist:tipo==='luz'||tipo==='tom'?12:10,ag:t.ag,dr:!!t.dr,bit:0,dj:0,inter:tipo==='luz'?4:0}}
 function vfn(o){return o.rede==='220'?220:127}
 function tensao(c,o){return c.v==='220'?220:vfn(o)}
 function polos(c,o){return c.v==='220'&&o.rede!=='220'?2:1} /* 220 V entre duas fases pede disjuntor bipolar */
@@ -104,6 +108,6 @@ function materiais(o){
  lista.sort(function(a,b){return ordem.indexOf(a.g)-ordem.indexOf(b.g)||(a.g==='Cabos'?parseFloat(a.id.slice(4))-parseFloat(b.id.slice(4)):0)});
  return{circ:cs,geral:ge,quadro:q,lista:lista}}
 function exemplo(){var o={rede:'127',fases:2,geral:0,quadro:true,qext:false,dr:'ger',ramal:10,padrao:false,duto:'emb',lamp:false,extra:[],circ:[]},p=function(t,x){var c=novo(t);for(var k in x)c[k]=x[k];o.circ.push(c)};
- p('luz',{qtd:8,inter:6});p('tom',{nome:'Tomadas da sala e quartos',qtd:10,dist:14});p('coz',{qtd:4,dist:9});p('chu',{dist:12});p('ar',{nome:'Ar-condicionado do quarto',dist:15});return o}
-G.FC={BIT:BIT,DJ:DJ,TIPOS:TIPOS,novo:novo,circuito:circuito,materiais:materiais,exemplo:exemplo,nb:nb};
+ p('luz',{qtd:8,inter:6,local:'Casa toda'});p('tom',{nome:'Tomadas da sala e quartos',local:'Sala e quartos',qtd:10,dist:14});p('coz',{qtd:4,dist:9});p('chu',{dist:12});p('ar',{nome:'Ar-condicionado',local:'Quarto',dist:15});return o}
+G.FC={BIT:BIT,DJ:DJ,TIPOS:TIPOS,novo:novo,circuito:circuito,materiais:materiais,exemplo:exemplo,nb:nb,LOCAIS:LOCAIS,CURTO:CURTO,etiqueta:etiqueta};
 })(typeof window==='undefined'?module.exports:window);

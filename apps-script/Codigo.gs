@@ -6,10 +6,10 @@
  *   GEMINI_KEY  entende a descrição escrita ou falada
  *   RESEND_KEY  envio de e-mail (sem ela, sai pela conta Google dona da planilha)
  */
-const VERSAO_PLANILHA = '0004';
+const VERSAO_PLANILHA = '0005';
 const NOME = 'Qual Fio?';
 const SITE = 'https://qualfio.com.br/';
-const ORIGEM = 'Google Shopping 2'; // mude o número quando a conta da média mudar: os preços antigos deixam de valer
+const ORIGEM = 'Google Shopping 3'; // mude o número quando a conta da média mudar: os preços antigos deixam de valer
 const REMETENTE = 'Qual Fio <qualfio@estudaevai.com.br>';
 const CONTATO_EMAIL = 'contato@estudaevai.com.br';
 const LINHA_USUARIOS = 21; // contas criadas no site ficam abaixo da linha 20
@@ -83,7 +83,7 @@ function precos_(ss, d) {
     const t = function (v) { return (Array.isArray(v) ? v : []).slice(0, 14).map(function (x) { return norma_(String(x).slice(0, 60)); }).filter(String); };
     const o = { id: String(i.id || '').slice(0, 90), q: limpa_(i.q, 90), tem: t(i.tem), nao: t(i.nao), cobre: 0 };
     const c = /^cabo flexivel ([\d.]+) ?mm2?\b/.exec(norma_(o.q)); if (c) o.cobre = Number(c[1]) * 100 * 0.0089 * aj.cobre; // rolo de 100 m: quanto vale só o cobre
-    o.k = 'P2_' + base64_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, JSON.stringify([o.q.toLowerCase(), o.tem, o.nao]), Utilities.Charset.UTF_8));
+    o.k = 'P3_' + base64_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, JSON.stringify([o.q.toLowerCase(), o.tem, o.nao]), Utilities.Charset.UTF_8));
     return o;
   }).filter(function (o) { return o.q.length > 2; });
   if (!itens.length) return erro_('Nenhum material para pesquisar.');
@@ -151,6 +151,7 @@ function resume_(ofertas, o) {
   const media = usa.reduce(function (s, x) { return s + x.preco; }, 0) / usa.length;
   const perto = usa.slice().sort(function (a, c) { return Math.abs(a.preco - media) - Math.abs(c.preco - media); }).slice(0, 3);
   if (perto.indexOf(usa[0]) < 0) perto[perto.length < 3 ? perto.length : 2] = usa[0]; // mostra sempre a mais barata
+  const caro = usa[usa.length - 1]; if (perto.indexOf(caro) < 0) perto.push(caro); // e a mais cara
   return { medio: Math.round(media * 100) / 100, menor: usa[0].preco, maior: usa[usa.length - 1].preco, n: usa.length, lojas: perto.sort(function (a, c) { return a.preco - c.preco; }) };
 }
 /** Dias passados desde uma data dd/MM/aaaa HH:mm. */

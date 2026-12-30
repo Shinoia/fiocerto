@@ -23,7 +23,7 @@ const F = (title, price, source = 'Loja') => ({ title, price, source, link: 'htt
 u.loja = q => /cabo/.test(q) ? [F('Cabo Flexível 2,5mm² 750V Rolo 100 Metros Azul', 'R$ 200,00'), F('Fio cabo 2,5 mm 100m preto', 'R$ 1.220,00'), F('Cabo flexivel 2.5mm 100m', 'R$ 240,00 agora'), F('Cabo 12,5mm 100m', 'R$ 9,00'), F('Cabo flex 2,5mm 50m', 'R$ 90,00'), F('Cabo PP 2,5mm 100m paralelo', 'R$ 300'), F('Cabo flexível 2,5mm 100 m', 'R$ 210,50')]
   : /disjuntor din mono/.test(q) ? [F('Disjuntor Din Monopolar 16A Curva C', 'R$ 10,00'), F('Kit 10 Disjuntor monopolar 16a', 'R$ 99,00'), F('Disjuntor monopolar 1p 160a', 'R$ 80,00'), F('Mini Disjuntor 1P 16A DIN', 'R$ 14,00')] : [];
 r = post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5'), it('dj1_16'), it('octo')].filter(Boolean) });
-const c = r.precos['cabo2.5'], d = r.precos['dj1_16']; a.equal(c.n, 3); a.equal(c.medio, 216.83); a.equal(c.menor, 200); a.equal(c.lojas.length, 3); a.equal(d.medio, 12); a.equal(d.n, 2); a(r.precos.octo.semPreco); a.equal(ab.PRECOS.d[1][1], '216,83');
+const c = r.precos['cabo2.5'], d = r.precos['dj1_16']; a.equal(c.n, 3); a.equal(c.medio, 216.83); a.equal(c.menor, 200); a.equal(c.lojas.length, 3); a(c.lojas.some(l => l.preco === c.maior) && c.lojas.some(l => l.preco === c.menor)); a.equal(d.medio, 12); a.equal(d.n, 2); a(r.precos.octo.semPreco); a.equal(ab.PRECOS.d[1][1], '216,83');
 const antes = u.n; post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5')] }); a.equal(u.n, antes); // não gasta de novo
 Object.keys(ca).forEach(k => delete ca[k]); ab.PRECOS.d[1][5] = new Date(Date.now() - 2 * 864e5).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + ' 10:00';
 r = post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5')] }); a.equal(u.n, antes); a.equal(r.precos['cabo2.5'].lojas.length, 3); // 2 dias: vale para todos
@@ -50,4 +50,6 @@ const N = t => g.pacote_(' ' + g.norma_(t) + ' ');
 Object.keys(ca).forEach(k => delete ca[k]); const cb = FC.BIT.map(b => FC.materiais({ rede: '127', fases: 2, circ: [Object.assign(FC.novo('out'), { bit: b })] }).lista.find(m => m.id === 'cabo' + b));
 u.loja = () => [F('Cabo Flexível 10mm 100m barato', 'R$ 304,10'), F('Cabo Flexível 10mm² 100m Sil', 'R$ 1.383,21')];
 r = post({ acao: 'precos', aparelho: 'novo1', itens: [{ id: 'c', q: cb[4].q, tem: cb[4].tem, nao: cb[4].nao }] }); a.equal(r.precos.c.medio, 1383.21); a.equal(r.precos.c.n, 1);
+const et = t => ler(t).circuitos.map(c => FC.etiqueta(Object.assign(FC.novo(c.tipo), { nome: c.nome }, c.local ? { local: c.local } : {}))).join();
+a.equal(et('4 tomadas na sala, 3 tomadas no quarto, chuveiro da suíte, chuveiro, 5 lâmpadas, 2 tomadas na área externa'), 'Sala,Quarto,Suíte,Banheiro,Luz,Área externa');
 console.log('tudo certo:', L.length, 'materiais no exemplo');
