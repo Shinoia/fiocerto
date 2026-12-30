@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /fiocerto/admin/
-Sitemap: https://shinoia.github.io/fiocerto/sitemap.xml
+Disallow: /admin/
+Sitemap: https://qualfio.com.br/sitemap.xml
