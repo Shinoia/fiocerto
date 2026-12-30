@@ -90,7 +90,7 @@ function materiais(o){
   add(un('dps','Caixa de luz','DPS classe II 275 V 20 kA','dps 275v 20ka classe ii din',['dps','20ka|20 ka'],UNI.concat(['45ka'])),dps);mods+=f+dps;
   x=o.circ.length;res=x<=6?2:x<=12?3:x<=30?4:Math.ceil(x*.15);
   var nec=mods+res,tam=QUADROS.filter(function(z){return z>=nec})[0]||72;
-  add(un('quadro'+tam,'Caixa de luz','Quadro de distribuição de '+(o.qext?'sobrepor':'embutir')+' para '+tam+' módulos DIN','quadro de distribuição '+tam+' disjuntores din '+(o.qext?'sobrepor':'embutir'),['quadro',String(tam)],['usado','nema','montado']),1);
+  add(un('quadro'+tam,'Caixa de luz','Quadro de distribuição de '+(o.qext?'sobrepor':'embutir')+' para '+tam+' módulos DIN','quadro de distribuição '+tam+' disjuntores din '+(o.qext?'sobrepor':'embutir'),['quadro',String(tam)].concat(o.qext?['sobrepor']:[]),['usado','nema','montado'].concat(o.qext?[]:['sobrepor'])),1);
   add(un('barn','Caixa de luz','Barramento de neutro e terra','barramento neutro terra quadro distribuição 12 furos',['barramento'],UNI.concat(['pente'])),2);
   add(un('pente'+f,'Caixa de luz','Barramento pente '+['mono','bi','tri'][f-1]+'fásico 12 polos','barramento pente '+['mono','bi','tri'][f-1]+'fasico din 12 polos',['pente',['mono','bi','tri'][f-1]+'fas'],UNI),Math.ceil(mods/12));
   q={mods:mods,reserva:res,tam:tam,dr:nd,drP:ind?2:pd,drA:ind?40:ad,dps:dps,cheio:nec>72}}
