@@ -30,8 +30,7 @@ r = post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5')] }); a.equal(u
 ab.PRECOS.d[1][5] = '01/01/2020 10:00'; u.cod = 403; r = post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5')] }); a(r.precos['cabo2.5'].guardado && r.aviso); u.cod = 200; // sem crédito usa o guardado
 for (let i = 0; i < 12; i++) r = post({ acao: 'precos', aparelho: 'zzz', itens: [0, 1, 2, 3, 4, 5].map(k => ({ id: 'k' + k, q: 'coisa ' + i + '-' + k, tem: [], nao: [] })) }); a(/sem conta/.test(r.aviso));
 a.equal(g.valor_('R$ 1.234,50'), 1234.5); a.equal(g.valor_('R$ 189,90 agora'), 189.9);
-// leitura
-pr.GEMINI_KEY = 'x'; u.lido = { circuitos: [{ tipo: 'chu' }] }; a(post({ acao: 'ler', texto: 'um chuveiro de 7500' }).lido.circuitos.length === 1);
+a(!/gemini/i.test(require('fs').readFileSync(__dirname+'/../apps-script/Codigo.gs','utf8'))); a(!post({ acao: 'ler', texto: 'um chuveiro de 7500' }).ok);
 // contas elétricas conferidas à mão
 const K = (t, x, rede = '127', fases = 2) => FC.circuito(Object.assign(FC.novo(t), x), { rede, fases });
 let k = K('chu', { w: 7500 }); a.equal(k.dj, 40); a.equal(k.bit, 6); a.equal(k.polos, 2); // 34,1 A
@@ -58,4 +57,20 @@ Object.values(FC_DIS).forEach(d => { a(/^https/.test(d.link) && d.norma && d.pag
 const ct = (...x) => { const r = FC_CAT(...x); return r.c && r.c.cat + '/' + r.c.dj + '/' + r.c.bit; };
 a.equal(ct('cemig', '127', 2, 15, 9, 41, 40), 'B1/63/16'); a.equal(ct('cemig', '127', 3, 60, 40, 105, 40), 'C4/125/50'); a.equal(ct('cpflp', '127', 1, 5, 4, 30, 25), 'A1/32/6'); a.equal(ct('celesc', '220', 3, 40, 35, 53, 40), 'C2/63/16'); a.equal(ct('enelsp', '127', 2, 18, 12, 55, 40), 'B4/63/16'); a.equal(ct('enelrj', '127', 3, 22, 15, 40, 40), 'C3/63/25'); a(!FC_CAT('neope', '220', 2, 5, 5, 20, 20).fases); a(!FC_CAT('cemig', '127', 1, 12, 8, 60, 40).c);
 for (const dis in FC_DIS) for (const rede in FC_DIS[dis].r) for (const fases of [1, 2, 3]) { const m = FC.materiais(Object.assign(FC.exemplo(), { dis, rede, fases, padrao: true })), G = m.geral; if (G.nor.c && G.nor.c.dj <= 125) { a.equal(G.dj, G.nor.c.dj); a(G.bit >= G.nor.c.bit && !G.fraco, dis); } a.equal(m.lista.some(i => /^dps(175|p)$/.test(i.id)), !!FC_DIS[dis].dps); }
+// tomada industrial, conferida no catálogo Steck
+const { FC_IND, FC_MONTA, FC_MQUADRO } = require('../montagem.js');
+[[5, 32, 220, 'azul', 9, 'S-5209', 'S-5279'], [5, 32, 380, 'vermelha', 6, 'S-5206', 'S-5276'], [4, 16, 220, 'azul', 9, 'S-4009', 'S-4079'], [3, 16, 220, 'azul', 6, 'S-3006', 'S-3076'], [3, 32, 127, 'amarela', 4, 'S-3204', 'S-3274'], [5, 63, 380, 'vermelha', 6, 'S-5506', 'S-5576'], [4, 125, 220, 'azul', 9, 'S-4609', 'S-4679']].forEach(x => { const i = FC_IND(x[0], x[1], x[2]); a.deepEqual([i.cor, i.hora, i.ref, i.plugue], x.slice(3), x.join()); });
+const l1 = t => ler(t).circuitos.map(c => [c.tipo, c.pinos, c.amp, c.w, c.v, c.local].join('/')).join(' ');
+a.equal(l1('tenho uma steck de 5 pontas'), 'ind/5/32/0//'); a(ler('tenho uma steck de 5 pontas').duvida); a.equal(ler('tenho uma steck de 5 pontas').fases, 3);
+a.equal(l1('uma tomada steck de 5 pontas 32A para máquina de solda'), 'ind/5/32/0//'); a.equal(l1('duas tomadas industriais 3P+N+T 63A vermelhas na oficina'), 'ind/5/63/0//Oficina ind/5/63/0//Oficina'); a.equal(ler('steck 5 pinos 32a 380v').rede, '220'); a.equal(l1('steck de 5 pontas 63A 380v a 20 metros'), 'ind/5/63/0//');
+a.equal(l1('plugue industrial de 3 pontas, 16A, 220V'), 'ind/3/16/0/220/'); a.equal(l1('motor trifásico de 5 cv'), 'mot///3680//'); a.equal(l1('máquina de solda, torneira elétrica de 5500w'), 'solda///0// tor///5500//'); a.equal(l1('uma máquina de lavar'), 'maq///0//');
+for (const rede of ['127', '220']) for (const fases of [1, 2, 3]) for (const t in FC.TIPOS) for (const pinos of [3, 4, 5]) for (const amp of [16, 32, 63, 125]) for (const dr of ['ger', 'ind']) {
+  const c = FC.novo(t); if (t === 'ind') Object.assign(c, { pinos, amp }); else if (pinos > 3 || amp > 16) continue;
+  const o = { rede, fases, dr, quadro: true, ramal: 5, circ: [c] }, m = FC.materiais(o), r = m.circ[0], g = FC_MONTA(c, r, o), q = FC_MQUADRO(m, o);
+  a(g.passos.length > 6 && g.nunca.length && g.fontes.every(f => f && /^https?:/.test(f[1])) && q.passos.length > 8, t); a(!/undefined|NaN/.test(JSON.stringify([g, q])), t); m.lista.forEach(i => a(i.qtd > 0 && i.q.length <= 90, i.q));
+  if (t === 'ind') { a.equal(r.dj, amp); a.equal(r.polos === 3, pinos > 3); if (fases === 3) a(!r.avisos.some(x => /borne|trifásica|aguenta/.test(x)), r.avisos.join()); if (pinos > 3 && fases < 3) a(r.avisos.length); }
+}
+const si = FC.materiais({ rede: '220', fases: 3, dr: 'ger', quadro: true, ramal: 0, circ: [Object.assign(FC.novo('ind'), { dist: 20 })] }); a.equal(si.circ[0].bit, 6); a.equal(si.circ[0].V, 380); a(si.lista.some(i => i.id === 'dj3_32') && si.lista.some(i => /S-5206/.test(i.q)));
+Object.keys(ca).forEach(k => delete ca[k]); const ti = si.lista.find(i => /^ti/.test(i.id)); u.loja = () => [F('Tomada Industrial Sobrepor 3P+T 32A 380V Steck S-4206', 'R$ 60,00'), F('Tomada Sobrepor 3P+N+T 32A 380V 6H Vermelha Steck S-5206', 'R$ 80,00'), F('Tomada de Sobrepor 5 Polos 32A S5206', 'R$ 90,00'), F('Plugue 3P+N+T 32A', 'R$ 40,00')];
+r = post({ acao: 'precos', aparelho: 'novo2', itens: [{ id: 't', q: ti.q, tem: ti.tem, nao: ti.nao }] }); a.equal(r.precos.t.n, 2); a.equal(r.precos.t.medio, 85);
 console.log('tudo certo:', L.length, 'materiais no exemplo');

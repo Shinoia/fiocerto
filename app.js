@@ -32,18 +32,18 @@ function desenha(){
 if(LARGO.addEventListener)LARGO.addEventListener('change',function(){desenha()});
 /* ---------- circuitos ---------- */
 function op(v,t,s){return'<option value="'+v+'"'+(String(v)===String(s)?' selected':'')+'>'+t+'</option>'}
-function linhaCirc(i){var r=R.circ[i],c=D.o.circ[i];return'<span class="num">'+(i+1)+'</span><b>'+e(c.nome)+(c.local?' <span class="loc">'+e(c.local)+'</span>':'')+'</b><span class="res">'+r.dj+' A, '+nb(r.bit)+' mm²</span><span class="conta">'+(T[c.tipo].pts?c.qtd+' pontos, ':c.qtd>1?c.qtd+' aparelhos, ':'')+r.S+' W em '+r.V+' V, puxa '+r.I.toFixed(1).replace('.',',')+' A</span>'+r.avisos.map(function(a){return'<p class="av alerta">'+e(a)+'</p>'}).join('')}
+function linhaCirc(i){var r=R.circ[i],c=D.o.circ[i];return'<span class="num">'+(i+1)+'</span><b>'+e(c.nome)+(c.local?' <span class="loc">'+e(c.local)+'</span>':'')+'</b><span class="res">'+r.dj+' A, '+nb(r.bit)+' mm²</span><span class="conta">'+(T[c.tipo].pts?c.qtd+' pontos, ':c.tipo==='ind'?c.pinos+' pontas, ':c.qtd>1?c.qtd+' aparelhos, ':'')+r.S+' W em '+r.V+' V, puxa '+r.I.toFixed(1).replace('.',',')+' A</span>'+r.avisos.map(function(a){return'<p class="av alerta">'+e(a)+'</p>'}).join('')}
 function circuitos(abre){
  $('circ').innerHTML=D.o.circ.map(function(c,i){var t=T[c.tipo],C=function(k,l,h){return'<div><label for="'+k+i+'">'+l+'</label>'+h+'</div>'},N=function(k,l,min,max,st){return C(k,l,'<input id="'+k+i+'" data-i="'+i+'" data-k="'+k+'" type="number" inputmode="decimal" min="'+min+'" max="'+max+'" step="'+(st||1)+'" value="'+c[k]+'">')},
   X=function(k,l,h){return C(k,l,'<select id="'+k+i+'" data-i="'+i+'" data-k="'+k+'">'+h+'</select>')};
   return'<li id="c'+i+'"><details'+(abre===i?' open':'')+'><summary>'+linhaCirc(i)+'</summary><div class="corpo"><div class="campos">'+
   C('local','Cômodo (vai escrito no disjuntor)','<input id="local'+i+'" data-i="'+i+'" data-k="local" list="locais" maxlength="20" autocomplete="off" placeholder="Sala" value="'+e(c.local||'')+'">')+
   C('nome','Nome','<input id="nome'+i+'" data-i="'+i+'" data-k="nome" maxlength="50" value="'+e(c.nome)+'">')+
-  N('qtd',t.pts?'Pontos':'Quantos',1,60)+(c.tipo==='luz'?N('inter','Interruptores',0,60):'')+N('w','Watts de cada',1,30000)+
-  X('v','Tensão',op('fn',(D.o.rede==='220'?'220':'127')+' V',c.v)+(D.o.rede==='220'?'':op('220','220 V',c.v)))+N('dist','Metros até o 1º ponto',1,300)+
-  X('bit','Cabo',op(0,'Calcular',c.bit)+FC.BIT.map(function(b){return op(b,nb(b)+' mm²',c.bit)}).join(''))+X('dj','Disjuntor',op(0,'Calcular',c.dj)+FC.DJ.slice(0,9).map(function(b){return op(b,b+' A',c.dj)}).join(''))+
+  (c.tipo==='ind'?X('pinos','Pontas',op(3,'3 (2P+T)',c.pinos)+op(4,'4 (3P+T, sem neutro)',c.pinos)+op(5,'5 (3P+N+T)',c.pinos))+X('amp','Ampères gravados na tomada',[16,32,63,125].map(function(b){return op(b,b+' A',c.amp)}).join(''))+N('w','Watts do aparelho (0 se não souber)',0,90000):N('qtd',t.pts?'Pontos':'Quantos',1,60)+(c.tipo==='luz'?N('inter','Interruptores',0,60):'')+N('w',c.tipo==='mot'?'Watts (1 cv = 736 W)':'Watts de cada',1,30000))+
+  (FC.tri(c)?'':X('v','Tensão',op('fn',(D.o.rede==='220'?'220':'127')+' V',c.v)+(D.o.rede==='220'?'':op('220','220 V',c.v))))+N('dist','Metros até o 1º ponto',1,300)+
+  X('bit','Cabo',op(0,'Calcular',c.bit)+FC.BIT.map(function(b){return op(b,nb(b)+' mm²',c.bit)}).join(''))+(c.tipo==='ind'?'':X('dj','Disjuntor',op(0,'Calcular',c.dj)+FC.DJ.slice(0,9).map(function(b){return op(b,b+' A',c.dj)}).join('')))+
   X('ag','Circuitos no mesmo eletroduto',[1,2,3,4,5,6].map(function(b){return op(b,b,c.ag)}).join(''))+
-  '</div><label class="ver"><input type="checkbox" data-i="'+i+'" data-k="dr"'+(c.dr?' checked':'')+'> Proteger com DR (área molhada ou externa)</label><button type="button" class="liga" data-tira="'+i+'">Tirar este circuito</button></div></details></li>'}).join('')||'<li><p>Nenhum circuito ainda. Descreva a instalação ou toque num botão abaixo.</p></li>'}
+  '</div><label class="ver"><input type="checkbox" data-i="'+i+'" data-k="dr"'+(c.dr?' checked':'')+'> Proteger com DR (área molhada ou externa)</label><div class="acoes"><button type="button" class="botao claro" data-guia="g'+i+'">Como ligar este circuito</button></div><button type="button" class="liga" data-tira="'+i+'">Tirar este circuito</button></div></details></li>'}).join('')||'<li><p>Nenhum circuito ainda. Descreva a instalação ou toque num botão abaixo.</p></li>'}
 /* ---------- lista e preços ---------- */
 function lista(){
  var g='',h='';
@@ -59,12 +59,16 @@ function lista(){
  $('lista').innerHTML=h||'<p>A lista aparece quando houver um circuito.</p>';
  var com=R.lista.filter(function(m){return D.p[m.id]&&D.p[m.id].medio}),so=!Object.keys(D.esc).some(function(k){return com.some(function(m){return m.id===k})});$('tudo').hidden=!com.length;
  $('otudo').innerHTML=OPC.map(function(o){var t=0;R.lista.forEach(function(m){var p=D.p[m.id];t+=(p&&p.manual!=null?p.manual:valor(m,o[0]))*qtd(m)});return'<button type="button" data-tudo="'+o[0]+'" aria-pressed="'+(so&&D.usa===o[0])+'">'+o[1]+'<b>'+rs(t)+'</b></button>'}).join('');soma()}
+/* ---------- como ligar ---------- */
+function guias(){var ab={};[].forEach.call(document.querySelectorAll('#guia details[open]'),function(d){ab[d.id]=1});
+ var bloco=function(id,tit,sub,m){return'<li id="'+id+'_"><details id="'+id+'"'+(ab[id]?' open':'')+'><summary><b>'+e(tit)+'</b><span class="conta">'+e(sub)+'</span></summary><div class="corpo">'+(m.resumo?'<p>'+e(m.resumo)+'</p>':'')+(m.svg?'<figure>'+m.svg+'<figcaption>Tomada vista de frente. Por trás, a ordem aparece invertida: siga a letra gravada.</figcaption></figure>':'')+'<h4>O que vai em cada borne</h4><table><thead><tr><th scope="col">Borne</th><th scope="col">O que ligar</th><th scope="col">Cor do fio</th></tr></thead><tbody>'+m.bornes.map(function(b){return'<tr><th scope="row">'+e(b[0])+'</th><td>'+e(b[1])+'</td><td>'+e(b[2])+'</td></tr>'}).join('')+'</tbody></table><h4>Passo a passo</h4><ol>'+m.passos.map(function(p){return'<li>'+e(p)+'</li>'}).join('')+'</ol><h4>Nunca faça</h4><ul>'+m.nunca.map(function(p){return'<li>'+e(p)+'</li>'}).join('')+'</ul><p class="dica">Fontes usadas: '+m.fontes.map(function(f){return'<a href="'+e(f[1])+'" target="_blank" rel="noopener noreferrer">'+e(f[0])+'</a>'}).join('; ')+'. Se o manual da peça que você comprou disser outra coisa, siga o manual.</p></div></details></li>'},q=FC_MQUADRO(R,D.o);
+ $('guia').innerHTML=(q?bloco('gq','Quadro de disjuntores','Geral de '+R.geral.dj+' A, '+R.quadro.tam+' módulos',q):'')+R.circ.map(function(r,i){var c=D.o.circ[i];return bloco('g'+i,(i+1)+'. '+c.nome,(c.local?c.local+', ':'')+r.dj+' A, '+nb(r.bit)+' mm²'+(r.avisos.length?', com aviso para corrigir antes':''),FC_MONTA(c,r,D.o))}).join('')}
 function conta(){var s=0,f=0;R.lista.forEach(function(m){var u=preco(m);if(u)s+=u*qtd(m);else if(qtd(m)>0)f++});var ma=s*(D.marg/100);return{mat:s,falta:f,marg:ma,total:s+ma+D.mao}}
 function soma(){var c=conta();$('smat').textContent=rs(c.mat);$('smar').textContent=rs(c.marg);$('smao').textContent=rs(D.mao);$('stot').textContent=rs(c.total);$('lmar').hidden=$('smar').hidden=!D.marg;
  $('sfal').textContent=c.falta?(c.falta===1?'Falta o preço de 1 material.':'Faltam os preços de '+c.falta+' materiais.'):'';$('icli').textContent=(D.cli?'Cliente: '+D.cli+'. ':'')+'Data: '+new Date().toLocaleDateString('pt-BR')}
 function calcula(){R=FC.materiais(D.o)}
-function tudo(abre){calcula();desenha();circuitos(abre);lista();ajustaCaixa();$('ex').hidden=!D.ex;salvaLocal()}
-function parte(){calcula();desenha();D.o.circ.forEach(function(c,i){var s=document.querySelector('#c'+i+' summary');if(s)s.innerHTML=linhaCirc(i)});lista();avisoCaixa();salvaLocal()}
+function tudo(abre){calcula();desenha();circuitos(abre);lista();guias();ajustaCaixa();$('ex').hidden=!D.ex;salvaLocal()}
+function parte(){calcula();desenha();D.o.circ.forEach(function(c,i){var s=document.querySelector('#c'+i+' summary');if(s)s.innerHTML=linhaCirc(i)});lista();guias();avisoCaixa();salvaLocal()}
 /* ---------- caixa de luz ---------- */
 var CX=['dis','rede','fases','geral','dr','ramal','duto'],CB=['quadro','qext','padrao','lamp'];
 function ajustaCaixa(){CX.forEach(function(k){$('k_'+k).value=D.o[k]==null?'':D.o[k]});CB.forEach(function(k){$('k_'+k).checked=!!D.o[k]});avisoCaixa()}
@@ -90,11 +94,12 @@ CB.forEach(function(k){$('k_'+k).addEventListener('change',function(){D.o[k]=thi
 
 $('circ').addEventListener('change',function(ev){var t=ev.target,k=t.getAttribute('data-k'),c=D.o.circ[t.getAttribute('data-i')];if(!k||!c)return;
  if(k==='nome')c.nome=t.value.trim()||T[c.tipo].n;else if(k==='local')c.local=t.value.trim().slice(0,20);else if(k==='v')c.v=t.value;else if(k==='dr')c.dr=t.checked;else{var v=num(t.value);if(t.min!==''&&t.type==='number'){v=Math.min(+t.max,Math.max(+t.min,v));if(k!=='dist')v=Math.round(v);t.value=v}c[k]=v}
- D.ex=false;parte()});
+ D.ex=false;k==='pinos'?tudo(+t.getAttribute('data-i')):parte()});
 document.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var v;
  if(v=b.getAttribute('data-esc')){D.esc[v]=b.getAttribute('data-k');if(D.p[v])delete D.p[v].manual;lista();salvaLocal();var nb2=document.querySelector('[data-esc="'+v+'"][data-k="'+D.esc[v]+'"]');if(nb2)nb2.focus({preventScroll:true});return}
  if(v=b.getAttribute('data-tudo')){D.usa=v;D.esc={};lista();salvaLocal();document.querySelector('[data-tudo="'+v+'"]').focus({preventScroll:true});return}
  if(v=b.getAttribute('data-novo')){if(D.o.circ.length>=40)return;D.o.circ.push(FC.novo(v));D.ex=false;tudo(D.o.circ.length-1);$('c'+(D.o.circ.length-1)).scrollIntoView({block:'center'})}
+ if(v=b.getAttribute('data-guia')){$(v).open=true;$(v+'_').scrollIntoView({block:'start'});$(v).querySelector('summary').focus({preventScroll:true})}
  if((v=b.getAttribute('data-tira'))!=null){D.o.circ.splice(+v,1);D.ex=false;tudo()}
  if((v=b.getAttribute('data-xt'))!=null){D.o.extra.splice(+v,1);D.p={};parte()}
  if(v=b.getAttribute('data-ir')){var x=$(v);if(v!=='caixa')x.querySelector('details').open=true;x.scrollIntoView({block:'center'});if(v!=='caixa'){var cx=$('local'+v.slice(1));if(cx)cx.focus({preventScroll:true})}}});
@@ -122,14 +127,12 @@ $('buscar').addEventListener('click',function(){
 /* ---------- leitura do texto ---------- */
 function aplica(L){var m=$('mler'),o=Object.assign(FC.exemplo(),{circ:[],extra:[],dis:D.o.dis||''});if(FC_DIS[o.dis]&&!FC_DIS[o.dis].r[o.rede])o.rede=Object.keys(FC_DIS[o.dis].r)[0];
   if(L.rede==='220'||L.rede==='127')o.rede=L.rede;if(L.fases>=1&&L.fases<=3)o.fases=Math.round(L.fases);if(L.geral>0)o.geral=FC.DJ.indexOf(L.geral)>=0?L.geral:0;if(L.ramal>0)o.ramal=Math.min(500,L.ramal);o.padrao=!!L.padrao;
-  L.circuitos.slice(0,40).forEach(function(x){if(!T[x.tipo])return;var c=FC.novo(x.tipo),lim=function(v,a,z){return Math.min(z,Math.max(a,Math.round(v)))};if(x.nome)c.nome=String(x.nome).slice(0,50);if(x.local)c.local=String(x.local).slice(0,20);if(x.qtd>0)c.qtd=lim(x.qtd,1,60);if(x.w>0)c.w=lim(x.w,1,30000);if(x.v==='220')c.v='220';if(x.v==='127')c.v='fn';if(x.dist>0)c.dist=lim(x.dist,1,300);if(FC.BIT.indexOf(x.bit)>=0)c.bit=x.bit;if(FC.DJ.indexOf(x.dj)>=0)c.dj=x.dj;if(x.tipo==='luz')c.inter=x.inter>0?lim(x.inter,0,60):Math.ceil(c.qtd*.7);if(o.rede==='220')c.v='fn';o.circ.push(c)});
+  L.circuitos.slice(0,40).forEach(function(x){if(!T[x.tipo])return;var c=FC.novo(x.tipo),lim=function(v,a,z){return Math.min(z,Math.max(a,Math.round(v)))};if(x.nome)c.nome=String(x.nome).slice(0,50);if(x.local)c.local=String(x.local).slice(0,20);if(x.qtd>0)c.qtd=lim(x.qtd,1,60);if(x.w>0)c.w=lim(x.w,1,30000);if(x.v==='220')c.v='220';if(x.v==='127')c.v='fn';if(x.dist>0)c.dist=lim(x.dist,1,300);if(FC.BIT.indexOf(x.bit)>=0)c.bit=x.bit;if(FC.DJ.indexOf(x.dj)>=0)c.dj=x.dj;if(x.tipo==='ind'){c.pinos=x.pinos;c.amp=x.amp}if(x.tipo==='luz')c.inter=x.inter>0?lim(x.inter,0,60):Math.ceil(c.qtd*.7);if(o.rede==='220')c.v='fn';o.circ.push(c)});
   (L.extra||[]).slice(0,20).forEach(function(x){if(x.nome)o.extra.push({n:String(x.nome).slice(0,80),qtd:x.qtd>0?x.qtd:1})});
   D.o=o;D.ex=false;D.q={};D.id='';tudo();m.textContent='Montei '+o.circ.length+(o.circ.length===1?' circuito':' circuitos')+'. Confira cada um abaixo.'+(L.sobra&&L.sobra.length?' Não entendi: '+L.sobra.slice(0,4).join('; ')+'.':'')+(L.duvida?' '+L.duvida:'')}
-/* primeiro lê no aparelho, sem limite; só pede ajuda da inteligência artificial quando sobra algo sem entender */
-$('fler').addEventListener('submit',function(ev){ev.preventDefault();var m=$('mler'),b=$('ler'),t=$('texto').value,L=FC.lerTexto(t);
- if(L.circuitos.length&&!L.sobra.length)return aplica(L);
- b.disabled=true;m.textContent='Lendo a descrição…';
- FCW.pede({acao:'ler',texto:t}).then(function(j){b.disabled=false;if(j.ok)aplica(j.lido);else if(L.circuitos.length)aplica(L);else m.textContent='Não achei nenhum equipamento no texto. Escreva, por exemplo: 6 pontos de luz, 8 tomadas e um chuveiro de 5500 W.'})});
+/* tudo é lido no aparelho, sem inteligência artificial e sem limite */
+$('fler').addEventListener('submit',function(ev){ev.preventDefault();var L=FC.lerTexto($('texto').value);
+ if(L.circuitos.length||L.extra.length)aplica(L);else $('mler').textContent='Não achei nenhum equipamento no texto. Escreva, por exemplo: 6 pontos de luz, 8 tomadas e um chuveiro de 5500 W.'});
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR&&window.FC_API){var bv=$('voz'),r=null;bv.hidden=false;bv.addEventListener('click',function(){if(r){r.stop();return}r=new SR();r.lang='pt-BR';r.onresult=function(x){$('texto').value=($('texto').value+' '+x.results[0][0].transcript).trim().slice(0,1500)};r.onend=function(){r=null;bv.textContent='Falar'};bv.textContent='Ouvindo, toque para parar';try{r.start()}catch(x){r=null;bv.textContent='Falar'}})}
 /* ---------- saída ---------- */

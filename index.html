@@ -13,8 +13,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://qualfio.com.br/">
 <link rel="icon" href="icones/icone.svg" type="image/svg+xml"><link rel="icon" href="icones/icone-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icones/icone-180.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="estilo.css?v=0011">
-<script src="kit.js?v=0011"></script>
+<link rel="stylesheet" href="estilo.css?v=0012">
+<script src="kit.js?v=0012"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -23,7 +23,7 @@
 <section class="abre"><div class="meio">
 <div><h1>Descreva a instalação e saia com o orçamento</h1>
 <p id="aviso" role="status" hidden></p>
-<form id="fler"><label for="texto">O que vai ser instalado</label><textarea id="texto" rows="5" maxlength="1500" required placeholder="Casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W a 15 metros da caixa, ar de 12000 BTU. Entrada bifásica com geral de 50."></textarea>
+<form id="fler"><label for="texto">O que vai ser instalado</label><textarea id="texto" rows="5" maxlength="1500" required placeholder="Casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W a 15 metros da caixa, ar de 12000 BTU. Ou: uma Steck de 5 pontas de 32 A na oficina."></textarea>
 <div class="acoes"><button class="botao" id="ler">Montar pela descrição</button><button type="button" class="botao claro" id="voz" hidden>Falar</button></div>
 <p class="msg" id="mler" role="status"></p></form>
 <p class="dica">Prefere tocar em vez de escrever? <a href="#circuitos">Monte circuito por circuito</a>.</p></div>
@@ -32,9 +32,9 @@
 <section class="sec nimp" id="circuitos"><div class="meio">
 <h2>Circuitos</h2>
 <p id="ex">Isto é um exemplo de casa pequena. Mude o que quiser ou <button type="button" class="liga" id="limpa">comece do zero</button>.</p>
-<ol class="circ" id="circ"></ol><datalist id="locais"><option value="Sala"><option value="Cozinha"><option value="Banheiro"><option value="Quarto"><option value="Suíte"><option value="Corredor"><option value="Lavanderia"><option value="Área externa"><option value="Garagem"><option value="Varanda"><option value="Escritório"><option value="Loja"><option value="Casa toda"></datalist>
+<ol class="circ" id="circ"></ol><datalist id="locais"><option value="Sala"><option value="Cozinha"><option value="Banheiro"><option value="Quarto"><option value="Suíte"><option value="Corredor"><option value="Lavanderia"><option value="Área externa"><option value="Garagem"><option value="Varanda"><option value="Escritório"><option value="Loja"><option value="Oficina"><option value="Casa toda"></datalist>
 <p class="rot" style="margin-top:18px">Acrescentar circuito</p>
-<div class="novos" style="margin-top:0"><button type="button" data-novo="luz">Iluminação</button><button type="button" data-novo="tom">Tomadas</button><button type="button" data-novo="coz">Tomadas de cozinha</button><button type="button" data-novo="chu">Chuveiro</button><button type="button" data-novo="ar">Ar-condicionado</button><button type="button" data-novo="forno">Forno</button><button type="button" data-novo="cook">Cooktop</button><button type="button" data-novo="maq">Máquina de lavar</button><button type="button" data-novo="bomba">Bomba ou motor</button><button type="button" data-novo="carro">Carregador de carro</button><button type="button" data-novo="out">Outro</button></div>
+<div class="novos" style="margin-top:0"><button type="button" data-novo="luz">Iluminação</button><button type="button" data-novo="tom">Tomadas</button><button type="button" data-novo="coz">Tomadas de cozinha</button><button type="button" data-novo="chu">Chuveiro</button><button type="button" data-novo="ar">Ar-condicionado</button><button type="button" data-novo="forno">Forno</button><button type="button" data-novo="cook">Cooktop</button><button type="button" data-novo="maq">Máquina de lavar</button><button type="button" data-novo="ind">Tomada industrial (Steck)</button><button type="button" data-novo="mot">Motor trifásico</button><button type="button" data-novo="solda">Máquina de solda</button><button type="button" data-novo="tor">Torneira elétrica</button><button type="button" data-novo="bomba">Bomba ou motor</button><button type="button" data-novo="carro">Carregador de carro</button><button type="button" data-novo="out">Outro</button></div>
 </div></section>
 <section class="sec f nimp" id="caixa"><div class="meio">
 <h2>Caixa de luz e entrada</h2>
@@ -52,7 +52,13 @@
 <div class="dist" id="dist" role="status" hidden></div>
 <p class="dica" id="dica">O padrão de entrada muda conforme a distribuidora. Escolha a sua acima para ver o que ela pede.</p>
 </div></section>
-<section class="sec" id="material"><div class="meio">
+<section class="sec nimp" id="ligar"><div class="meio">
+<h2>Como ligar, passo a passo</h2>
+<p>Abra o quadro ou um circuito e veja o que vai em cada borne, a ordem da montagem e o que nunca fazer.</p>
+<p class="alerta">Serviço em eletricidade é para profissional qualificado. Se você não é, use isto para acompanhar e chame um eletricista.</p>
+<ol class="circ guia" id="guia"></ol>
+</div></section>
+<section class="sec f" id="material"><div class="meio">
 <p class="imp" id="icli"></p>
 <h2>Material e preço</h2>
 <div class="nimp"><p>Os metros de cabo e eletroduto já têm 10% de sobra. Você pode mudar qualquer quantidade ou preço.</p>
@@ -63,7 +69,7 @@
 <div class="lista" id="lista"></div>
 <form id="fx" class="campos nimp" style="margin-top:22px"><div style="grid-column:span 2"><label for="xn">Outro material</label><input id="xn" maxlength="80" placeholder="Luminária de emergência"></div><div><label for="xq">Quantidade</label><input id="xq" type="number" min="1" value="1"></div><button class="botao claro">Pôr na lista</button></form>
 </div></section>
-<section class="sec f"><div class="meio">
+<section class="sec"><div class="meio">
 <h2>Total do orçamento</h2>
 <div class="campos nimp" style="margin-bottom:22px"><div><label for="cli">Cliente</label><input id="cli" maxlength="60" autocomplete="off"></div><div><label for="mao">Mão de obra (R$)</label><input id="mao" inputmode="decimal"></div><div><label for="marg">Acréscimo no material (%)</label><input id="marg" inputmode="decimal"></div></div>
 <div class="imp"><h3>Legenda do quadro</h3><ol class="legenda" id="ilegenda"></ol></div><dl class="soma"><dt>Material</dt><dd id="smat"></dd><dt id="lmar">Acréscimo no material</dt><dd id="smar"></dd><dt>Mão de obra</dt><dd id="smao"></dd><dt class="g">Total</dt><dd class="g" id="stot"></dd></dl>
@@ -76,8 +82,8 @@
 <footer><div class="meio">
 <p>O cálculo é uma ajuda para orçar. O projeto e a execução são de profissional habilitado, que confere tudo na NBR 5410, na NR-10 e na norma da distribuidora.</p>
 <nav aria-label="Rodapé"><a href="./">Fazer orçamento</a><a href="como-funciona/">Como funciona</a><a href="como-funciona/#dados">Seus dados</a><a href="como-funciona/#contato">Contato</a><a href="https://estudaevai.com.br/">Mais sites</a></nav>
-<span class="versao">Si v011 - Pla v006</span>
+<span class="versao">Si v012 - Pla v007</span>
 </div></footer>
-<script src="config.js?v=0011"></script><script src="comum.js?v=0011"></script><script src="distribuidoras.js?v=0011"></script><script src="calculo.js?v=0011"></script><script src="leitor.js?v=0011"></script><script src="app.js?v=0011"></script>
+<script src="config.js?v=0012"></script><script src="comum.js?v=0012"></script><script src="distribuidoras.js?v=0012"></script><script src="montagem.js?v=0012"></script><script src="calculo.js?v=0012"></script><script src="leitor.js?v=0012"></script><script src="app.js?v=0012"></script>
 </body>
 </html>

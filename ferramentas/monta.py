@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0011','0006';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0012','0007';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -45,13 +45,13 @@ def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
 </html>
 '''
     open(arq,'w').write(h)
-BOT=[('luz','Iluminação'),('tom','Tomadas'),('coz','Tomadas de cozinha'),('chu','Chuveiro'),('ar','Ar-condicionado'),('forno','Forno'),('cook','Cooktop'),('maq','Máquina de lavar'),('bomba','Bomba ou motor'),('carro','Carregador de carro'),('out','Outro')]
-LOCAIS=['Sala','Cozinha','Banheiro','Quarto','Suíte','Corredor','Lavanderia','Área externa','Garagem','Varanda','Escritório','Loja','Casa toda']
+BOT=[('luz','Iluminação'),('tom','Tomadas'),('coz','Tomadas de cozinha'),('chu','Chuveiro'),('ar','Ar-condicionado'),('forno','Forno'),('cook','Cooktop'),('maq','Máquina de lavar'),('ind','Tomada industrial (Steck)'),('mot','Motor trifásico'),('solda','Máquina de solda'),('tor','Torneira elétrica'),('bomba','Bomba ou motor'),('carro','Carregador de carro'),('out','Outro')]
+LOCAIS=['Sala','Cozinha','Banheiro','Quarto','Suíte','Corredor','Lavanderia','Área externa','Garagem','Varanda','Escritório','Loja','Oficina','Casa toda']
 op=lambda *l:''.join(f'<option value="{a}">{b}</option>' for a,b in l)
 pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <div><h1>Descreva a instalação e saia com o orçamento</h1>
 <p id="aviso" role="status" hidden></p>
-<form id="fler"><label for="texto">O que vai ser instalado</label><textarea id="texto" rows="5" maxlength="1500" required placeholder="Casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W a 15 metros da caixa, ar de 12000 BTU. Entrada bifásica com geral de 50."></textarea>
+<form id="fler"><label for="texto">O que vai ser instalado</label><textarea id="texto" rows="5" maxlength="1500" required placeholder="Casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W a 15 metros da caixa, ar de 12000 BTU. Ou: uma Steck de 5 pontas de 32 A na oficina."></textarea>
 <div class="acoes"><button class="botao" id="ler">Montar pela descrição</button><button type="button" class="botao claro" id="voz" hidden>Falar</button></div>
 <p class="msg" id="mler" role="status"></p></form>
 <p class="dica">Prefere tocar em vez de escrever? <a href="#circuitos">Monte circuito por circuito</a>.</p></div>
@@ -80,7 +80,13 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <div class="dist" id="dist" role="status" hidden></div>
 <p class="dica" id="dica">O padrão de entrada muda conforme a distribuidora. Escolha a sua acima para ver o que ela pede.</p>
 </div></section>
-<section class="sec" id="material"><div class="meio">
+<section class="sec nimp" id="ligar"><div class="meio">
+<h2>Como ligar, passo a passo</h2>
+<p>Abra o quadro ou um circuito e veja o que vai em cada borne, a ordem da montagem e o que nunca fazer.</p>
+<p class="alerta">Serviço em eletricidade é para profissional qualificado. Se você não é, use isto para acompanhar e chame um eletricista.</p>
+<ol class="circ guia" id="guia"></ol>
+</div></section>
+<section class="sec f" id="material"><div class="meio">
 <p class="imp" id="icli"></p>
 <h2>Material e preço</h2>
 <div class="nimp"><p>Os metros de cabo e eletroduto já têm 10% de sobra. Você pode mudar qualquer quantidade ou preço.</p>
@@ -91,7 +97,7 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <div class="lista" id="lista"></div>
 <form id="fx" class="campos nimp" style="margin-top:22px"><div style="grid-column:span 2"><label for="xn">Outro material</label><input id="xn" maxlength="80" placeholder="Luminária de emergência"></div><div><label for="xq">Quantidade</label><input id="xq" type="number" min="1" value="1"></div><button class="botao claro">Pôr na lista</button></form>
 </div></section>
-<section class="sec f"><div class="meio">
+<section class="sec"><div class="meio">
 <h2>Total do orçamento</h2>
 <div class="campos nimp" style="margin-bottom:22px"><div><label for="cli">Cliente</label><input id="cli" maxlength="60" autocomplete="off"></div><div><label for="mao">Mão de obra (R$)</label><input id="mao" inputmode="decimal"></div><div><label for="marg">Acréscimo no material (%)</label><input id="marg" inputmode="decimal"></div></div>
 <div class="imp"><h3>Legenda do quadro</h3><ol class="legenda" id="ilegenda"></ol></div><dl class="soma"><dt>Material</dt><dd id="smat"></dd><dt id="lmar">Acréscimo no material</dt><dd id="smar"></dd><dt>Mão de obra</dt><dd id="smao"></dd><dt class="g">Total</dt><dd class="g" id="stot"></dd></dl>
@@ -99,7 +105,7 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <p class="dica">Preços anunciados na internet, sem frete. A loja do bairro pode cobrar diferente.</p>
 <div class="acoes nimp"><a class="botao" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Mandar no WhatsApp</a><button type="button" class="botao claro" id="salva">Guardar na conta</button><button type="button" class="botao claro" id="imprime">Imprimir ou PDF</button><button type="button" class="botao claro" id="copia">Copiar</button></div>
 <p class="msg nimp" id="msai" role="status"></p>
-</div></section>''',('distribuidoras.js','calculo.js','leitor.js','app.js'))
+</div></section>''',('distribuidoras.js','montagem.js','calculo.js','leitor.js','app.js'))
 ver=lambda i:f'<label class="ver"><input type="checkbox" data-ver="{i}"> Mostrar senha</label>'
 inp=lambda i,l,x='':f'<div><label for="{i}">{l}</label><input id="{i}" {x}></div>'
 pag('conta/index.html','Minha conta no Qual Fio','Entre para guardar seus orçamentos de instalação elétrica.',f'''<div class="meio sec"><h1>Minha conta</h1>
@@ -121,6 +127,8 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <p>Os valores são da NBR 5410 para cabo de cobre com isolação de PVC, dentro de eletroduto embutido na parede, com ambiente a 30 °C. Circuitos no mesmo eletroduto esquentam mais, e o site já desconta isso. Em forro quente, no sol, no chão ou com outro tipo de cabo, refaça a conta.</p>
 <h2>Caixa de luz</h2>
 <p>O quadro leva o disjuntor geral, os disjuntores dos circuitos, o DR de 30 mA, o DPS e espaço livre para crescer. O disjuntor geral sai de uma demanda estimada. Escolhendo a distribuidora, o site usa a tabela da norma dela para o disjuntor geral, o cabo e o eletroduto da entrada. São 16 distribuidoras com a norma conferida. Nas outras vale a NBR 5410, e a tabela delas precisa ser consultada antes de pedir a ligação.</p>
+<h2>Como ligar</h2>
+<p>O passo a passo muda conforme o que você montou: tensão, número de fases, disjuntor e cabo. As informações vêm de manuais de fabricantes e da NR-10, com o link em cada parte. Na tomada industrial, a cor, a posição do terra e a bitola do borne vêm do catálogo da Steck.</p>
 <h2>Quantidade</h2>
 <p>A conta usa a distância até o primeiro ponto, mais 3 metros entre um ponto e o seguinte, mais 10% de sobra. É uma média. Se você já mediu, troque a quantidade na lista.</p>
 <h2>Preços</h2>
@@ -128,7 +136,7 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <p>Se o Google não responder, aparece o último preço guardado, com a data. O frete não entra.</p>
 <h2 id="dados">Seus dados</h2>
 <p>Sem conta, o orçamento fica só no seu aparelho. Com conta, guardamos seu nome, usuário, e-mail, celular se você informar, e os orçamentos que você mandar guardar. A senha fica embaralhada. Não vendemos nem repassamos esses dados.</p>
-<p>O texto da descrição é lido no seu aparelho. Só quando sobra algo sem entender ele vai para uma inteligência artificial (Gemini, do Google). Ele não fica guardado na nossa planilha. Não escreva nome, endereço nem documento do cliente nele. Para apagar tudo, entre em <a href="../conta/">Minha conta</a> e use Excluir conta.</p>
+<p>O texto da descrição é lido no seu aparelho. Ele não sai daí e não passa por inteligência artificial. Não escreva nome, endereço nem documento do cliente nele. Para apagar tudo, entre em <a href="../conta/">Minha conta</a> e use Excluir conta.</p>
 <h2 id="contato">Contato</h2>
 <form id="fcont" class="form"><div><label for="cnome">Nome</label><input id="cnome" autocomplete="name" maxlength="80" required></div><div><label for="cmail">E-mail</label><input id="cmail" type="email" autocomplete="email" maxlength="80" required></div><div><label for="cmsg">Mensagem</label><textarea id="cmsg" rows="5" maxlength="2000" required></textarea></div><div class="pote" aria-hidden="true"><label for="csite">Não preencha</label><input id="csite" tabindex="-1" autocomplete="off"></div><button class="botao">Enviar</button><p class="msg" id="mcont" role="status"></p></form></div>''',(),'../')
 pag('404.html','Página não encontrada no Qual Fio','Página não encontrada','<div class="meio sec"><h1>Esta página não existe</h1><p>O endereço pode ter mudado. Volte ao início e faça seu orçamento.</p><p><a class="botao" href="./">Ir para o início</a></p></div>',(),'',False,f'<base href="{BASE}">')
