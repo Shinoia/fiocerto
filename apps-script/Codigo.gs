@@ -6,7 +6,7 @@
  *   GEMINI_KEY  entende a descrição escrita ou falada
  *   RESEND_KEY  envio de e-mail (sem ela, sai pela conta Google dona da planilha)
  */
-const VERSAO_PLANILHA = '0001';
+const VERSAO_PLANILHA = '0002';
 const NOME = 'Fio Certo';
 const SITE = 'https://shinoia.github.io/fiocerto/';
 const REMETENTE = 'Fio Certo <fiocerto@estudaevai.com.br>';
@@ -15,13 +15,14 @@ const LINHA_USUARIOS = 21; // contas criadas no site ficam abaixo da linha 20
 const CAB = {
   KEY: ['Usuário', 'Senha', 'Perfil', 'Celular', 'E-mail', 'Nome', 'Criado em', 'Último acesso', 'Situação'],
   AJUSTES: ['Ajuste', 'Valor', 'O que faz'],
-  PRECOS: ['Pesquisa', 'Preço médio', 'Menor', 'Maior', 'Ofertas', 'Data', 'Origem'],
+  PRECOS: ['Pesquisa', 'Preço médio', 'Menor', 'Maior', 'Ofertas', 'Data', 'Origem', 'Lojas'],
   ORCAMENTOS: ['Código', 'Usuário', 'Nome', 'Data', 'Total', 'Dados'],
   CONTATO: ['Data/hora', 'Nome', 'E-mail', 'Usuário', 'Mensagem'],
   LOG: ['Data/hora', 'Versão', 'Tipo', 'Descrição']
 };
 const AJUSTES = [
   ['Pesquisa ligada', 'SIM', 'SIM pesquisa preços no Google. NÃO usa só os preços guardados.'],
+  ['Validade do preço', '7', 'Por quantos dias um preço pesquisado vale para todos, sem gastar crédito.'],
   ['Itens sem conta', '40', 'Quantos materiais cada aparelho sem conta pode pesquisar por dia.'],
   ['Itens com conta', '150', 'Quantos materiais cada usuário pode pesquisar por dia.'],
   ['Teto por dia', '300', 'Total de pesquisas do site por dia. Protege os créditos.'],
@@ -40,6 +41,7 @@ function executar() {
   const tem = linhas_(aj, 1).map(function (l) { return String(l[0]); });
   AJUSTES.forEach(function (a) { if (tem.indexOf(a[0]) < 0) escreve_(aj, aj.getLastRow() + 1, a); });
   ['PRECOS', 'ORCAMENTOS', 'CONTATO', 'LOG'].forEach(function (n) { aba_(ss, n); });
+  if (!ss.getSheetByName('PRECOS').getRange(1, 8).getValues()[0][0]) escreve_(ss.getSheetByName('PRECOS'), 1, CAB.PRECOS);
   comTrava_(function () { fechaKey_(key); });
   CacheService.getScriptCache().remove('ajustes');
   const falta = ['SERPER_KEY', 'GEMINI_KEY', 'RESEND_KEY'].filter(function (k) { return !props_().getProperty(k); });
@@ -83,7 +85,19 @@ function precos_(ss, d) {
   }).filter(function (o) { return o.q.length > 2; });
   if (!itens.length) return erro_('Nenhum material para pesquisar.');
   const saida = {}, novos = [];
-  itens.forEach(function (o) { const g = cache.get(o.k); if (g) saida[o.id] = JSON.parse(g); else novos.push(o); });
+  // preço ainda válido na planilha serve para todo mundo e não gasta crédito
+  let guardados = null;
+  const daPlanilha = function (o) {
+    if (!guardados) { guardados = {}; linhas_(aba_(ss, 'PRECOS'), 8).forEach(function (l) { guardados[sem_(l[0]).trim()] = l; }); }
+    const l = guardados[sem_(o.q).trim()], v = l ? valor_(l[1]) : 0; if (!v) return null;
+    let lojas = []; try { lojas = JSON.parse(l[7] || '[]'); } catch (e) { /* sem lojas */ }
+    return { medio: v, menor: valor_(l[2]) || v, maior: valor_(l[3]) || v, n: Number(l[4]) || 1, data: String(l[5]), lojas: lojas };
+  };
+  itens.forEach(function (o) {
+    const g = cache.get(o.k); if (g) { saida[o.id] = JSON.parse(g); return; }
+    const p = daPlanilha(o); if (p && dias_(p.data) < aj.validade) { saida[o.id] = p; return; }
+    novos.push(o);
+  });
   let erro = '';
   if (novos.length && chave && aj.ligada) {
     const u = d.token ? sessao_(ss, d) : null;
@@ -107,10 +121,7 @@ function precos_(ss, d) {
   } else if (novos.length) erro = 'A pesquisa no Google está desligada no momento.';
   // reserva: último preço guardado na planilha, sempre com a data
   const faltam = novos.filter(function (o) { return !saida[o.id] || saida[o.id].semPreco; });
-  if (faltam.length) {
-    const m = {}; linhas_(aba_(ss, 'PRECOS'), 7).forEach(function (l) { m[sem_(l[0]).trim()] = l; });
-    faltam.forEach(function (o) { const l = m[o.q.toLowerCase().trim()] || m[sem_(o.q).trim()], v = l ? valor_(l[1]) : 0; if (v) saida[o.id] = { medio: v, menor: valor_(l[2]) || v, maior: valor_(l[3]) || v, n: Number(l[4]) || 1, data: String(l[5]), guardado: true, lojas: [] }; });
-  }
+  faltam.forEach(function (o) { const p = daPlanilha(o); if (p) { p.guardado = true; saida[o.id] = p; } });
   return { ok: true, precos: saida, aviso: erro };
 }
 
@@ -139,6 +150,8 @@ function resume_(ofertas, o) {
   if (perto.indexOf(usa[0]) < 0) perto[perto.length < 3 ? perto.length : 2] = usa[0]; // mostra sempre a mais barata
   return { medio: Math.round(media * 100) / 100, menor: usa[0].preco, maior: usa[usa.length - 1].preco, n: usa.length, lojas: perto.sort(function (a, c) { return a.preco - c.preco; }) };
 }
+/** Dias passados desde uma data dd/MM/aaaa HH:mm. */
+function dias_(t) { const m = /(\d{2})\/(\d{2})\/(\d{4})(?: (\d{2}):(\d{2}))?/.exec(String(t)); return m ? (Date.now() - Date.UTC(+m[3], m[2] - 1, +m[1], Number(m[4] || 0) + 3, Number(m[5] || 0))) / 86400000 : 9999; }
 function valor_(p) {
   if (typeof p === 'number') return p;
   const m = /(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?(?!\d)/.exec(String(p || '').replace(/\s/g, ''));
@@ -150,7 +163,7 @@ function guardaPrecos_(ss, l) {
   const dinheiro = function (n) { return n.toFixed(2).replace('.', ','); };
   l.forEach(function (x) {
     let i = nomes.indexOf(x[0].toLowerCase()); if (i < 0) { i = nomes.length; nomes.push(x[0].toLowerCase()); }
-    if (i < 1500) escreve_(sh, i + 2, [x[0], dinheiro(x[1].medio), dinheiro(x[1].menor), dinheiro(x[1].maior), String(x[1].n), x[1].data, 'Google Shopping']);
+    if (i < 1500) escreve_(sh, i + 2, [x[0], dinheiro(x[1].medio), dinheiro(x[1].menor), dinheiro(x[1].maior), String(x[1].n), x[1].data, 'Google Shopping', JSON.stringify(x[1].lojas)]);
   });
 }
 
@@ -348,7 +361,7 @@ function usuario_(ss, d) {
 function ajustar_(ss, d) {
   const u = sessao_(ss, d); if (!u) return sair_();
   if (u.perfil !== 'SUPREME') return erro_('Só a conta TÉCNICA pode mudar os ajustes.');
-  const novo = { 'Pesquisa ligada': d.ligada ? 'SIM' : 'NÃO', 'Aviso': limpa_(d.aviso, 200) }, nums = { 'Itens sem conta': d.semConta, 'Itens com conta': d.comConta, 'Teto por dia': d.teto, 'Leituras por dia': d.leituras };
+  const novo = { 'Pesquisa ligada': d.ligada ? 'SIM' : 'NÃO', 'Aviso': limpa_(d.aviso, 200) }, nums = { 'Validade do preço': d.validade, 'Itens sem conta': d.semConta, 'Itens com conta': d.comConta, 'Teto por dia': d.teto, 'Leituras por dia': d.leituras };
   for (const k in nums) { const n = parseInt(nums[k], 10); if (!(n >= 0 && n <= 5000)) return erro_(k + ': de 0 a 5000.'); novo[k] = String(n); }
   const sh = aba_(ss, 'AJUSTES');
   linhas_(sh, 1).forEach(function (l, i) { const k = String(l[0]).trim(); if (Object.prototype.hasOwnProperty.call(novo, k)) sh.getRange(i + 2, 2).setNumberFormat('@').setValue(novo[k]); });
@@ -362,7 +375,7 @@ function ajustes_(ss) {
   const m = {}, sh = ss.getSheetByName('AJUSTES');
   (sh ? linhas_(sh, 2) : []).forEach(function (l) { m[String(l[0]).trim()] = String(l[1]).trim(); });
   const num = function (k, p) { const n = parseInt(m[k], 10); return n >= 0 ? Math.min(n, 5000) : p; };
-  const a = { ligada: !/^n/i.test(m['Pesquisa ligada'] || 'SIM'), semConta: num('Itens sem conta', 40), comConta: num('Itens com conta', 150), teto: num('Teto por dia', 300), leituras: num('Leituras por dia', 200), aviso: limpa_(m['Aviso'], 200) };
+  const a = { ligada: !/^n/i.test(m['Pesquisa ligada'] || 'SIM'), validade: num('Validade do preço', 7), semConta: num('Itens sem conta', 40), comConta: num('Itens com conta', 150), teto: num('Teto por dia', 300), leituras: num('Leituras por dia', 200), aviso: limpa_(m['Aviso'], 200) };
   cache.put('ajustes', JSON.stringify(a), 300);
   return a;
 }

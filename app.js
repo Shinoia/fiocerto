@@ -41,7 +41,7 @@ function lista(){
   h+='<div class="it"><div class="n"><b>'+e(m.n)+'</b>'+(m.nota?'<small>'+e(m.nota)+'</small>':'')+(p&&p.medio&&m.loja&&p.manual==null?'<small>'+e(m.loja)+': '+rs(p.medio)+' em média</small>':'')+'</div>'+
   '<div><label for="q_'+id+'">Quantidade ('+m.u+')</label><input id="q_'+id+'" data-q="'+id+'" inputmode="decimal" aria-label="Quantidade de '+e(m.n)+' em '+m.u+'" value="'+String(qtd(m)).replace('.',',')+'"></div>'+
   '<div><label for="p_'+id+'">Preço por '+m.u+'</label><input id="p_'+id+'" data-p="'+id+'" inputmode="decimal" aria-label="Preço de '+e(m.n)+' por '+m.u+'" placeholder="R$" value="'+(u?u.toFixed(2).replace('.',','):'')+'"></div><div class="t">'+(u?rs(u*qtd(m)):'')+'</div>'+
-  '<details><summary>'+(p&&p.manual!=null?'Preço digitado por você':p&&p.medio?(p.guardado?'Preço guardado de '+e(p.data):p.n+(p.n===1?' oferta':' ofertas')+' de '+rs(p.menor)+' a '+rs(p.maior)):p?'Nenhuma oferta certa no Google':'Sem preço ainda')+'</summary>'+
+  '<details><summary>'+(p&&p.manual!=null?'Preço digitado por você':p&&p.medio?p.n+(p.n===1?' oferta':' ofertas')+' de '+rs(p.menor)+' a '+rs(p.maior)+(p.data?', em '+e(String(p.data).slice(0,10)):''):p?'Nenhuma oferta certa no Google':'Sem preço ainda')+'</summary>'+
   (p&&p.lojas&&p.lojas.length?'<ul>'+p.lojas.map(function(l){return'<li>'+rs(l.preco)+' na '+(/^https:\/\//.test(l.url)?'<a href="'+e(l.url)+'" target="_blank" rel="noopener noreferrer nofollow">'+e(l.loja)+'</a>':e(l.loja))+': '+e(l.nome)+'</li>'}).join('')+'</ul>':'')+
   '<p><a href="'+e(busca)+'" target="_blank" rel="noopener noreferrer">Ver no Google</a>'+(m.x!=null?' <button type="button" class="liga" data-xt="'+m.x+'">Tirar da lista</button>':'')+'</p></details></div>'});
  $('lista').innerHTML=h||'<p>A lista aparece quando houver um circuito.</p>';soma()}
@@ -89,14 +89,16 @@ $('buscar').addEventListener('click',function(){
  function fim(){buscando=false;b.disabled=false;$('prog').hidden=true;$('pbar').style.width=0;var c=conta();$('mbusca').textContent=aviso||(c.falta?'Pesquisa pronta. Onde não achei oferta certa, digite o preço.':'Pesquisa pronta.')}
 });
 /* ---------- leitura do texto ---------- */
-$('fler').addEventListener('submit',function(ev){ev.preventDefault();var m=$('mler'),b=$('ler');b.disabled=true;m.textContent='Lendo a descrição…';
- FCW.pede({acao:'ler',texto:$('texto').value}).then(function(j){b.disabled=false;
-  if(!j.ok){m.textContent=j.desligado?'A leitura do texto ainda está sendo ligada. Por enquanto, monte pelos botões de circuito logo abaixo.':j.erro;return}
-  var L=j.lido,o=Object.assign(FC.exemplo(),{circ:[],extra:[]});
+function aplica(L){var m=$('mler'),o=Object.assign(FC.exemplo(),{circ:[],extra:[]});
   if(L.rede==='220'||L.rede==='127')o.rede=L.rede;if(L.fases>=1&&L.fases<=3)o.fases=Math.round(L.fases);if(L.geral>0)o.geral=FC.DJ.indexOf(L.geral)>=0?L.geral:0;if(L.ramal>0)o.ramal=Math.min(500,L.ramal);o.padrao=!!L.padrao;
   L.circuitos.slice(0,40).forEach(function(x){if(!T[x.tipo])return;var c=FC.novo(x.tipo),lim=function(v,a,z){return Math.min(z,Math.max(a,Math.round(v)))};if(x.nome)c.nome=String(x.nome).slice(0,50);if(x.qtd>0)c.qtd=lim(x.qtd,1,60);if(x.w>0)c.w=lim(x.w,1,30000);if(x.v==='220')c.v='220';if(x.v==='127')c.v='fn';if(x.dist>0)c.dist=lim(x.dist,1,300);if(FC.BIT.indexOf(x.bit)>=0)c.bit=x.bit;if(FC.DJ.indexOf(x.dj)>=0)c.dj=x.dj;if(x.tipo==='luz')c.inter=x.inter>0?lim(x.inter,0,60):Math.ceil(c.qtd*.7);if(o.rede==='220')c.v='fn';o.circ.push(c)});
   (L.extra||[]).slice(0,20).forEach(function(x){if(x.nome)o.extra.push({n:String(x.nome).slice(0,80),qtd:x.qtd>0?x.qtd:1})});
-  D.o=o;D.ex=false;D.q={};D.id='';tudo();m.textContent='Montei '+o.circ.length+(o.circ.length===1?' circuito':' circuitos')+'. Confira cada um abaixo.'+(L.duvida?' '+L.duvida:'')})});
+  D.o=o;D.ex=false;D.q={};D.id='';tudo();m.textContent='Montei '+o.circ.length+(o.circ.length===1?' circuito':' circuitos')+'. Confira cada um abaixo.'+(L.sobra&&L.sobra.length?' Não entendi: '+L.sobra.slice(0,4).join('; ')+'.':'')+(L.duvida?' '+L.duvida:'')}
+/* primeiro lê no aparelho, sem limite; só pede ajuda da inteligência artificial quando sobra algo sem entender */
+$('fler').addEventListener('submit',function(ev){ev.preventDefault();var m=$('mler'),b=$('ler'),t=$('texto').value,L=FC.lerTexto(t);
+ if(L.circuitos.length&&!L.sobra.length)return aplica(L);
+ b.disabled=true;m.textContent='Lendo a descrição…';
+ FCW.pede({acao:'ler',texto:t}).then(function(j){b.disabled=false;if(j.ok)aplica(j.lido);else if(L.circuitos.length)aplica(L);else m.textContent='Não achei nenhum equipamento no texto. Escreva, por exemplo: 6 pontos de luz, 8 tomadas e um chuveiro de 5500 W.'})});
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR&&window.FC_API){var bv=$('voz'),r=null;bv.hidden=false;bv.addEventListener('click',function(){if(r){r.stop();return}r=new SR();r.lang='pt-BR';r.onresult=function(x){$('texto').value=($('texto').value+' '+x.results[0][0].transcript).trim().slice(0,1500)};r.onend=function(){r=null;bv.textContent='Falar'};bv.textContent='Ouvindo, toque para parar';try{r.start()}catch(x){r=null;bv.textContent='Falar'}})}
 /* ---------- saída ---------- */

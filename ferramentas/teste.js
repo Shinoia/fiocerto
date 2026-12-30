@@ -25,7 +25,9 @@ u.loja = q => /cabo/.test(q) ? [F('Cabo Flexível 2,5mm² 750V Rolo 100 Metros A
 r = post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5'), it('dj1_16'), it('octo')].filter(Boolean) });
 const c = r.precos['cabo2.5'], d = r.precos['dj1_16']; a.equal(c.n, 3); a.equal(c.medio, 216.83); a.equal(c.menor, 200); a.equal(c.lojas.length, 3); a.equal(d.medio, 12); a.equal(d.n, 2); a(r.precos.octo.semPreco); a.equal(ab.PRECOS.d[1][1], '216,83');
 const antes = u.n; post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5')] }); a.equal(u.n, antes); // não gasta de novo
-Object.keys(ca).forEach(k => delete ca[k]); u.cod = 403; r = post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5')] }); a(r.precos['cabo2.5'].guardado && r.aviso); u.cod = 200; // sem crédito usa o guardado
+Object.keys(ca).forEach(k => delete ca[k]); ab.PRECOS.d[1][5] = new Date(Date.now() - 2 * 864e5).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + ' 10:00';
+r = post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5')] }); a.equal(u.n, antes); a.equal(r.precos['cabo2.5'].lojas.length, 3); // 2 dias: vale para todos
+ab.PRECOS.d[1][5] = '01/01/2020 10:00'; u.cod = 403; r = post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5')] }); a(r.precos['cabo2.5'].guardado && r.aviso); u.cod = 200; // sem crédito usa o guardado
 for (let i = 0; i < 12; i++) r = post({ acao: 'precos', aparelho: 'zzz', itens: [0, 1, 2, 3, 4, 5].map(k => ({ id: 'k' + k, q: 'coisa ' + i + '-' + k, tem: [], nao: [] })) }); a(/sem conta/.test(r.aviso));
 a.equal(g.valor_('R$ 1.234,50'), 1234.5); a.equal(g.valor_('R$ 189,90 agora'), 189.9);
 // leitura
@@ -37,4 +39,10 @@ k = K('chu', { w: 5500 }); a.equal(k.dj, 25); a.equal(k.bit, 4); // 2,5 mm² agu
 k = K('chu', { w: 7500, bit: 4 }); a(k.avisos.length); a.equal(K('chu', { v: 'fn', w: 5500 }, '220').polos, 1); a(K('chu', {}, '127', 1).avisos.length); a(K('chu', { w: 40000 }).avisos.length);
 FC.BIT.forEach(b => FC.DJ.forEach(dj => { const q = K('out', { bit: b, dj }); if (!q.avisos.length) a([17.5, 24, 32, 41, 57, 76, 101, 125, 151][FC.BIT.indexOf(b)] >= dj); }));
 for (const rede of ['127', '220']) for (const fases of [1, 2, 3]) for (const dr of ['ger', 'ind']) for (const duto of ['emb', 'apa']) { const x = Object.assign(FC.exemplo(), { rede, fases, dr, duto, padrao: true, lamp: true }), m = FC.materiais(x); m.lista.forEach(i => a(i.qtd > 0 && i.q && i.emb && isFinite(i.qtd), i.n)); a(m.quadro.tam >= m.quadro.mods + m.quadro.reserva); }
+const ler = require('../leitor.js').lerTexto, q = t => ler(t).circuitos.map(c => [c.tipo, c.qtd, c.w, c.dist, c.bit, c.dj, c.inter].join('/')).join(' ');
+let y = ler('Casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W a 15 metros da caixa, ar de 12000 BTU. Entrada bifásica com geral de 50.');
+a.equal(q('Casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W a 15 metros da caixa, ar de 12000 BTU. Entrada bifásica com geral de 50.'), 'luz/8/0/0/0/0/0 tom/12/0/0/0/0/0 chu/1/7500/15/0/0/0 ar/1/1200/0/0/0/0'); a.equal(y.fases, 2); a.equal(y.geral, 50); a.equal(y.sobra.length, 0, y.sobra.join());
+a.equal(q('dois chuveiros de 5.500w com cabo de 6mm e disjuntor de 32A'), 'chu/1/5500/0/6/32/0 chu/1/5500/0/6/32/0');
+a.equal(q('6 lâmpadas e 4 interruptores, 10 tomadas com cabo 2,5mm, 4 tomadas na cozinha, um cooktop de 7 kw'), 'luz/6/0/0/0/0/4 tom/10/0/0/2.5/0/0 coz/4/0/0/0/0/0 cook/1/7000/0/0/0/0');
+a.equal(q('ar de 9 mil btus no quarto 220v, uma bomba, 3 spots'), 'ar/1/900/0/0/0/0 bomba/1/0/0/0/0/0 luz/3/0/0/0/0/0'); a(ler('uma jacuzzi com hidromassagem').sobra.length);
 console.log('tudo certo:', L.length, 'materiais no exemplo');

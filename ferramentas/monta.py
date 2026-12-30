@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://shinoia.github.io/fiocerto/';BASE='/fiocerto/';VS,VP='0002','0001';NOME='Fio Certo'
+SITE='https://shinoia.github.io/fiocerto/';BASE='/fiocerto/';VS,VP='0003','0002';NOME='Fio Certo'
 TIT='Fio Certo: orçamento de instalação elétrica'
 DES='Descreva a instalação e receba a lista de material, com bitola, disjuntor e preço médio pesquisado no Google. Grátis para eletricistas.'
 def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
@@ -91,7 +91,7 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <p class="dica">Média de preços anunciados na internet, sem frete. A loja do bairro pode cobrar diferente.</p>
 <div class="acoes nimp"><a class="botao" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Mandar no WhatsApp</a><button type="button" class="botao claro" id="salva">Guardar na conta</button><button type="button" class="botao claro" id="imprime">Imprimir ou PDF</button><button type="button" class="botao claro" id="copia">Copiar</button></div>
 <p class="msg nimp" id="msai" role="status"></p>
-</div></section>''',('calculo.js','app.js'))
+</div></section>''',('calculo.js','leitor.js','app.js'))
 ver=lambda i:f'<label class="ver"><input type="checkbox" data-ver="{i}"> Mostrar senha</label>'
 inp=lambda i,l,x='':f'<div><label for="{i}">{l}</label><input id="{i}" {x}></div>'
 pag('conta/index.html','Minha conta no Fio Certo','Entre para guardar seus orçamentos de instalação elétrica.',f'''<div class="meio sec"><h1>Minha conta</h1>
@@ -115,11 +115,11 @@ pag('como-funciona/index.html','Como o Fio Certo calcula o orçamento','De onde 
 <h2>Quantidade</h2>
 <p>A conta usa a distância até o primeiro ponto, mais 3 metros entre um ponto e o seguinte, mais 10% de sobra. É uma média. Se você já mediu, troque a quantidade na lista.</p>
 <h2>Preços</h2>
-<p>Quando você toca em pesquisar, o site procura cada material no Google Shopping, separa os anúncios do produto certo, tira os preços muito fora da curva e faz a média. A mesma pesquisa vale por até 6 horas. Em cada material dá para ver as lojas, o menor e o maior preço.</p>
+<p>Quando você toca em pesquisar, o site procura cada material no Google Shopping, separa os anúncios do produto certo, tira os preços muito fora da curva e faz a média. Cada preço pesquisado vale por alguns dias para todos os usuários, com a data à vista, e depois é pesquisado de novo. Em cada material dá para ver as lojas, o menor e o maior preço.</p>
 <p>Se o Google não responder, aparece o último preço guardado, com a data. O frete não entra.</p>
 <h2 id="dados">Seus dados</h2>
 <p>Sem conta, o orçamento fica só no seu aparelho. Com conta, guardamos seu nome, usuário, e-mail, celular se você informar, e os orçamentos que você mandar guardar. A senha fica embaralhada. Não vendemos nem repassamos esses dados.</p>
-<p>O texto da descrição é lido por inteligência artificial (Gemini, do Google) e não fica guardado na nossa planilha. Não escreva nome, endereço nem documento do cliente nele. Para apagar sua conta, use o contato abaixo.</p>
+<p>O texto da descrição é lido no seu aparelho. Só quando sobra algo sem entender ele vai para uma inteligência artificial (Gemini, do Google). Ele não fica guardado na nossa planilha. Não escreva nome, endereço nem documento do cliente nele. Para apagar sua conta, use o contato abaixo.</p>
 <h2 id="contato">Contato</h2>
 <form id="fcont" class="form"><div><label for="cnome">Nome</label><input id="cnome" autocomplete="name" maxlength="80" required></div><div><label for="cmail">E-mail</label><input id="cmail" type="email" autocomplete="email" maxlength="80" required></div><div><label for="cmsg">Mensagem</label><textarea id="cmsg" rows="5" maxlength="2000" required></textarea></div><div class="pote" aria-hidden="true"><label for="csite">Não preencha</label><input id="csite" tabindex="-1" autocomplete="off"></div><button class="botao">Enviar</button><p class="msg" id="mcont" role="status"></p></form></div>''',(),'../')
 pag('404.html','Página não encontrada no Fio Certo','Página não encontrada','<div class="meio sec"><h1>Esta página não existe</h1><p>O endereço pode ter mudado. Volte ao início e faça seu orçamento.</p><p><a class="botao" href="./">Ir para o início</a></p></div>',(),'',False,f'<base href="{BASE}">')
