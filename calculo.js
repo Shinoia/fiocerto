@@ -54,7 +54,7 @@ function terra(b){return b<=16?b:b<=35?16:25}
 /* ---------- material: nome, unidade, o que procurar no Google, palavras obrigatórias, proibidas e quanto vem na embalagem ---------- */
 var UNI=['kit','pacote','unidades','unid','pecas','pcs','usado','conjunto com','atacado'];
 function mm(b){var s=String(b);return s+'mm|'+s+' mm|'+s+'mm2'}
-function cabo(b){return{id:'cabo'+b,g:'Cabos',n:'Cabo flexível '+nb(b)+' mm² 750 V',u:'m',q:'cabo flexível '+nb(b)+'mm 750v rolo 100 metros',tem:['cabo|fio',mm(b),'100m|100 m|100 metros|100mt'],nao:['paralelo','polarizado',' pp ','aluminio','duplex','automotivo','usado','cca'],emb:100,loja:'rolo de 100 m'}}
+function cabo(b){return{id:'cabo'+b,g:'Cabos',n:'Cabo flexível '+nb(b)+' mm² 750 V',u:'m',q:b<10?'cabo flexível '+nb(b)+'mm 750v rolo 100 metros':'cabo flexível '+b+'mm² 750v 100m sil prysmian corfio cobrecom',tem:['cabo|fio',mm(b),'100m|100 m|100 metros|100mt'],nao:['paralelo','polarizado',' pp ','aluminio','duplex','automotivo','usado','cca'],emb:100,loja:'rolo de 100 m'}}
 function disj(p,a){var t=['mono','bi','tri'][p-1];return{id:'dj'+p+'_'+a,g:'Caixa de luz',n:'Disjuntor DIN '+t+'polar '+a+' A curva C',u:'un',q:'disjuntor din '+t+'polar '+a+'a curva c',tem:['disjuntor',t+'|'+p+'p',a+'a|'+a+' a'],nao:UNI.concat(['nema','caixa moldada','motor','dr ']),emb:1}}
 function un(id,g,n,q,tem,nao,emb,loja,u){return{id:id,g:g,n:n,u:u||'un',q:q,tem:tem,nao:nao||UNI,emb:emb||1,loja:loja||''}}
 function materiais(o){
@@ -70,11 +70,11 @@ function materiais(o){
   if(c.tipo==='luz'){fio(r.bit,c.inter*6,'retorno');duto(c.inter*3,false);
    add(un('octo','Eletrodutos e caixas','Caixa de luz octogonal 4x4 para teto','caixa de luz octogonal 4x4 pvc eletroduto',['caixa','octogonal|4x4'],UNI),c.qtd);
    add(un('cx42','Eletrodutos e caixas','Caixa de embutir 4x2','caixa de luz 4x2 embutir pvc',['caixa','4x2'],UNI.concat(['placa','tampa','tomada'])),c.inter);
-   add(un('inter','Tomadas e interruptores','Interruptor simples com placa 4x2','interruptor simples 10a com placa 4x2',['interruptor','4x2|placa|completo|conjunto'],['kit','unidades','duplo','triplo','paralelo','tomada','inteligente','wifi','touch','usado']),c.inter);
+   add(un('inter','Tomadas e interruptores','Interruptor simples com placa 4x2','interruptor simples 10a com placa 4x2',['interruptor','4x2|placa|completo|conjunto'],['kit','unidades','interruptores','duplo','triplo','paralelo','tomada','inteligente','wifi','touch','usado']),c.inter);
    if(o.lamp){add(un('plafon','Luminárias','Plafon com soquete E27','plafon simples soquete e27 branco',['plafon'],UNI.concat(['led'])),c.qtd);add(un('lamp','Luminárias','Lâmpada LED 9 W E27','lâmpada led bulbo 9w e27',['lampada','9w|9 w'],UNI.concat(['inteligente','wifi'])),c.qtd)}
   }else if(t.fixo){add(un('conp','Tomadas e interruptores','Conector de porcelana 3 polos','conector porcelana 3 polos chuveiro 10mm',['conector','porcelana|ceramic'],UNI),c.qtd);add(un('cx42','Eletrodutos e caixas','Caixa de embutir 4x2','caixa de luz 4x2 embutir pvc',['caixa','4x2'],UNI.concat(['placa','tampa','tomada'])),c.qtd);add(un('cego','Tomadas e interruptores','Placa 4x2 com furo para saída de fio','placa 4x2 saída de fio',['placa','4x2','saida|furo'],UNI),c.qtd)}
   else{var a20=c.tipo==='coz'||!t.pts||r.bit>=4;add(un('cx42','Eletrodutos e caixas','Caixa de embutir 4x2','caixa de luz 4x2 embutir pvc',['caixa','4x2'],UNI.concat(['placa','tampa','tomada'])),c.qtd);
-   add(a20?un('tom20','Tomadas e interruptores','Tomada 2P+T 20 A com placa 4x2','tomada 2p+t 20a com placa 4x2',['tomada','20a|20 a'],['kit','unidades','dupla','usb','inteligente','wifi','usado','industrial']):un('tom10','Tomadas e interruptores','Tomada 2P+T 10 A com placa 4x2','tomada 2p+t 10a com placa 4x2',['tomada','10a|10 a'],['kit','unidades','dupla','usb','inteligente','wifi','usado','20a']),c.qtd)}
+   add(a20?un('tom20','Tomadas e interruptores','Tomada 2P+T 20 A com placa 4x2','tomada 2p+t 20a com placa 4x2',['tomada','20a|20 a'],['kit','unidades','dupla','interruptor','tomadas','usb','inteligente','wifi','usado','industrial']):un('tom10','Tomadas e interruptores','Tomada 2P+T 10 A com placa 4x2','tomada 2p+t 10a com placa 4x2',['tomada','10a|10 a'],['kit','unidades','dupla','interruptor','tomadas','usb','inteligente','wifi','usado','20a']),c.qtd)}
   pontos+=c.qtd});
  var q=null;
  if(o.quadro){

@@ -6,9 +6,10 @@
  *   GEMINI_KEY  entende a descrição escrita ou falada
  *   RESEND_KEY  envio de e-mail (sem ela, sai pela conta Google dona da planilha)
  */
-const VERSAO_PLANILHA = '0003';
+const VERSAO_PLANILHA = '0004';
 const NOME = 'Qual Fio?';
-const SITE = 'https://shinoia.github.io/fiocerto/';
+const SITE = 'https://qualfio.com.br/';
+const ORIGEM = 'Google Shopping 2'; // mude o número quando a conta da média mudar: os preços antigos deixam de valer
 const REMETENTE = 'Qual Fio <qualfio@estudaevai.com.br>';
 const CONTATO_EMAIL = 'contato@estudaevai.com.br';
 const LINHA_USUARIOS = 21; // contas criadas no site ficam abaixo da linha 20
@@ -23,6 +24,7 @@ const CAB = {
 const AJUSTES = [
   ['Pesquisa ligada', 'SIM', 'SIM pesquisa preços no Google. NÃO usa só os preços guardados.'],
   ['Validade do preço', '7', 'Por quantos dias um preço pesquisado vale para todos, sem gastar crédito.'],
+  ['Cobre por kg', '65', 'Cabo anunciado por menos que o cobre que ele teria não entra na média.'],
   ['Itens sem conta', '40', 'Quantos materiais cada aparelho sem conta pode pesquisar por dia.'],
   ['Itens com conta', '150', 'Quantos materiais cada usuário pode pesquisar por dia.'],
   ['Teto por dia', '300', 'Total de pesquisas do site por dia. Protege os créditos.'],
@@ -79,8 +81,9 @@ function precos_(ss, d) {
   const aj = ajustes_(ss), cache = CacheService.getScriptCache(), chave = props_().getProperty('SERPER_KEY');
   const itens = (Array.isArray(d.itens) ? d.itens : []).slice(0, 8).map(function (i) {
     const t = function (v) { return (Array.isArray(v) ? v : []).slice(0, 14).map(function (x) { return norma_(String(x).slice(0, 60)); }).filter(String); };
-    const o = { id: String(i.id || '').slice(0, 90), q: limpa_(i.q, 90), tem: t(i.tem), nao: t(i.nao) };
-    o.k = 'P1_' + base64_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, JSON.stringify([o.q.toLowerCase(), o.tem, o.nao]), Utilities.Charset.UTF_8));
+    const o = { id: String(i.id || '').slice(0, 90), q: limpa_(i.q, 90), tem: t(i.tem), nao: t(i.nao), cobre: 0 };
+    const c = /^cabo flexivel ([\d.]+) ?mm2?\b/.exec(norma_(o.q)); if (c) o.cobre = Number(c[1]) * 100 * 0.0089 * aj.cobre; // rolo de 100 m: quanto vale só o cobre
+    o.k = 'P2_' + base64_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, JSON.stringify([o.q.toLowerCase(), o.tem, o.nao]), Utilities.Charset.UTF_8));
     return o;
   }).filter(function (o) { return o.q.length > 2; });
   if (!itens.length) return erro_('Nenhum material para pesquisar.');
@@ -91,11 +94,11 @@ function precos_(ss, d) {
     if (!guardados) { guardados = {}; linhas_(aba_(ss, 'PRECOS'), 8).forEach(function (l) { guardados[sem_(l[0]).trim()] = l; }); }
     const l = guardados[sem_(o.q).trim()], v = l ? valor_(l[1]) : 0; if (!v) return null;
     let lojas = []; try { lojas = JSON.parse(l[7] || '[]'); } catch (e) { /* sem lojas */ }
-    return { medio: v, menor: valor_(l[2]) || v, maior: valor_(l[3]) || v, n: Number(l[4]) || 1, data: String(l[5]), lojas: lojas };
+    return { medio: v, menor: valor_(l[2]) || v, maior: valor_(l[3]) || v, n: Number(l[4]) || 1, data: String(l[5]), lojas: lojas, velho: String(l[6]) !== ORIGEM };
   };
   itens.forEach(function (o) {
     const g = cache.get(o.k); if (g) { saida[o.id] = JSON.parse(g); return; }
-    const p = daPlanilha(o); if (p && dias_(p.data) < aj.validade) { saida[o.id] = p; return; }
+    const p = daPlanilha(o); if (p && !p.velho && dias_(p.data) < aj.validade) { saida[o.id] = p; return; }
     novos.push(o);
   });
   let erro = '';
@@ -137,9 +140,9 @@ function resume_(ofertas, o) {
     return false; }); };
   const v = [];
   ofertas.slice(0, 60).forEach(function (f) {
-    const t = ' ' + norma_(f.title) + ' ', p = valor_(f.price);
-    if (!p || !o.tem.every(function (a) { return bate(t, a); }) || o.nao.some(function (a) { return t.indexOf(a) >= 0; })) return;
-    v.push({ loja: limpa_(f.source, 40), nome: limpa_(f.title, 110), preco: p, url: /^https:\/\//.test(String(f.link)) ? String(f.link).slice(0, 500) : '' });
+    const t = ' ' + norma_(f.title) + ' ', qt = pacote_(t), p = Math.round(valor_(f.price) / qt * 100) / 100;
+    if (!p || (qt === 1 && /\bkit\b/.test(t)) || p < o.cobre || !o.tem.every(function (a) { return bate(t, a); }) || o.nao.some(function (a) { return t.indexOf(a) >= 0; })) return;
+    v.push({ loja: limpa_(f.source, 40), nome: limpa_(f.title, 110), preco: p, url: link_(f) });
   });
   if (!v.length) return null;
   v.sort(function (a, b) { return a.preco - b.preco; });
@@ -157,13 +160,21 @@ function valor_(p) {
   const m = /(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?(?!\d)/.exec(String(p || '').replace(/\s/g, ''));
   return m ? Number(m[1].replace(/\./g, '') + '.' + (m[2] || '0')) : 0;
 }
+/** Quantas peças o anúncio vende: "kit 10 conectores", "10x conector", "conector c/ 10 unidades". */
+function pacote_(t) {
+  const m = /^\s*(?:(?:kit|pacote|combo|cartela|caixa)\s+)?(?:c\/\s*|com\s+)?(\d{1,3})\s*(?:x|unidades?|unid|un|pcs|pecas?|pc)?\s+(?!metros|polos|vias|modulos|disjuntores|amperes)(?=[a-z]{3})/.exec(t)
+    || /\b(\d{1,3})\s*(?:unidades|unid|pecas|pcs)\b/.exec(t) || /\b(?:kit|pacote|cartela)\s+(?:c\/\s*|com\s+)?(\d{1,3})\s+(?=[a-z]{4})/.exec(t);
+  const n = m ? Number(m[1]) : 1;
+  return n > 1 && n <= 500 ? n : 1;
+}
+function link_(f) { const u = [f.link, f.productLink, f.product_link].filter(function (x) { return /^https?:\/\//.test(String(x)); })[0]; return u ? String(u).replace(/^http:/, 'https:').slice(0, 500) : ''; }
 function norma_(t) { return sem_(t).replace(/²/g, '2').replace(/(\d),(\d)/g, '$1.$2').replace(/\s+/g, ' '); }
 function guardaPrecos_(ss, l) {
   const sh = aba_(ss, 'PRECOS'), nomes = linhas_(sh, 1).map(function (x) { return String(x[0]).toLowerCase(); });
   const dinheiro = function (n) { return n.toFixed(2).replace('.', ','); };
   l.forEach(function (x) {
     let i = nomes.indexOf(x[0].toLowerCase()); if (i < 0) { i = nomes.length; nomes.push(x[0].toLowerCase()); }
-    if (i < 1500) escreve_(sh, i + 2, [x[0], dinheiro(x[1].medio), dinheiro(x[1].menor), dinheiro(x[1].maior), String(x[1].n), x[1].data, 'Google Shopping', JSON.stringify(x[1].lojas)]);
+    if (i < 1500) escreve_(sh, i + 2, [x[0], dinheiro(x[1].medio), dinheiro(x[1].menor), dinheiro(x[1].maior), String(x[1].n), x[1].data, ORIGEM, JSON.stringify(x[1].lojas)]);
   });
 }
 
@@ -361,7 +372,7 @@ function usuario_(ss, d) {
 function ajustar_(ss, d) {
   const u = sessao_(ss, d); if (!u) return sair_();
   if (u.perfil !== 'SUPREME') return erro_('Só a conta TÉCNICA pode mudar os ajustes.');
-  const novo = { 'Pesquisa ligada': d.ligada ? 'SIM' : 'NÃO', 'Aviso': limpa_(d.aviso, 200) }, nums = { 'Validade do preço': d.validade, 'Itens sem conta': d.semConta, 'Itens com conta': d.comConta, 'Teto por dia': d.teto, 'Leituras por dia': d.leituras };
+  const novo = { 'Pesquisa ligada': d.ligada ? 'SIM' : 'NÃO', 'Aviso': limpa_(d.aviso, 200) }, nums = { 'Validade do preço': d.validade, 'Cobre por kg': d.cobre, 'Itens sem conta': d.semConta, 'Itens com conta': d.comConta, 'Teto por dia': d.teto, 'Leituras por dia': d.leituras };
   for (const k in nums) { const n = parseInt(nums[k], 10); if (!(n >= 0 && n <= 5000)) return erro_(k + ': de 0 a 5000.'); novo[k] = String(n); }
   const sh = aba_(ss, 'AJUSTES');
   linhas_(sh, 1).forEach(function (l, i) { const k = String(l[0]).trim(); if (Object.prototype.hasOwnProperty.call(novo, k)) sh.getRange(i + 2, 2).setNumberFormat('@').setValue(novo[k]); });
@@ -375,7 +386,7 @@ function ajustes_(ss) {
   const m = {}, sh = ss.getSheetByName('AJUSTES');
   (sh ? linhas_(sh, 2) : []).forEach(function (l) { m[String(l[0]).trim()] = String(l[1]).trim(); });
   const num = function (k, p) { const n = parseInt(m[k], 10); return n >= 0 ? Math.min(n, 5000) : p; };
-  const a = { ligada: !/^n/i.test(m['Pesquisa ligada'] || 'SIM'), validade: num('Validade do preço', 7), semConta: num('Itens sem conta', 40), comConta: num('Itens com conta', 150), teto: num('Teto por dia', 300), leituras: num('Leituras por dia', 200), aviso: limpa_(m['Aviso'], 200) };
+  const a = { ligada: !/^n/i.test(m['Pesquisa ligada'] || 'SIM'), validade: num('Validade do preço', 7), cobre: num('Cobre por kg', 65), semConta: num('Itens sem conta', 40), comConta: num('Itens com conta', 150), teto: num('Teto por dia', 300), leituras: num('Leituras por dia', 200), aviso: limpa_(m['Aviso'], 200) };
   cache.put('ajustes', JSON.stringify(a), 300);
   return a;
 }

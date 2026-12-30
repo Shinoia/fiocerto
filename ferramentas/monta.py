@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://shinoia.github.io/fiocerto/';BASE='/fiocerto/';VS,VP='0004','0003';NOME='Qual Fio?'
+SITE='https://shinoia.github.io/fiocerto/';BASE='/fiocerto/';VS,VP='0005','0004';NOME='Qual Fio?'
 TIT='Qual Fio? Orçamento de instalação elétrica'
 DES='Descreva a instalação e receba a lista de material, com bitola, disjuntor e preço médio pesquisado no Google. Grátis para eletricistas.'
 def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
@@ -115,7 +115,7 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <h2>Quantidade</h2>
 <p>A conta usa a distância até o primeiro ponto, mais 3 metros entre um ponto e o seguinte, mais 10% de sobra. É uma média. Se você já mediu, troque a quantidade na lista.</p>
 <h2>Preços</h2>
-<p>Quando você toca em pesquisar, o site procura cada material no Google Shopping, separa os anúncios do produto certo, tira os preços muito fora da curva e faz a média. Cada preço pesquisado vale por alguns dias para todos os usuários, com a data à vista, e depois é pesquisado de novo. Em cada material dá para ver as lojas, o menor e o maior preço.</p>
+<p>Quando você toca em pesquisar, o site procura cada material no Google Shopping, separa os anúncios do produto certo, divide o preço quando o anúncio é de um pacote, tira os preços muito fora da curva e faz a média. Cabo mais barato que o cobre que ele deveria ter fica de fora: costuma ser cabo fora da norma. Cada preço pesquisado vale por alguns dias para todos os usuários, com a data à vista, e depois é pesquisado de novo. Em cada material dá para ver as lojas, o menor e o maior preço.</p>
 <p>Se o Google não responder, aparece o último preço guardado, com a data. O frete não entra.</p>
 <h2 id="dados">Seus dados</h2>
 <p>Sem conta, o orçamento fica só no seu aparelho. Com conta, guardamos seu nome, usuário, e-mail, celular se você informar, e os orçamentos que você mandar guardar. A senha fica embaralhada. Não vendemos nem repassamos esses dados.</p>

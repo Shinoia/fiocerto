@@ -45,4 +45,9 @@ a.equal(q('Casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W a 15 metros 
 a.equal(q('dois chuveiros de 5.500w com cabo de 6mm e disjuntor de 32A'), 'chu/1/5500/0/6/32/0 chu/1/5500/0/6/32/0');
 a.equal(q('6 lâmpadas e 4 interruptores, 10 tomadas com cabo 2,5mm, 4 tomadas na cozinha, um cooktop de 7 kw'), 'luz/6/0/0/0/0/4 tom/10/0/0/2.5/0/0 coz/4/0/0/0/0/0 cook/1/7000/0/0/0/0');
 a.equal(q('ar de 9 mil btus no quarto 220v, uma bomba, 3 spots'), 'ar/1/900/0/0/0/0 bomba/1/0/0/0/0/0 luz/3/0/0/0/0/0'); a(ler('uma jacuzzi com hidromassagem').sobra.length);
+const N = t => g.pacote_(' ' + g.norma_(t) + ' ');
+[['Kit 10 Conector Emenda Rápida 3 Vias', 10], ['10x Conector Alavanca 3 Vias', 10], ['10pcs Conectores De Fio', 10], ['4 Caixa De Luz Octogonal Simples 4x4', 4], ['2 Protetores Surto Dps 275v', 2], ['Conector 3 vias c/ 50 unidades', 50], ['Caixa de Luz 4x2 Embutir', 1], ['Disjuntor 16A Curva C', 1], ['Fita Isolante 19mm x 20m', 1], ['20 metros fita isolante', 1], ['Quadro Embutir 24 Disjuntores', 1], ['Conector de Porcelana 3 Polos', 1], ['4x4 caixa octogonal', 1], ['Kit Quadro com barramentos', 1], ['Rolo 100 Metros Cabo Flexível 2,5mm²', 1]].forEach(x => a.equal(N(x[0]), x[1], x[0]));
+Object.keys(ca).forEach(k => delete ca[k]); const cb = FC.BIT.map(b => FC.materiais({ rede: '127', fases: 2, circ: [Object.assign(FC.novo('out'), { bit: b })] }).lista.find(m => m.id === 'cabo' + b));
+u.loja = () => [F('Cabo Flexível 10mm 100m barato', 'R$ 304,10'), F('Cabo Flexível 10mm² 100m Sil', 'R$ 1.383,21')];
+r = post({ acao: 'precos', aparelho: 'novo1', itens: [{ id: 'c', q: cb[4].q, tem: cb[4].tem, nao: cb[4].nao }] }); a.equal(r.precos.c.medio, 1383.21); a.equal(r.precos.c.n, 1);
 console.log('tudo certo:', L.length, 'materiais no exemplo');
