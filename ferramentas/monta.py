@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://shinoia.github.io/fiocerto/';BASE='/fiocerto/';VS,VP='0001','0001';NOME='Fio Certo'
+SITE='https://shinoia.github.io/fiocerto/';BASE='/fiocerto/';VS,VP='0002','0001';NOME='Fio Certo'
 TIT='Fio Certo: orçamento de instalação elétrica'
 DES='Descreva a instalação e receba a lista de material, com bitola, disjuntor e preço médio pesquisado no Google. Grátis para eletricistas.'
 def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
