@@ -66,11 +66,26 @@ function calcula(){R=FC.materiais(D.o)}
 function tudo(abre){calcula();desenha();circuitos(abre);lista();ajustaCaixa();$('ex').hidden=!D.ex;salvaLocal()}
 function parte(){calcula();desenha();D.o.circ.forEach(function(c,i){var s=document.querySelector('#c'+i+' summary');if(s)s.innerHTML=linhaCirc(i)});lista();avisoCaixa();salvaLocal()}
 /* ---------- caixa de luz ---------- */
-var CX=['rede','fases','geral','dr','ramal','duto'],CB=['quadro','qext','padrao','lamp'];
-function ajustaCaixa(){CX.forEach(function(k){$('k_'+k).value=D.o[k]});CB.forEach(function(k){$('k_'+k).checked=!!D.o[k]});avisoCaixa()}
+var CX=['dis','rede','fases','geral','dr','ramal','duto'],CB=['quadro','qext','padrao','lamp'];
+function ajustaCaixa(){CX.forEach(function(k){$('k_'+k).value=D.o[k]==null?'':D.o[k]});CB.forEach(function(k){$('k_'+k).checked=!!D.o[k]});avisoCaixa()}
 function avisoCaixa(){var a=[],G=R.geral;if(G.fraco)a.push('O disjuntor geral ou o cabo de entrada está pequeno: a demanda estimada é de '+G.I.toFixed(0)+' A.');if(R.quadro&&R.quadro.cheio)a.push('Passou de 72 módulos. Divida em dois quadros.');
- $('ventr').textContent='Entrada calculada: disjuntor geral de '+G.dj+' A e cabo de '+nb(G.bit)+' mm².';$('acx').textContent=a.join(' ')}
-CX.forEach(function(k){$('k_'+k).addEventListener('change',function(){D.o[k]=k==='rede'||k==='dr'||k==='duto'?this.value:Math.min(500,num(this.value));D.ex=false;k==='rede'?tudo():parte()})});
+ $('ventr').textContent='Entrada calculada: disjuntor geral de '+G.dj+' A e cabo de '+nb(G.bit)+' mm².';$('acx').textContent=a.join(' ');norma()}
+/* ---------- o que a distribuidora pede ---------- */
+function norma(){var b=$('dist'),v=D.o.dis||'',n=R.geral.nor,G=R.geral,h='',F=['','uma fase','duas fases','três fases'][+D.o.fases];b.hidden=!v;$('dica').hidden=!!n;if(!v){b.innerHTML='';return}
+ var V=function(x){return String(x).replace('.',',')};
+ if(!n)h='<p><b>'+e(v.replace(/^sem:/,''))+'</b>: ainda não temos a norma desta distribuidora conferida. O site usa o cálculo pela NBR 5410. Confira disjuntor, cabo e caixa na norma dela antes de comprar.</p>';
+ else{h='<h3>Padrão '+e(n.d.n)+' ('+e(n.d.uf)+')</h3>';
+  if(!n.fases)h+='<p class="alerta">A tabela desta distribuidora não tem entrada com '+F+' em '+(D.o.rede==='220'?'220/380':'127/220')+' V. Mude as fases.</p>';
+  else if(!n.c)h+='<p class="alerta">'+(n.k?'A demanda de '+V((G.S/1000).toFixed(1))+' kVA':'A carga de '+V((G.total/1000).toFixed(1))+' kW')+' não cabe numa entrada com '+F+'. A maior é a '+e(n.max[0])+', até '+V(n.max[1])+(n.k?' kVA':' kW')+' e '+n.max[2]+' A.'+(+D.o.fases<3?' Aumente as fases.':' Consulte a distribuidora.')+'</p>';
+  else{var c=n.c;h+='<dl><dt>Categoria</dt><dd>'+e(c.cat)+', até '+V(c.ate)+(n.k?' kVA de demanda':' kW instalados')+'</dd><dt>Disjuntor geral</dt><dd>'+c.dj+' A</dd><dt>Cabo de entrada</dt><dd>'+(c.bit?nb(c.bit)+' mm² de cobre, no mínimo':'fornecido pela distribuidora')+'</dd><dt>Eletroduto</dt><dd>'+e(c.duto)+'</dd><dt>DPS no padrão</dt><dd>'+(n.d.dps?'obrigatório':'a norma dela não obriga')+'</dd></dl>';
+   if(c.dj>125)h+='<p class="alerta">Acima de 125 A o disjuntor é de caixa moldada. A lista de materiais abaixo não cobre essa entrada: peça projeto.</p>';
+   else if(G.dj!==c.dj)h+='<p class="alerta">Você escolheu '+G.dj+' A no disjuntor geral, mas a tabela da distribuidora pede '+c.dj+' A nesta categoria.</p>'}
+  var menos=+D.o.fases>1&&n.c&&!(+D.o.fases===2&&D.o.rede!=='220'&&R.circ.some(function(c){return c.polos===2}))?FC_CAT(D.o.dis,D.o.rede,D.o.fases-1,G.total/1000,G.S/1000,0,0):null;
+  if(menos&&menos.c)h+='<p>Esta carga também cabe numa entrada com '+(+D.o.fases===3?'duas fases':'uma fase')+', categoria '+e(menos.c.cat)+'. Confirme se a distribuidora aceita mais fases para ela.</p>';
+  if(n.d.obs)h+='<p>'+e(n.d.obs)+'</p>';
+  h+='<p class="dica">Fonte: <a href="'+e(n.d.link)+'" target="_blank" rel="noopener noreferrer">'+e(n.d.norma)+'</a>, '+(n.d.pag.indexOf(' e ')+n.d.pag.indexOf(' a ')>-2?'páginas ':'página ')+n.d.pag+'. Conferido em 30/12/2026, para rede aérea. A demanda é estimada: quem confirma a categoria é a distribuidora.</p>'}
+ b.innerHTML=h}
+CX.forEach(function(k){$('k_'+k).addEventListener('change',function(){D.o[k]=k==='dis'||k==='rede'||k==='dr'||k==='duto'?this.value:Math.min(500,num(this.value));var dd=k==='dis'&&FC_DIS[this.value];if(dd){D.o.geral=0;if(!dd.r[D.o.rede])D.o.rede=Object.keys(dd.r)[0]}D.ex=false;k==='rede'||k==='dis'?tudo():parte()})});
 CB.forEach(function(k){$('k_'+k).addEventListener('change',function(){D.o[k]=this.checked;D.ex=false;parte()})});
 
 $('circ').addEventListener('change',function(ev){var t=ev.target,k=t.getAttribute('data-k'),c=D.o.circ[t.getAttribute('data-i')];if(!k||!c)return;
@@ -105,7 +120,7 @@ $('buscar').addEventListener('click',function(){
  function fim(){buscando=false;b.disabled=false;$('prog').hidden=true;$('pbar').style.width=0;var c=conta();$('mbusca').textContent=aviso||(c.falta?'Pesquisa pronta. Onde não achei oferta certa, digite o preço.':'Pesquisa pronta.')}
 });
 /* ---------- leitura do texto ---------- */
-function aplica(L){var m=$('mler'),o=Object.assign(FC.exemplo(),{circ:[],extra:[]});
+function aplica(L){var m=$('mler'),o=Object.assign(FC.exemplo(),{circ:[],extra:[],dis:D.o.dis||''});if(FC_DIS[o.dis]&&!FC_DIS[o.dis].r[o.rede])o.rede=Object.keys(FC_DIS[o.dis].r)[0];
   if(L.rede==='220'||L.rede==='127')o.rede=L.rede;if(L.fases>=1&&L.fases<=3)o.fases=Math.round(L.fases);if(L.geral>0)o.geral=FC.DJ.indexOf(L.geral)>=0?L.geral:0;if(L.ramal>0)o.ramal=Math.min(500,L.ramal);o.padrao=!!L.padrao;
   L.circuitos.slice(0,40).forEach(function(x){if(!T[x.tipo])return;var c=FC.novo(x.tipo),lim=function(v,a,z){return Math.min(z,Math.max(a,Math.round(v)))};if(x.nome)c.nome=String(x.nome).slice(0,50);if(x.local)c.local=String(x.local).slice(0,20);if(x.qtd>0)c.qtd=lim(x.qtd,1,60);if(x.w>0)c.w=lim(x.w,1,30000);if(x.v==='220')c.v='220';if(x.v==='127')c.v='fn';if(x.dist>0)c.dist=lim(x.dist,1,300);if(FC.BIT.indexOf(x.bit)>=0)c.bit=x.bit;if(FC.DJ.indexOf(x.dj)>=0)c.dj=x.dj;if(x.tipo==='luz')c.inter=x.inter>0?lim(x.inter,0,60):Math.ceil(c.qtd*.7);if(o.rede==='220')c.v='fn';o.circ.push(c)});
   (L.extra||[]).slice(0,20).forEach(function(x){if(x.nome)o.extra.push({n:String(x.nome).slice(0,80),qtd:x.qtd>0?x.qtd:1})});

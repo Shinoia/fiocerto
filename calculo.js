@@ -1,6 +1,7 @@
 /* Contas da instalação. Tudo aqui roda no aparelho, sem internet.
    Base: ABNT NBR 5410 (cobre, PVC 70 °C, eletroduto embutido, método B1, ambiente a 30 °C). */
 (function(G){
+var CAT=G.FC_CAT||(typeof require==='function'?require('./distribuidoras.js').FC_CAT:function(){return null});
 var BIT=[1.5,2.5,4,6,10,16,25,35,50],
  IZ2=[17.5,24,32,41,57,76,101,125,151],IZ3=[15.5,21,28,36,50,68,89,110,134], /* 2 e 3 condutores carregados */
  QT=[27.6,16.9,10.6,7.07,4.23,2.68,1.71,1.25,0.94], /* queda em V/(A.km), circuito de 2 condutores */
@@ -51,10 +52,11 @@ var FE=[1,1,.84,.76,.7,.65,.6,.57,.54,.52];
 function geral(o,cs){
  var a=0,b=0,n=0;o.circ.forEach(function(c,i){if(/^(luz|tom|coz)$/.test(c.tipo))a+=cs[i].S;else{b+=cs[i].S;n+=c.qtd}});
  var S=a*dem(a)+b*(n?FE[Math.min(10,n)-1]:1),f=+o.fases,V=o.rede==='220'?[220,380,658][f-1]:[127,220,381][f-1],I=S/V,
-  maior=Math.max.apply(null,[0].concat(cs.map(function(c){return c.dj}))),dj=+o.geral||DJ.filter(function(d){return d>=I&&d>=maior&&d>=32})[0]||125,k=0,tab=f===3?IZ3:IZ2;
+  maior=Math.max.apply(null,[0].concat(cs.map(function(c){return c.dj}))),nor=CAT(o.dis,o.rede,f,(a+b)/1000,S/1000,I,maior),nc=nor&&nor.c&&nor.c.dj<=125?nor.c:null,dj=+o.geral||(nc?nc.dj:0)||DJ.filter(function(d){return d>=I&&d>=maior&&d>=32})[0]||125,k=0,tab=f===3?IZ3:IZ2;
  while(k<BIT.length-1&&(tab[k]<dj||BIT[k]<6))k++;
- return{S:S,total:a+b,I:I,dj:dj,bit:BIT[k],fraco:dj<I||tab[k]<dj}}
-function terra(b){return b<=16?b:b<=35?16:25}
+ var bit=BIT[k];if(nc&&dj===nc.dj&&nc.bit>bit)bit=nc.bit; /* nunca abaixo do que a norma da distribuidora pede */
+ return{S:S,total:a+b,I:I,dj:dj,bit:bit,nor:nor,fraco:dj<I||(bit===BIT[k]&&tab[k]<dj)}}
+function terra(b){return b<=16?b:b<=35?16:b<=50?25:35}
 /* ---------- material: nome, unidade, o que procurar no Google, palavras obrigatórias, proibidas e quanto vem na embalagem ---------- */
 var UNI=['kit','pacote','unidades','unid','pecas','pcs','usado','conjunto com','atacado'];
 function mm(b){var s=String(b);return s+'mm|'+s+' mm|'+s+'mm2'}
@@ -96,6 +98,7 @@ function materiais(o){
  if(o.padrao){
   add(un('med'+(f>1),'Padrão de entrada','Caixa de medição '+(f>1?'polifásica':'monofásica'),'caixa de medição padrão entrada '+(f>1?'polifásica trifásica':'monofásica'),['caixa','medic|medidor|padrao'],UNI),1);
   add(disj(f,ge.dj),1);
+  if(ge.nor&&ge.nor.d.dps){var c175=o.rede!=='220'&&/CPFL|RGE/.test(ge.nor.d.n);add(c175?un('dps175','Padrão de entrada','DPS classe II 175 V 20 kA para o padrão','dps 175v 20ka classe ii din',['dps','175','20ka|20 ka'],UNI.concat(['45ka'])):un('dpsp','Padrão de entrada','DPS classe II 275 V 20 kA para o padrão','dps 275v 20ka classe ii din',['dps','20ka|20 ka'],UNI.concat(['45ka'])),f)}
   add(un('haste','Padrão de entrada','Haste de aterramento 2,40 m cobreada','haste de aterramento 5/8 2,40m cobreada',['haste','2.4'],UNI),1);
   add(un('grampo','Padrão de entrada','Conector para haste de aterramento','conector grampo haste aterramento 5/8',['conector|grampo','haste'],UNI),1);
   add(un('cxat','Padrão de entrada','Caixa de inspeção de aterramento','caixa inspeção aterramento pvc com tampa',['caixa','inspecao|aterramento'],UNI),1)}

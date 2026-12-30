@@ -52,4 +52,10 @@ u.loja = () => [F('Cabo Flexível 10mm 100m barato', 'R$ 304,10'), F('Cabo Flex�
 r = post({ acao: 'precos', aparelho: 'novo1', itens: [{ id: 'c', q: cb[4].q, tem: cb[4].tem, nao: cb[4].nao }] }); a.equal(r.precos.c.medio, 1383.21); a.equal(r.precos.c.n, 1);
 const et = t => ler(t).circuitos.map(c => FC.etiqueta(Object.assign(FC.novo(c.tipo), { nome: c.nome }, c.local ? { local: c.local } : {}))).join();
 a.equal(et('4 tomadas na sala, 3 tomadas no quarto, chuveiro da suíte, chuveiro, 5 lâmpadas, 2 tomadas na área externa'), 'Sala,Quarto,Suíte,Banheiro,Luz,Área externa');
+// distribuidoras: tabelas em ordem e escolha da categoria
+const { FC_DIS, FC_CAT } = require('../distribuidoras.js');
+Object.values(FC_DIS).forEach(d => { a(/^https/.test(d.link) && d.norma && d.pag); Object.values(d.r).forEach(t => [1, 2, 3].forEach(f => (t[f] || []).forEach((l, i, v) => { a.equal(l.length, 5); if (i) a(l[1] >= v[i - 1][1] && l[2] > v[i - 1][2] && (!l[3] || l[3] >= v[i - 1][3]), d.n + l[0]); }))); });
+const ct = (...x) => { const r = FC_CAT(...x); return r.c && r.c.cat + '/' + r.c.dj + '/' + r.c.bit; };
+a.equal(ct('cemig', '127', 2, 15, 9, 41, 40), 'B1/63/16'); a.equal(ct('cemig', '127', 3, 60, 40, 105, 40), 'C4/125/50'); a.equal(ct('cpflp', '127', 1, 5, 4, 30, 25), 'A1/32/6'); a.equal(ct('celesc', '220', 3, 40, 35, 53, 40), 'C2/63/16'); a.equal(ct('enelsp', '127', 2, 18, 12, 55, 40), 'B4/63/16'); a.equal(ct('enelrj', '127', 3, 22, 15, 40, 40), 'C3/63/25'); a(!FC_CAT('neope', '220', 2, 5, 5, 20, 20).fases); a(!FC_CAT('cemig', '127', 1, 12, 8, 60, 40).c);
+for (const dis in FC_DIS) for (const rede in FC_DIS[dis].r) for (const fases of [1, 2, 3]) { const m = FC.materiais(Object.assign(FC.exemplo(), { dis, rede, fases, padrao: true })), G = m.geral; if (G.nor.c && G.nor.c.dj <= 125) { a.equal(G.dj, G.nor.c.dj); a(G.bit >= G.nor.c.bit && !G.fraco, dis); } a.equal(m.lista.some(i => /^dps(175|p)$/.test(i.id)), !!FC_DIS[dis].dps); }
 console.log('tudo certo:', L.length, 'materiais no exemplo');

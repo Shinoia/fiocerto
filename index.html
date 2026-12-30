@@ -13,8 +13,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://qualfio.com.br/">
 <link rel="icon" href="icones/icone.svg" type="image/svg+xml"><link rel="icon" href="icones/icone-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icones/icone-180.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="estilo.css?v=0008">
-<script src="kit.js?v=0008"></script>
+<link rel="stylesheet" href="estilo.css?v=0009">
+<script src="kit.js?v=0009"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -39,6 +39,7 @@
 <section class="sec f nimp" id="caixa"><div class="meio">
 <h2>Caixa de luz e entrada</h2>
 <div class="campos">
+<div><label for="k_dis">Distribuidora de energia</label><select id="k_dis"><option value="">Não escolhida</option><optgroup label="Norma conferida"><option value="cpflp">CPFL Paulista (SP)</option><option value="cpflt">CPFL Piratininga (SP)</option><option value="cpfls">CPFL Santa Cruz (SP, MG e PR)</option><option value="celesc">Celesc (SC)</option><option value="cemig">Cemig (MG)</option><option value="edpes">EDP Espírito Santo (ES)</option><option value="edpsp">EDP São Paulo (SP)</option><option value="enelce">Enel Ceará (CE)</option><option value="enelrj">Enel Rio (RJ)</option><option value="enelsp">Enel São Paulo (SP)</option><option value="neodf">Neoenergia Brasília (DF)</option><option value="neoba">Neoenergia Coelba (BA)</option><option value="neorn">Neoenergia Cosern (RN)</option><option value="neosp">Neoenergia Elektro (SP e MS)</option><option value="neope">Neoenergia Pernambuco (PE)</option><option value="rge">RGE (RS)</option></optgroup><optgroup label="Norma ainda não conferida"><option value="sem:Âmbar Energia (AM)">Âmbar Energia (AM)</option><option value="sem:CEEE Equatorial (RS)">CEEE Equatorial (RS)</option><option value="sem:Copel (PR)">Copel (PR)</option><option value="sem:Energisa (todas)">Energisa (todas)</option><option value="sem:Equatorial (AL, AP, GO, MA, PA e PI)">Equatorial (AL, AP, GO, MA, PA e PI)</option><option value="sem:Light (RJ)">Light (RJ)</option><option value="sem:Outra">Outra</option></optgroup></select></div>
 <div><label for="k_rede">Tensão entre fase e neutro</label><select id="k_rede"><option value="127">127 V</option><option value="220">220 V</option></select></div>
 <div><label for="k_fases">Fases na entrada</label><select id="k_fases"><option value="1">Uma (monofásica)</option><option value="2">Duas (bifásica)</option><option value="3">Três (trifásica)</option></select></div>
 <div><label for="k_geral">Disjuntor geral</label><select id="k_geral"><option value="0">Calcular</option><option value="32">32 A</option><option value="40">40 A</option><option value="50">50 A</option><option value="63">63 A</option><option value="80">80 A</option><option value="100">100 A</option><option value="125">125 A</option></select></div>
@@ -48,7 +49,8 @@
 </div>
 <div style="margin-top:12px"><label class="ver"><input type="checkbox" id="k_quadro"> Incluir o quadro de disjuntores</label><label class="ver"><input type="checkbox" id="k_qext"> Quadro de sobrepor, por fora da parede</label><label class="ver"><input type="checkbox" id="k_padrao"> Incluir o padrão de entrada (caixa do medidor e aterramento)</label><label class="ver"><input type="checkbox" id="k_lamp"> Incluir plafon e lâmpada nos pontos de luz</label></div>
 <p id="ventr"></p><p class="alerta" id="acx" role="status"></p>
-<p class="dica">O padrão de entrada muda conforme a distribuidora. Confira a norma da sua antes de comprar.</p>
+<div class="dist" id="dist" role="status" hidden></div>
+<p class="dica" id="dica">O padrão de entrada muda conforme a distribuidora. Escolha a sua acima para ver o que ela pede.</p>
 </div></section>
 <section class="sec" id="material"><div class="meio">
 <p class="imp" id="icli"></p>
@@ -74,8 +76,8 @@
 <footer><div class="meio">
 <p>O cálculo é uma ajuda para orçar. O projeto e a execução são de profissional habilitado, que confere tudo na NBR 5410, na NR-10 e na norma da distribuidora.</p>
 <nav aria-label="Rodapé"><a href="./">Fazer orçamento</a><a href="como-funciona/">Como funciona</a><a href="como-funciona/#dados">Seus dados</a><a href="como-funciona/#contato">Contato</a><a href="https://estudaevai.com.br/">Mais sites</a></nav>
-<span class="versao">Si v008 - Pla v006</span>
+<span class="versao">Si v009 - Pla v006</span>
 </div></footer>
-<script src="config.js?v=0008"></script><script src="comum.js?v=0008"></script><script src="calculo.js?v=0008"></script><script src="leitor.js?v=0008"></script><script src="app.js?v=0008"></script>
+<script src="config.js?v=0009"></script><script src="comum.js?v=0009"></script><script src="distribuidoras.js?v=0009"></script><script src="calculo.js?v=0009"></script><script src="leitor.js?v=0009"></script><script src="app.js?v=0009"></script>
 </body>
 </html>

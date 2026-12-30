@@ -1,7 +1,11 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0008','0006';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0009','0006';NOME='Qual Fio?'
+import subprocess,json
+_D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
+DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
+SEMOP=''.join(f'<option value="sem:{b}">{b}</option>' for b in _D[1])
 TIT='Qual Fio? Orçamento de instalação elétrica'
 DES='Descreva a instalação e receba a lista de material, com bitola, disjuntor e preço médio pesquisado no Google. Grátis para eletricistas.'
 def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
@@ -63,6 +67,7 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <section class="sec f nimp" id="caixa"><div class="meio">
 <h2>Caixa de luz e entrada</h2>
 <div class="campos">
+<div><label for="k_dis">Distribuidora de energia</label><select id="k_dis"><option value="">Não escolhida</option><optgroup label="Norma conferida">{DISOP}</optgroup><optgroup label="Norma ainda não conferida">{SEMOP}</optgroup></select></div>
 <div><label for="k_rede">Tensão entre fase e neutro</label><select id="k_rede">{op(('127','127 V'),('220','220 V'))}</select></div>
 <div><label for="k_fases">Fases na entrada</label><select id="k_fases">{op((1,'Uma (monofásica)'),(2,'Duas (bifásica)'),(3,'Três (trifásica)'))}</select></div>
 <div><label for="k_geral">Disjuntor geral</label><select id="k_geral">{op((0,'Calcular'),*[(a,f'{a} A') for a in (32,40,50,63,80,100,125)])}</select></div>
@@ -72,7 +77,8 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 </div>
 <div style="margin-top:12px"><label class="ver"><input type="checkbox" id="k_quadro"> Incluir o quadro de disjuntores</label><label class="ver"><input type="checkbox" id="k_qext"> Quadro de sobrepor, por fora da parede</label><label class="ver"><input type="checkbox" id="k_padrao"> Incluir o padrão de entrada (caixa do medidor e aterramento)</label><label class="ver"><input type="checkbox" id="k_lamp"> Incluir plafon e lâmpada nos pontos de luz</label></div>
 <p id="ventr"></p><p class="alerta" id="acx" role="status"></p>
-<p class="dica">O padrão de entrada muda conforme a distribuidora. Confira a norma da sua antes de comprar.</p>
+<div class="dist" id="dist" role="status" hidden></div>
+<p class="dica" id="dica">O padrão de entrada muda conforme a distribuidora. Escolha a sua acima para ver o que ela pede.</p>
 </div></section>
 <section class="sec" id="material"><div class="meio">
 <p class="imp" id="icli"></p>
@@ -93,7 +99,7 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <p class="dica">Preços anunciados na internet, sem frete. A loja do bairro pode cobrar diferente.</p>
 <div class="acoes nimp"><a class="botao" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Mandar no WhatsApp</a><button type="button" class="botao claro" id="salva">Guardar na conta</button><button type="button" class="botao claro" id="imprime">Imprimir ou PDF</button><button type="button" class="botao claro" id="copia">Copiar</button></div>
 <p class="msg nimp" id="msai" role="status"></p>
-</div></section>''',('calculo.js','leitor.js','app.js'))
+</div></section>''',('distribuidoras.js','calculo.js','leitor.js','app.js'))
 ver=lambda i:f'<label class="ver"><input type="checkbox" data-ver="{i}"> Mostrar senha</label>'
 inp=lambda i,l,x='':f'<div><label for="{i}">{l}</label><input id="{i}" {x}></div>'
 pag('conta/index.html','Minha conta no Qual Fio','Entre para guardar seus orçamentos de instalação elétrica.',f'''<div class="meio sec"><h1>Minha conta</h1>
@@ -114,7 +120,7 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <ul><li>bitola mínima de 1,5 mm² para luz e 2,5 mm² para tomadas e equipamentos;</li><li>o cabo suporta pelo menos a corrente do disjuntor;</li><li>a queda de tensão no circuito fica em até 4%.</li></ul>
 <p>Os valores são da NBR 5410 para cabo de cobre com isolação de PVC, dentro de eletroduto embutido na parede, com ambiente a 30 °C. Circuitos no mesmo eletroduto esquentam mais, e o site já desconta isso. Em forro quente, no sol, no chão ou com outro tipo de cabo, refaça a conta.</p>
 <h2>Caixa de luz</h2>
-<p>O quadro leva o disjuntor geral, os disjuntores dos circuitos, o DR de 30 mA, o DPS e espaço livre para crescer. O disjuntor geral sai de uma demanda estimada. A distribuidora tem tabela própria: confira nela antes de pedir a ligação.</p>
+<p>O quadro leva o disjuntor geral, os disjuntores dos circuitos, o DR de 30 mA, o DPS e espaço livre para crescer. O disjuntor geral sai de uma demanda estimada. Escolhendo a distribuidora, o site usa a tabela da norma dela para o disjuntor geral, o cabo e o eletroduto da entrada. São 16 distribuidoras com a norma conferida. Nas outras vale a NBR 5410, e a tabela delas precisa ser consultada antes de pedir a ligação.</p>
 <h2>Quantidade</h2>
 <p>A conta usa a distância até o primeiro ponto, mais 3 metros entre um ponto e o seguinte, mais 10% de sobra. É uma média. Se você já mediu, troque a quantidade na lista.</p>
 <h2>Preços</h2>
