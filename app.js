@@ -1,0 +1,112 @@
+(function(){
+var $=function(i){return document.getElementById(i)},e=FCW.e,rs=FCW.rs,T=FC.TIPOS,nb=FC.nb,R,buscando=false;
+var D={o:FC.exemplo(),ex:true,p:{},q:{},mao:0,marg:0,cli:'',id:''};
+try{var g=JSON.parse(localStorage.getItem('fc_orc')||'null');if(g&&g.o&&Array.isArray(g.o.circ))D=g}catch(x){}
+function num(v){v=parseFloat(String(v).replace(/\./g,function(p,i,s){return s.indexOf(',')>=0?'':'.'}).replace(',','.'));return isFinite(v)&&v>=0?v:0}
+function salvaLocal(){try{localStorage.setItem('fc_orc',JSON.stringify(D))}catch(x){}}
+function preco(m){var p=D.p[m.id];return!p?0:p.manual!=null?p.manual:p.medio?p.medio/m.emb:0}
+function qtd(m){var q=D.q[m.id];return q!=null?q:m.qtd}
+
+/* ---------- quadro desenhado ---------- */
+function desenha(){
+ var h='',q=R.quadro,f=+D.o.fases,fio=function(n,neu){var s='';for(var i=0;i<n;i++)s+='<b'+(neu&&i===n-1?' class="a"':i===1?' class="v"':'')+'></b>';return'<i>'+s+'</i>'},
+ mod=function(p,cl,t,b,extra){return'<button type="button" class="mod p'+p+' '+cl+'" style="grid-column:span '+p+'" '+extra+'>'+t+'<span>'+b[0]+'</span><span class="al"></span><small>'+b[1]+'</small></button>'},usados=0;
+ if(q){h+=mod(f,'',fio(f),[R.geral.dj+' A','Geral'],'data-ir="caixa" aria-label="Disjuntor geral de '+R.geral.dj+' ampères"');usados+=f;
+  for(var i=0;i<q.dps;i++){h+=mod(1,'dps',fio(1,i===q.dps-1),['DPS',i===q.dps-1?'N':'F'+(i+1)],'data-ir="caixa" aria-label="Protetor contra raio"');usados++}
+  for(i=0;i<Math.min(q.dr,12);i++){h+=mod(q.drP,'dr',fio(q.drP,true),['DR '+q.drA+' A','30 mA'],'data-ir="caixa" aria-label="Interruptor DR"');usados+=q.drP}}
+ R.circ.forEach(function(c,i){h+=mod(c.polos,c.avisos.length?'ruim':'',fio(c.polos),[c.dj+' A',String(i+1)],'data-ir="c'+i+'" aria-label="Circuito '+(i+1)+', '+e(D.o.circ[i].nome)+', '+c.dj+' ampères'+(c.avisos.length?', com aviso':'')+'"');usados+=c.polos});
+ if(q)for(i=usados;i<q.tam&&i<96;i++)h+='<span class="mod livre" aria-hidden="true"></span>';
+ $('trilhos').innerHTML=h;
+ $('qtit').textContent=q?'Quadro de '+q.tam+' módulos':'Circuitos';$('qres').textContent=(R.geral.total/1000).toFixed(1).replace('.',',')+' kW instalados';
+ $('qobs').textContent=q?'Geral de '+R.geral.dj+' A, '+(R.geral.fraco?'pequeno para esta carga':'para '+R.geral.I.toFixed(0)+' A de demanda estimada')+'. Toque num disjuntor para mudar o circuito.':'';
+}
+/* ---------- circuitos ---------- */
+function op(v,t,s){return'<option value="'+v+'"'+(String(v)===String(s)?' selected':'')+'>'+t+'</option>'}
+function linhaCirc(i){var r=R.circ[i],c=D.o.circ[i];return'<span class="num">'+(i+1)+'</span><b>'+e(c.nome)+'</b><span class="res">'+r.dj+' A, '+nb(r.bit)+' mm²</span><span class="conta">'+(T[c.tipo].pts?c.qtd+' pontos, ':c.qtd>1?c.qtd+' aparelhos, ':'')+r.S+' W em '+r.V+' V, puxa '+r.I.toFixed(1).replace('.',',')+' A</span>'+r.avisos.map(function(a){return'<p class="av alerta">'+e(a)+'</p>'}).join('')}
+function circuitos(abre){
+ $('circ').innerHTML=D.o.circ.map(function(c,i){var t=T[c.tipo],C=function(k,l,h){return'<div><label for="'+k+i+'">'+l+'</label>'+h+'</div>'},N=function(k,l,min,max,st){return C(k,l,'<input id="'+k+i+'" data-i="'+i+'" data-k="'+k+'" type="number" inputmode="decimal" min="'+min+'" max="'+max+'" step="'+(st||1)+'" value="'+c[k]+'">')},
+  X=function(k,l,h){return C(k,l,'<select id="'+k+i+'" data-i="'+i+'" data-k="'+k+'">'+h+'</select>')};
+  return'<li id="c'+i+'"><details'+(abre===i?' open':'')+'><summary>'+linhaCirc(i)+'</summary><div class="corpo"><div class="campos">'+
+  C('nome','Nome','<input id="nome'+i+'" data-i="'+i+'" data-k="nome" maxlength="50" value="'+e(c.nome)+'">')+
+  N('qtd',t.pts?'Pontos':'Quantos',1,60)+(c.tipo==='luz'?N('inter','Interruptores',0,60):'')+N('w','Watts de cada',1,30000)+
+  X('v','Tensão',op('fn',(D.o.rede==='220'?'220':'127')+' V',c.v)+(D.o.rede==='220'?'':op('220','220 V',c.v)))+N('dist','Metros até o 1º ponto',1,300)+
+  X('bit','Cabo',op(0,'Calcular',c.bit)+FC.BIT.map(function(b){return op(b,nb(b)+' mm²',c.bit)}).join(''))+X('dj','Disjuntor',op(0,'Calcular',c.dj)+FC.DJ.slice(0,9).map(function(b){return op(b,b+' A',c.dj)}).join(''))+
+  X('ag','Circuitos no mesmo eletroduto',[1,2,3,4,5,6].map(function(b){return op(b,b,c.ag)}).join(''))+
+  '</div><label class="ver"><input type="checkbox" data-i="'+i+'" data-k="dr"'+(c.dr?' checked':'')+'> Proteger com DR (área molhada ou externa)</label><button type="button" class="liga" data-tira="'+i+'">Tirar este circuito</button></div></details></li>'}).join('')||'<li><p>Nenhum circuito ainda. Descreva a instalação ou toque num botão abaixo.</p></li>'}
+/* ---------- lista e preços ---------- */
+function lista(){
+ var g='',h='';
+ R.lista.forEach(function(m){if(m.g!==g){g=m.g;h+='<h3>'+e(g)+'</h3>'}
+  var p=D.p[m.id],u=preco(m),id=e(m.id),busca='https://www.google.com/search?tbm=shop&hl=pt-BR&gl=br&q='+encodeURIComponent(m.q);
+  h+='<div class="it"><div class="n"><b>'+e(m.n)+'</b>'+(m.nota?'<small>'+e(m.nota)+'</small>':'')+(p&&p.medio&&m.loja&&p.manual==null?'<small>'+e(m.loja)+': '+rs(p.medio)+' em média</small>':'')+'</div>'+
+  '<div><label for="q_'+id+'">Quantidade ('+m.u+')</label><input id="q_'+id+'" data-q="'+id+'" inputmode="decimal" aria-label="Quantidade de '+e(m.n)+' em '+m.u+'" value="'+String(qtd(m)).replace('.',',')+'"></div>'+
+  '<div><label for="p_'+id+'">Preço por '+m.u+'</label><input id="p_'+id+'" data-p="'+id+'" inputmode="decimal" aria-label="Preço de '+e(m.n)+' por '+m.u+'" placeholder="R$" value="'+(u?u.toFixed(2).replace('.',','):'')+'"></div><div class="t">'+(u?rs(u*qtd(m)):'')+'</div>'+
+  '<details><summary>'+(p&&p.manual!=null?'Preço digitado por você':p&&p.medio?(p.guardado?'Preço guardado de '+e(p.data):p.n+(p.n===1?' oferta':' ofertas')+' de '+rs(p.menor)+' a '+rs(p.maior)):p?'Nenhuma oferta certa no Google':'Sem preço ainda')+'</summary>'+
+  (p&&p.lojas&&p.lojas.length?'<ul>'+p.lojas.map(function(l){return'<li>'+rs(l.preco)+' na '+(/^https:\/\//.test(l.url)?'<a href="'+e(l.url)+'" target="_blank" rel="noopener noreferrer nofollow">'+e(l.loja)+'</a>':e(l.loja))+': '+e(l.nome)+'</li>'}).join('')+'</ul>':'')+
+  '<p><a href="'+e(busca)+'" target="_blank" rel="noopener noreferrer">Ver no Google</a>'+(m.x!=null?' <button type="button" class="liga" data-xt="'+m.x+'">Tirar da lista</button>':'')+'</p></details></div>'});
+ $('lista').innerHTML=h||'<p>A lista aparece quando houver um circuito.</p>';soma()}
+function conta(){var s=0,f=0;R.lista.forEach(function(m){var u=preco(m);if(u)s+=u*qtd(m);else if(qtd(m)>0)f++});var ma=s*(D.marg/100);return{mat:s,falta:f,marg:ma,total:s+ma+D.mao}}
+function soma(){var c=conta();$('smat').textContent=rs(c.mat);$('smar').textContent=rs(c.marg);$('smao').textContent=rs(D.mao);$('stot').textContent=rs(c.total);$('lmar').hidden=$('smar').hidden=!D.marg;
+ $('sfal').textContent=c.falta?(c.falta===1?'Falta o preço de 1 material.':'Faltam os preços de '+c.falta+' materiais.'):'';$('icli').textContent=(D.cli?'Cliente: '+D.cli+'. ':'')+'Data: '+new Date().toLocaleDateString('pt-BR')}
+function calcula(){R=FC.materiais(D.o)}
+function tudo(abre){calcula();desenha();circuitos(abre);lista();ajustaCaixa();$('ex').hidden=!D.ex;salvaLocal()}
+function parte(){calcula();desenha();D.o.circ.forEach(function(c,i){var s=document.querySelector('#c'+i+' summary');if(s)s.innerHTML=linhaCirc(i)});lista();avisoCaixa();salvaLocal()}
+/* ---------- caixa de luz ---------- */
+var CX=['rede','fases','geral','dr','ramal','duto'],CB=['quadro','qext','padrao','lamp'];
+function ajustaCaixa(){CX.forEach(function(k){$('k_'+k).value=D.o[k]});CB.forEach(function(k){$('k_'+k).checked=!!D.o[k]});avisoCaixa()}
+function avisoCaixa(){var a=[],G=R.geral;if(G.fraco)a.push('O disjuntor geral ou o cabo de entrada está pequeno: a demanda estimada é de '+G.I.toFixed(0)+' A.');if(R.quadro&&R.quadro.cheio)a.push('Passou de 72 módulos. Divida em dois quadros.');
+ $('ventr').textContent='Entrada calculada: disjuntor geral de '+G.dj+' A e cabo de '+nb(G.bit)+' mm².';$('acx').textContent=a.join(' ')}
+CX.forEach(function(k){$('k_'+k).addEventListener('change',function(){D.o[k]=k==='rede'||k==='dr'||k==='duto'?this.value:Math.min(500,num(this.value));D.ex=false;k==='rede'?tudo():parte()})});
+CB.forEach(function(k){$('k_'+k).addEventListener('change',function(){D.o[k]=this.checked;D.ex=false;parte()})});
+
+$('circ').addEventListener('change',function(ev){var t=ev.target,k=t.getAttribute('data-k'),c=D.o.circ[t.getAttribute('data-i')];if(!k||!c)return;
+ if(k==='nome')c.nome=t.value.trim()||T[c.tipo].n;else if(k==='v')c.v=t.value;else if(k==='dr')c.dr=t.checked;else{var v=num(t.value);if(t.min!==''&&t.type==='number'){v=Math.min(+t.max,Math.max(+t.min,v));if(k!=='dist')v=Math.round(v);t.value=v}c[k]=v}
+ D.ex=false;parte()});
+document.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var v;
+ if(v=b.getAttribute('data-novo')){if(D.o.circ.length>=40)return;D.o.circ.push(FC.novo(v));D.ex=false;tudo(D.o.circ.length-1);$('c'+(D.o.circ.length-1)).scrollIntoView({block:'center'})}
+ if((v=b.getAttribute('data-tira'))!=null){D.o.circ.splice(+v,1);D.ex=false;tudo()}
+ if((v=b.getAttribute('data-xt'))!=null){D.o.extra.splice(+v,1);D.p={};parte()}
+ if(v=b.getAttribute('data-ir')){var x=$(v);if(v!=='caixa')x.querySelector('details').open=true;x.scrollIntoView({block:'center'})}});
+$('limpa').addEventListener('click',function(){D={o:Object.assign(FC.exemplo(),{circ:[],extra:[]}),ex:false,p:D.p,q:{},mao:0,marg:0,cli:'',id:''};campos();tudo();$('texto').focus()});
+$('lista').addEventListener('change',function(ev){var t=ev.target,q=t.getAttribute('data-q'),p=t.getAttribute('data-p');
+ if(q){if(t.value.trim()==='')delete D.q[q];else D.q[q]=num(t.value)}
+ if(p){var v=num(t.value),a=D.p[p];if(v)D.p[p]=Object.assign({},a,{manual:v});else if(a){delete a.manual;if(!a.medio)delete D.p[p]}}
+ if(q||p){lista();salvaLocal()}});
+$('fx').addEventListener('submit',function(ev){ev.preventDefault();var n=$('xn').value.trim(),q=num($('xq').value)||1;if(!n)return;D.o.extra.push({n:n.slice(0,80),qtd:q});$('xn').value='';$('xq').value='1';parte()});
+function campos(){$('mao').value=D.mao?String(D.mao).replace('.',','):'';$('marg').value=D.marg||'';$('cli').value=D.cli||''}
+['mao','marg','cli'].forEach(function(k){$(k).addEventListener('input',function(){D[k]=k==='cli'?this.value.slice(0,60):Math.min(k==='marg'?500:1e7,num(this.value));soma();salvaLocal()})});
+
+/* ---------- pesquisa no Google, 6 materiais por vez ---------- */
+$('buscar').addEventListener('click',function(){
+ if(buscando)return;var fila=R.lista.filter(function(m){return qtd(m)>0}),n=fila.length,feito=0,aviso='',b=this;if(!n)return;
+ buscando=true;b.disabled=true;$('prog').hidden=false;$('mbusca').textContent='Pesquisando '+n+' materiais no Google…';
+ (function vai(){
+  if(!fila.length)return fim();var l=fila.splice(0,6);
+  FCW.pede({acao:'precos',itens:l.map(function(m){return{id:m.id,q:m.q,tem:m.tem,nao:m.nao}})}).then(function(j){
+   if(!j.ok){aviso=j.desligado?'A pesquisa automática ainda está sendo ligada. Você já pode digitar os preços ou abrir cada material no Google.':j.erro;fila=[];return fim()}
+   l.forEach(function(m){if(j.precos[m.id])D.p[m.id]=j.precos[m.id];else if(!D.p[m.id])D.p[m.id]={semPreco:true}});if(j.aviso)aviso=j.aviso;feito+=l.length;$('pbar').style.width=feito/n*100+'%';lista();salvaLocal();vai()})
+ })();
+ function fim(){buscando=false;b.disabled=false;$('prog').hidden=true;$('pbar').style.width=0;var c=conta();$('mbusca').textContent=aviso||(c.falta?'Pesquisa pronta. Onde não achei oferta certa, digite o preço.':'Pesquisa pronta.')}
+});
+/* ---------- leitura do texto ---------- */
+$('fler').addEventListener('submit',function(ev){ev.preventDefault();var m=$('mler'),b=$('ler');b.disabled=true;m.textContent='Lendo a descrição…';
+ FCW.pede({acao:'ler',texto:$('texto').value}).then(function(j){b.disabled=false;
+  if(!j.ok){m.textContent=j.desligado?'A leitura do texto ainda está sendo ligada. Por enquanto, monte pelos botões de circuito logo abaixo.':j.erro;return}
+  var L=j.lido,o=Object.assign(FC.exemplo(),{circ:[],extra:[]});
+  if(L.rede==='220'||L.rede==='127')o.rede=L.rede;if(L.fases>=1&&L.fases<=3)o.fases=Math.round(L.fases);if(L.geral>0)o.geral=FC.DJ.indexOf(L.geral)>=0?L.geral:0;if(L.ramal>0)o.ramal=Math.min(500,L.ramal);o.padrao=!!L.padrao;
+  L.circuitos.slice(0,40).forEach(function(x){if(!T[x.tipo])return;var c=FC.novo(x.tipo),lim=function(v,a,z){return Math.min(z,Math.max(a,Math.round(v)))};if(x.nome)c.nome=String(x.nome).slice(0,50);if(x.qtd>0)c.qtd=lim(x.qtd,1,60);if(x.w>0)c.w=lim(x.w,1,30000);if(x.v==='220')c.v='220';if(x.v==='127')c.v='fn';if(x.dist>0)c.dist=lim(x.dist,1,300);if(FC.BIT.indexOf(x.bit)>=0)c.bit=x.bit;if(FC.DJ.indexOf(x.dj)>=0)c.dj=x.dj;if(x.tipo==='luz')c.inter=x.inter>0?lim(x.inter,0,60):Math.ceil(c.qtd*.7);if(o.rede==='220')c.v='fn';o.circ.push(c)});
+  (L.extra||[]).slice(0,20).forEach(function(x){if(x.nome)o.extra.push({n:String(x.nome).slice(0,80),qtd:x.qtd>0?x.qtd:1})});
+  D.o=o;D.ex=false;D.q={};D.id='';tudo();m.textContent='Montei '+o.circ.length+(o.circ.length===1?' circuito':' circuitos')+'. Confira cada um abaixo.'+(L.duvida?' '+L.duvida:'')})});
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR&&window.FC_API){var bv=$('voz'),r=null;bv.hidden=false;bv.addEventListener('click',function(){if(r){r.stop();return}r=new SR();r.lang='pt-BR';r.onresult=function(x){$('texto').value=($('texto').value+' '+x.results[0][0].transcript).trim().slice(0,1500)};r.onend=function(){r=null;bv.textContent='Falar'};bv.textContent='Ouvindo, toque para parar';try{r.start()}catch(x){r=null;bv.textContent='Falar'}})}
+/* ---------- saída ---------- */
+function texto(){var c=conta(),l=['*Orçamento de instalação elétrica*'];if(D.cli)l.push('Cliente: '+D.cli);l.push('Data: '+new Date().toLocaleDateString('pt-BR'),'');R.lista.forEach(function(m){if(qtd(m)>0)l.push('- '+m.n+': '+String(qtd(m)).replace('.',',')+' '+m.u+(preco(m)?', '+rs(preco(m)*qtd(m)*(1+D.marg/100)):''))});l.push('','Materiais: '+rs(c.mat+c.marg));if(D.mao)l.push('Mão de obra: '+rs(D.mao));l.push('*Total: '+rs(c.total)+'*');if(c.falta)l.push('Faltam os preços de '+c.falta+' materiais.');l.push('Preços médios de internet, sem frete.');return l.join('\n')}
+$('zap').addEventListener('click',function(){this.href='https://wa.me/?text='+encodeURIComponent(texto())});
+$('copia').addEventListener('click',function(){var m=$('msai'),t=texto(),ok=function(){m.textContent='Orçamento copiado.'},nao=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){m.textContent='Não consegui copiar neste aparelho.'}a.remove()};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,nao):nao()});
+$('imprime').addEventListener('click',function(){window.print()});
+$('salva').addEventListener('click',function(){var m=$('msai');if(!FCW.eu){m.innerHTML='Para guardar, <a href="conta/">entre ou crie sua conta grátis</a>. Este orçamento continua aqui.';return}m.textContent='Guardando…';
+ var P={};R.lista.forEach(function(x){var p=D.p[x.id];if(p)P[x.id]=Object.assign({},p,{lojas:(p.lojas||[]).slice(0,1)})});
+ FCW.pede({acao:'salvar',id:D.id,nome:D.cli||'Orçamento de '+new Date().toLocaleDateString('pt-BR'),total:rs(conta().total),dados:{o:D.o,p:P,q:D.q,mao:D.mao,marg:D.marg,cli:D.cli}}).then(function(j){if(j.ok){D.id=j.id;salvaLocal()}m.textContent=j.ok?'Orçamento guardado na sua conta.':j.erro})});
+campos();tudo();
+if(window.FC_API)FCW.pede({acao:'aviso'}).then(function(j){if(j.ok&&j.aviso){$('aviso').textContent=j.aviso;$('aviso').hidden=false}});
+})();

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minha conta no Fio Certo</title>
+<meta name="description" content="Entre para guardar seus orçamentos de instalação elétrica.">
+
+<meta name="theme-color" content="#ff7a29">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml"><link rel="icon" href="../icones/icone-192.png" sizes="192x192"><link rel="apple-touch-icon" href="../icones/icone-180.png"><link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../estilo.css?v=0001">
+<script src="../kit.js?v=0001"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="meio"><a class="marca" href="../"><img src="../logo.svg" alt="" width="44" height="44">Fio Certo</a><nav aria-label="Principal"><a href="../como-funciona/">Como funciona</a><a href="../conta/" id="lconta">Entrar</a></nav></div></header>
+<main id="conteudo">
+<div class="meio sec"><h1>Minha conta</h1>
+<div id="fora"><p>A conta é grátis. Com ela você guarda os orçamentos e pesquisa mais preços por dia.</p>
+<form id="fent" class="form"><h2>Entrar</h2><div><label for="u1">Usuário</label><input id="u1" autocomplete="username" autocapitalize="none" required></div><div><label for="s1">Senha</label><input id="s1" type="password" autocomplete="current-password" required></div><label class="ver"><input type="checkbox" data-ver="s1"> Mostrar senha</label><button class="botao">Entrar</button></form>
+<form id="fcri" class="form" hidden><h2>Criar conta</h2><div><label for="c1">Nome</label><input id="c1" autocomplete="name" maxlength="60" required></div><div><label for="c2">Usuário, sem espaço</label><input id="c2" autocomplete="username" autocapitalize="none" maxlength="20" required></div><div><label for="c3">E-mail</label><input id="c3" type="email" autocomplete="email" required></div><div><label for="c4">Celular com DDD (se quiser)</label><input id="c4" type="tel" autocomplete="tel-national"></div><div><label for="c5">Senha, 6 ou mais</label><input id="c5" type="password" autocomplete="new-password" minlength="6" required></div><label class="ver"><input type="checkbox" data-ver="c5"> Mostrar senha</label><label class="ver"><input type="checkbox" id="c6" required><span>Li <a href="../como-funciona/#dados">como usamos os dados</a></span></label><button class="botao">Criar conta</button></form>
+<form id="fesq" class="form" hidden><h2>Esqueci a senha</h2><p>Mandamos uma senha nova para o e-mail do cadastro.</p><div><label for="e1">Usuário</label><input id="e1" autocomplete="username" autocapitalize="none" required></div><div><label for="e2">E-mail do cadastro</label><input id="e2" type="email" autocomplete="email" required></div><button class="botao">Receber senha nova</button></form>
+<p class="msg" id="mfora" role="alert" style="margin-top:14px"></p>
+<div class="acoes"><button type="button" class="liga" data-vai="fent">Já tenho conta</button><button type="button" class="liga" data-vai="fcri">Criar conta grátis</button><button type="button" class="liga" data-vai="fesq">Esqueci a senha</button></div></div>
+<div id="dentro" hidden><p id="ola"></p><div class="acoes"><a class="botao" href="../">Fazer orçamento</a><a class="botao claro" id="ladm" href="../admin/" hidden>Administração</a><button type="button" class="botao claro" id="sai">Sair</button></div>
+<h2 style="margin-top:30px">Orçamentos guardados</h2><ul class="circ" id="orcs"></ul>
+<h2 style="margin-top:36px">Trocar senha</h2><form id="ftro" class="form"><div><label for="t1">Senha atual</label><input id="t1" type="password" autocomplete="current-password" required></div><div><label for="t2">Senha nova</label><input id="t2" type="password" autocomplete="new-password" minlength="6" required></div><label class="ver"><input type="checkbox" data-ver="t1 t2"> Mostrar senha</label><button class="botao">Trocar senha</button><p class="msg" id="mtro" role="status"></p></form></div></div>
+</main>
+<footer><div class="meio">
+<p>O cálculo é uma ajuda para orçar. O projeto e a execução são de profissional habilitado, que confere tudo na NBR 5410, na NR-10 e na norma da distribuidora.</p>
+<nav aria-label="Rodapé"><a href="../">Fazer orçamento</a><a href="../como-funciona/">Como funciona</a><a href="../como-funciona/#dados">Seus dados</a><a href="../como-funciona/#contato">Contato</a></nav>
+<span class="versao">Si v001 - Pla v001</span>
+</div></footer>
+<script src="../config.js?v=0001"></script><script src="../comum.js?v=0001"></script><script src="../conta/conta.js?v=0001"></script>
+</body>
+</html>

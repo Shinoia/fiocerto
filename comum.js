@@ -1,0 +1,21 @@
+/* Conversa com a planilha, entrada do usuário e formulário de contato. */
+(function(){
+var S=null;try{S=JSON.parse(localStorage.getItem('fc_eu')||'null')}catch(e){}
+var W=window.FCW={
+ get eu(){return S},
+ guarda:function(s){S=s;try{s?localStorage.setItem('fc_eu',JSON.stringify(s)):localStorage.removeItem('fc_eu')}catch(e){}},
+ aparelho:function(){var i='';try{i=localStorage.getItem('fc_ap')||''}catch(e){}if(!i){i=(Math.random().toString(36)+'00000000').slice(2,10);try{localStorage.setItem('fc_ap',i)}catch(e){}}return i},
+ e:function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})},
+ rs:function(n){return'R$ '+Number(n||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')},
+ pede:function(d){
+  if(!window.FC_API)return Promise.resolve({ok:false,desligado:true,erro:'Esta parte do site ainda está sendo ligada.'});
+  d.aparelho=W.aparelho();if(S&&!d.senhaLogin){d.nick=d.nick||S.nick;d.token=S.token}delete d.senhaLogin;
+  var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort()},90000);
+  return fetch(window.FC_API,{method:'POST',body:JSON.stringify(d),signal:c?c.signal:undefined}).then(function(r){return r.json()}).then(function(j){if(j.sair)W.guarda(null);return j},function(){return{ok:false,erro:'Sem resposta. Confira a internet e tente de novo.'}}).then(function(j){clearTimeout(t);return j})}
+};
+document.addEventListener('change',function(ev){var v=ev.target.getAttribute('data-ver');if(v)v.split(' ').forEach(function(i){document.getElementById(i).type=ev.target.checked?'text':'password'})});
+var ct=document.getElementById('fcont');
+if(ct)ct.addEventListener('submit',function(ev){ev.preventDefault();var m=document.getElementById('mcont'),v=function(i){return document.getElementById(i).value};m.textContent='Enviando…';
+ W.pede({acao:'contato',nome:v('cnome'),email:v('cmail'),mensagem:v('cmsg'),site:v('csite')}).then(function(j){m.textContent=j.ok?'Mensagem enviada. A resposta chega no seu e-mail.':j.erro;if(j.ok)ct.reset()})});
+var ln=document.getElementById('lconta');if(ln&&S)ln.textContent=S.perfil==='USER'?'Minha conta':S.nick;
+})();

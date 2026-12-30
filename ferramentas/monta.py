@@ -1,0 +1,129 @@
+"""Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
+import os,json
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SITE='https://shinoia.github.io/fiocerto/';BASE='/fiocerto/';VS,VP='0001','0001';NOME='Fio Certo'
+TIT='Fio Certo: orçamento de instalação elétrica'
+DES='Descreva a instalação e receba a lista de material, com bitola, disjuntor e preço médio pesquisado no Google. Grátis para eletricistas.'
+def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
+    og='' if not indexa else f'''<meta property="og:type" content="website"><meta property="og:site_name" content="{NOME}"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}{raiz and arq.replace('index.html','')}">
+<meta property="og:image" content="{SITE}og-fio-certo.png"><meta property="og:image:secure_url" content="{SITE}og-fio-certo.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{TIT}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE}{raiz and arq.replace('index.html','')}">
+'''
+    v='?v='+VS
+    h=f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">{base}{'' if indexa else '<meta name="robots" content="noindex">'}
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{titulo}</title>
+<meta name="description" content="{desc}">
+{'<meta name="claude:search" content="Ferramenta para eletricista: monta os circuitos, desenha o quadro de disjuntores, calcula bitola de cabo e gera a lista de material com preço médio.">' if arq=='index.html' else ''}
+<meta name="theme-color" content="#ff7a29">
+{og}<link rel="icon" href="{raiz}icones/icone.svg" type="image/svg+xml"><link rel="icon" href="{raiz}icones/icone-192.png" sizes="192x192"><link rel="apple-touch-icon" href="{raiz}icones/icone-180.png"><link rel="manifest" href="{raiz}manifest.webmanifest">
+<link rel="stylesheet" href="{raiz}estilo.css{v}">
+<script src="{raiz}kit.js{v}"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="meio"><a class="marca" href="{raiz or './'}"><img src="{raiz}logo.svg" alt="" width="44" height="44">{NOME}</a><nav aria-label="Principal"><a href="{raiz}como-funciona/">Como funciona</a><a href="{raiz}conta/" id="lconta">Entrar</a></nav></div></header>
+<main id="conteudo">
+{corpo}
+</main>
+<footer><div class="meio">
+<p>O cálculo é uma ajuda para orçar. O projeto e a execução são de profissional habilitado, que confere tudo na NBR 5410, na NR-10 e na norma da distribuidora.</p>
+<nav aria-label="Rodapé"><a href="{raiz or './'}">Fazer orçamento</a><a href="{raiz}como-funciona/">Como funciona</a><a href="{raiz}como-funciona/#dados">Seus dados</a><a href="{raiz}como-funciona/#contato">Contato</a></nav>
+<span class="versao">Si v{VS[1:]} - Pla v{VP[1:]}</span>
+</div></footer>
+<script src="{raiz}config.js{v}"></script><script src="{raiz}comum.js{v}"></script>{''.join(f'<script src="{raiz}{s}{v}"></script>' for s in scripts)}
+</body>
+</html>
+'''
+    open(arq,'w').write(h)
+BOT=[('luz','Iluminação'),('tom','Tomadas'),('coz','Tomadas de cozinha'),('chu','Chuveiro'),('ar','Ar-condicionado'),('forno','Forno'),('cook','Cooktop'),('maq','Máquina de lavar'),('bomba','Bomba ou motor'),('carro','Carregador de carro'),('out','Outro')]
+op=lambda *l:''.join(f'<option value="{a}">{b}</option>' for a,b in l)
+pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
+<div><h1>Descreva a instalação e saia com o orçamento</h1>
+<p id="aviso" role="status" hidden></p>
+<form id="fler"><label for="texto">O que vai ser instalado</label><textarea id="texto" rows="5" maxlength="1500" required placeholder="Casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W a 15 metros da caixa, ar de 12000 BTU. Entrada bifásica com geral de 50."></textarea>
+<div class="acoes"><button class="botao" id="ler">Montar pela descrição</button><button type="button" class="botao claro" id="voz" hidden>Falar</button></div>
+<p class="msg" id="mler" role="status"></p></form>
+<p class="dica">Prefere tocar em vez de escrever? <a href="#circuitos">Monte circuito por circuito</a>.</p></div>
+<div class="quadro"><header><span id="qtit"></span><span id="qres"></span></header><div class="trilhos" id="trilhos"></div><p class="dica" id="qobs" style="margin:10px 0 0"></p></div>
+</div></section>
+<section class="sec nimp" id="circuitos"><div class="meio">
+<h2>Circuitos</h2>
+<p id="ex">Isto é um exemplo de casa pequena. Mude o que quiser ou <button type="button" class="liga" id="limpa">comece do zero</button>.</p>
+<ol class="circ" id="circ"></ol>
+<p class="rot" style="margin-top:18px">Acrescentar circuito</p>
+<div class="novos" style="margin-top:0">{''.join(f'<button type="button" data-novo="{a}">{b}</button>' for a,b in BOT)}</div>
+</div></section>
+<section class="sec f nimp" id="caixa"><div class="meio">
+<h2>Caixa de luz e entrada</h2>
+<div class="campos">
+<div><label for="k_rede">Tensão entre fase e neutro</label><select id="k_rede">{op(('127','127 V'),('220','220 V'))}</select></div>
+<div><label for="k_fases">Fases na entrada</label><select id="k_fases">{op((1,'Uma (monofásica)'),(2,'Duas (bifásica)'),(3,'Três (trifásica)'))}</select></div>
+<div><label for="k_geral">Disjuntor geral</label><select id="k_geral">{op((0,'Calcular'),*[(a,f'{a} A') for a in (32,40,50,63,80,100,125)])}</select></div>
+<div><label for="k_ramal">Metros do padrão ao quadro</label><input id="k_ramal" type="number" inputmode="decimal" min="0" max="500"></div>
+<div><label for="k_dr">Interruptor DR</label><select id="k_dr">{op(('ger','Um para a casa toda'),('ind','Um por circuito'))}</select></div>
+<div><label for="k_duto">Eletroduto</label><select id="k_duto">{op(('emb','Embutido (corrugado)'),('apa','Aparente (PVC rígido)'))}</select></div>
+</div>
+<div style="margin-top:12px"><label class="ver"><input type="checkbox" id="k_quadro"> Incluir o quadro de disjuntores</label><label class="ver"><input type="checkbox" id="k_qext"> Quadro de sobrepor, por fora da parede</label><label class="ver"><input type="checkbox" id="k_padrao"> Incluir o padrão de entrada (caixa do medidor e aterramento)</label><label class="ver"><input type="checkbox" id="k_lamp"> Incluir plafon e lâmpada nos pontos de luz</label></div>
+<p id="ventr"></p><p class="alerta" id="acx" role="status"></p>
+<p class="dica">O padrão de entrada muda conforme a distribuidora. Confira a norma da sua antes de comprar.</p>
+</div></section>
+<section class="sec" id="material"><div class="meio">
+<p class="imp" id="icli"></p>
+<h2>Material e preço médio</h2>
+<div class="nimp"><p>Os metros de cabo e eletroduto já têm 10% de sobra. Você pode mudar qualquer quantidade ou preço.</p>
+<button type="button" class="botao vai" id="buscar">Pesquisar preços no Google agora</button>
+<div class="barra" id="prog" hidden><i id="pbar"></i></div><p class="msg" id="mbusca" role="status" style="margin-top:10px"></p></div>
+<div class="cab" aria-hidden="true"><span>Material</span><span>Quantidade</span><span>Preço</span><span>Total</span></div>
+<div class="lista" id="lista"></div>
+<form id="fx" class="campos nimp" style="margin-top:22px"><div style="grid-column:span 2"><label for="xn">Outro material</label><input id="xn" maxlength="80" placeholder="Luminária de emergência"></div><div><label for="xq">Quantidade</label><input id="xq" type="number" min="1" value="1"></div><button class="botao claro">Pôr na lista</button></form>
+</div></section>
+<section class="sec f"><div class="meio">
+<h2>Total do orçamento</h2>
+<div class="campos nimp" style="margin-bottom:22px"><div><label for="cli">Cliente</label><input id="cli" maxlength="60" autocomplete="off"></div><div><label for="mao">Mão de obra (R$)</label><input id="mao" inputmode="decimal"></div><div><label for="marg">Acréscimo no material (%)</label><input id="marg" inputmode="decimal"></div></div>
+<dl class="soma"><dt>Material</dt><dd id="smat"></dd><dt id="lmar">Acréscimo no material</dt><dd id="smar"></dd><dt>Mão de obra</dt><dd id="smao"></dd><dt class="g">Total</dt><dd class="g" id="stot"></dd></dl>
+<p class="alerta" id="sfal" role="status" style="margin-top:10px"></p>
+<p class="dica">Média de preços anunciados na internet, sem frete. A loja do bairro pode cobrar diferente.</p>
+<div class="acoes nimp"><a class="botao" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Mandar no WhatsApp</a><button type="button" class="botao claro" id="salva">Guardar na conta</button><button type="button" class="botao claro" id="imprime">Imprimir ou PDF</button><button type="button" class="botao claro" id="copia">Copiar</button></div>
+<p class="msg nimp" id="msai" role="status"></p>
+</div></section>''',('calculo.js','app.js'))
+ver=lambda i:f'<label class="ver"><input type="checkbox" data-ver="{i}"> Mostrar senha</label>'
+inp=lambda i,l,x='':f'<div><label for="{i}">{l}</label><input id="{i}" {x}></div>'
+pag('conta/index.html','Minha conta no Fio Certo','Entre para guardar seus orçamentos de instalação elétrica.',f'''<div class="meio sec"><h1>Minha conta</h1>
+<div id="fora"><p>A conta é grátis. Com ela você guarda os orçamentos e pesquisa mais preços por dia.</p>
+<form id="fent" class="form"><h2>Entrar</h2>{inp('u1','Usuário','autocomplete="username" autocapitalize="none" required')}{inp('s1','Senha','type="password" autocomplete="current-password" required')}{ver('s1')}<button class="botao">Entrar</button></form>
+<form id="fcri" class="form" hidden><h2>Criar conta</h2>{inp('c1','Nome','autocomplete="name" maxlength="60" required')}{inp('c2','Usuário, sem espaço','autocomplete="username" autocapitalize="none" maxlength="20" required')}{inp('c3','E-mail','type="email" autocomplete="email" required')}{inp('c4','Celular com DDD (se quiser)','type="tel" autocomplete="tel-national"')}{inp('c5','Senha, 6 ou mais','type="password" autocomplete="new-password" minlength="6" required')}{ver('c5')}<label class="ver"><input type="checkbox" id="c6" required><span>Li <a href="../como-funciona/#dados">como usamos os dados</a></span></label><button class="botao">Criar conta</button></form>
+<form id="fesq" class="form" hidden><h2>Esqueci a senha</h2><p>Mandamos uma senha nova para o e-mail do cadastro.</p>{inp('e1','Usuário','autocomplete="username" autocapitalize="none" required')}{inp('e2','E-mail do cadastro','type="email" autocomplete="email" required')}<button class="botao">Receber senha nova</button></form>
+<p class="msg" id="mfora" role="alert" style="margin-top:14px"></p>
+<div class="acoes"><button type="button" class="liga" data-vai="fent">Já tenho conta</button><button type="button" class="liga" data-vai="fcri">Criar conta grátis</button><button type="button" class="liga" data-vai="fesq">Esqueci a senha</button></div></div>
+<div id="dentro" hidden><p id="ola"></p><div class="acoes"><a class="botao" href="../">Fazer orçamento</a><a class="botao claro" id="ladm" href="../admin/" hidden>Administração</a><button type="button" class="botao claro" id="sai">Sair</button></div>
+<h2 style="margin-top:30px">Orçamentos guardados</h2><ul class="circ" id="orcs"></ul>
+<h2 style="margin-top:36px">Trocar senha</h2><form id="ftro" class="form">{inp('t1','Senha atual','type="password" autocomplete="current-password" required')}{inp('t2','Senha nova','type="password" autocomplete="new-password" minlength="6" required')}{ver('t1 t2')}<button class="botao">Trocar senha</button><p class="msg" id="mtro" role="status"></p></form></div></div>''',('conta/conta.js',),'../',False)
+pag('admin/index.html','Administração do Fio Certo','Acesso restrito.','<div class="meio sec"><h1>Administração</h1><div id="painel"><p>Abrindo…</p></div></div>',('admin/admin.js',),'../',False)
+pag('como-funciona/index.html','Como o Fio Certo calcula o orçamento','De onde vêm as bitolas, os disjuntores e os preços, e o que você precisa conferir.','''<div class="meio sec texto"><h1>Como funciona</h1>
+<h2>Cabo e disjuntor</h2>
+<p>O site soma a carga do circuito, acha a corrente e escolhe o primeiro disjuntor que aguenta. Depois procura o cabo mais fino que atende a três regras:</p>
+<ul><li>bitola mínima de 1,5 mm² para luz e 2,5 mm² para tomadas e equipamentos;</li><li>o cabo suporta pelo menos a corrente do disjuntor;</li><li>a queda de tensão no circuito fica em até 4%.</li></ul>
+<p>Os valores são da NBR 5410 para cabo de cobre com isolação de PVC, dentro de eletroduto embutido na parede, com ambiente a 30 °C. Circuitos no mesmo eletroduto esquentam mais, e o site já desconta isso. Em forro quente, no sol, no chão ou com outro tipo de cabo, refaça a conta.</p>
+<h2>Caixa de luz</h2>
+<p>O quadro leva o disjuntor geral, os disjuntores dos circuitos, o DR de 30 mA, o DPS e espaço livre para crescer. O disjuntor geral sai de uma demanda estimada. A distribuidora tem tabela própria: confira nela antes de pedir a ligação.</p>
+<h2>Quantidade</h2>
+<p>A conta usa a distância até o primeiro ponto, mais 3 metros entre um ponto e o seguinte, mais 10% de sobra. É uma média. Se você já mediu, troque a quantidade na lista.</p>
+<h2>Preços</h2>
+<p>Quando você toca em pesquisar, o site procura cada material no Google Shopping, separa os anúncios do produto certo, tira os preços muito fora da curva e faz a média. A mesma pesquisa vale por até 6 horas. Em cada material dá para ver as lojas, o menor e o maior preço.</p>
+<p>Se o Google não responder, aparece o último preço guardado, com a data. O frete não entra.</p>
+<h2 id="dados">Seus dados</h2>
+<p>Sem conta, o orçamento fica só no seu aparelho. Com conta, guardamos seu nome, usuário, e-mail, celular se você informar, e os orçamentos que você mandar guardar. A senha fica embaralhada. Não vendemos nem repassamos esses dados.</p>
+<p>O texto da descrição é lido por inteligência artificial (Gemini, do Google) e não fica guardado na nossa planilha. Não escreva nome, endereço nem documento do cliente nele. Para apagar sua conta, use o contato abaixo.</p>
+<h2 id="contato">Contato</h2>
+<form id="fcont" class="form"><div><label for="cnome">Nome</label><input id="cnome" autocomplete="name" maxlength="80" required></div><div><label for="cmail">E-mail</label><input id="cmail" type="email" autocomplete="email" maxlength="80" required></div><div><label for="cmsg">Mensagem</label><textarea id="cmsg" rows="5" maxlength="2000" required></textarea></div><div class="pote" aria-hidden="true"><label for="csite">Não preencha</label><input id="csite" tabindex="-1" autocomplete="off"></div><button class="botao">Enviar</button><p class="msg" id="mcont" role="status"></p></form></div>''',(),'../')
+pag('404.html','Página não encontrada no Fio Certo','Página não encontrada','<div class="meio sec"><h1>Esta página não existe</h1><p>O endereço pode ter mudado. Volte ao início e faça seu orçamento.</p><p><a class="botao" href="./">Ir para o início</a></p></div>',(),'',False,f'<base href="{BASE}">')
+s=open('404.html').read().replace('href="#conteudo"',f'href="{BASE}404.html#conteudo"');open('404.html','w').write(s)
+open('robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: {BASE}admin/\nSitemap: {SITE}sitemap.xml\n')
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in('','como-funciona/'))+'</urlset>\n')
+open('manifest.webmanifest','w').write(json.dumps({'name':NOME,'short_name':NOME,'description':DES,'lang':'pt-BR','start_url':'./','display':'standalone','background_color':'#ff7a29','theme_color':'#ff7a29','icons':[{'src':f'icones/icone-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':p} for n,p in((192,'any'),(512,'any'),(512,'maskable'))]},ensure_ascii=False))

@@ -1,0 +1,109 @@
+/* Contas da instalação. Tudo aqui roda no aparelho, sem internet.
+   Base: ABNT NBR 5410 (cobre, PVC 70 °C, eletroduto embutido, método B1, ambiente a 30 °C). */
+(function(G){
+var BIT=[1.5,2.5,4,6,10,16,25,35,50],
+ IZ2=[17.5,24,32,41,57,76,101,125,151],IZ3=[15.5,21,28,36,50,68,89,110,134], /* 2 e 3 condutores carregados */
+ QT=[27.6,16.9,10.6,7.07,4.23,2.68,1.71,1.25,0.94], /* queda em V/(A.km), circuito de 2 condutores */
+ FCA=[1,.8,.7,.65,.6,.57],DJ=[10,16,20,25,32,40,50,63,80,100,125],QUADROS=[12,16,24,36,48,72];
+/* tipo: min = bitola mínima, dj = menor disjuntor usado */
+var TIPOS={
+ luz:{n:'Iluminação',min:1.5,dj:10,w:100,v:'fn',ag:2,dr:0,q:6,pts:1},
+ tom:{n:'Tomadas comuns',min:2.5,dj:16,w:100,v:'fn',ag:2,dr:1,q:6,pts:1},
+ coz:{n:'Tomadas de cozinha e serviço',min:2.5,dj:16,w:600,v:'fn',ag:2,dr:1,q:3,pts:1},
+ chu:{n:'Chuveiro',min:2.5,dj:16,w:5500,v:'220',ag:1,dr:1,q:1,fixo:1},
+ ar:{n:'Ar-condicionado',min:2.5,dj:16,w:1400,v:'220',ag:1,dr:0,q:1},
+ forno:{n:'Forno elétrico',min:2.5,dj:16,w:3000,v:'220',ag:1,dr:1,q:1},
+ cook:{n:'Cooktop de indução',min:2.5,dj:16,w:7000,v:'220',ag:1,dr:1,q:1,fixo:1},
+ maq:{n:'Máquina de lavar',min:2.5,dj:16,w:1500,v:'fn',ag:1,dr:1,q:1},
+ bomba:{n:'Bomba ou motor',min:2.5,dj:16,w:1100,v:'220',ag:1,dr:1,q:1,fixo:1},
+ carro:{n:'Carregador de carro',min:2.5,dj:16,w:7400,v:'220',ag:1,dr:1,q:1,fixo:1},
+ out:{n:'Outro equipamento',min:2.5,dj:16,w:2000,v:'220',ag:1,dr:1,q:1}
+};
+function novo(tipo){var t=TIPOS[tipo];return{tipo:tipo,nome:t.n,qtd:t.q,w:t.w,v:t.v,dist:tipo==='luz'||tipo==='tom'?12:10,ag:t.ag,dr:!!t.dr,bit:0,dj:0,inter:tipo==='luz'?4:0}}
+function vfn(o){return o.rede==='220'?220:127}
+function tensao(c,o){return c.v==='220'?220:vfn(o)}
+function polos(c,o){return c.v==='220'&&o.rede!=='220'?2:1} /* 220 V entre duas fases pede disjuntor bipolar */
+function carga(c){if(c.tipo==='coz')return Math.min(c.qtd,3)*c.w+Math.max(0,c.qtd-3)*100;return c.qtd*c.w}
+function caminho(c){return c.dist+Math.max(0,c.qtd-1)*3} /* 3 m entre um ponto e o seguinte */
+function circuito(c,o){
+ var t=TIPOS[c.tipo],V=tensao(c,o),S=carga(c),I=S/V,f=FCA[Math.min(6,Math.max(1,c.ag))-1],av=[],i,
+  /* a carga vai sendo deixada pelo caminho: só o trecho até o 1º ponto leva a corrente toda */
+  Lq=c.dist+(c.qtd>1?caminho(c)-c.dist:0)/2,
+  dj=c.dj||DJ.filter(function(d){return d>=I&&d>=t.dj})[0]||0,
+  queda=function(k){return QT[k]*I*Lq/1000/V*100},serve=function(k){return IZ2[k]*f>=dj&&queda(k)<=4},k=-1;
+ if(c.bit)k=BIT.indexOf(+c.bit);else if(dj)for(i=0;i<BIT.length;i++)if(BIT[i]>=t.min&&serve(i)){k=i;break}
+ if(!dj||k<0){av.push('Carga grande demais para um circuito só. Divida em mais circuitos.');k=k<0?BIT.length-1:k;dj=dj||125}
+ else{
+  if(BIT[k]<t.min)av.push('A bitola mínima para este uso é '+nb(t.min)+' mm².');
+  if(dj<I)av.push('O disjuntor de '+dj+' A desarma: a carga puxa '+I.toFixed(1).replace('.',',')+' A.');
+  if(IZ2[k]*f<dj)av.push('O cabo de '+nb(BIT[k])+' mm² aguenta '+Math.floor(IZ2[k]*f)+' A nessa condição e o disjuntor é de '+dj+' A. O cabo pode esquentar antes de desarmar.');
+  if(queda(k)>4)av.push('A queda de tensão chega a '+queda(k).toFixed(1).replace('.',',')+'%. O limite no circuito é 4%.')}
+ if((c.tipo==='tom'||c.tipo==='coz')&&dj>20)av.push('Tomada aguenta até 20 A. Divida em mais circuitos.');
+ if(c.v==='220'&&o.rede!=='220'&&o.fases==1)av.push('Com uma fase só de 127 V não existe 220 V. Mude a entrada para duas ou três fases.');
+ return{V:V,S:S,I:I,dj:dj,bit:BIT[k],polos:polos(c,o),queda:queda(k),metros:caminho(c),avisos:av}}
+function nb(b){return String(b).replace('.',',')}
+function dem(p){p/=1000;var T=[.86,.75,.66,.59,.52,.45,.4,.35,.31,.27];return p<=0?0:T[Math.min(9,Math.ceil(p)-1)]*(p>10?.24/.27:1)}
+var FE=[1,1,.84,.76,.7,.65,.6,.57,.54,.52];
+function geral(o,cs){
+ var a=0,b=0,n=0;o.circ.forEach(function(c,i){if(/^(luz|tom|coz)$/.test(c.tipo))a+=cs[i].S;else{b+=cs[i].S;n+=c.qtd}});
+ var S=a*dem(a)+b*(n?FE[Math.min(10,n)-1]:1),f=+o.fases,V=o.rede==='220'?[220,380,658][f-1]:[127,220,381][f-1],I=S/V,
+  maior=Math.max.apply(null,[0].concat(cs.map(function(c){return c.dj}))),dj=+o.geral||DJ.filter(function(d){return d>=I&&d>=maior&&d>=32})[0]||125,k=0,tab=f===3?IZ3:IZ2;
+ while(k<BIT.length-1&&(tab[k]<dj||BIT[k]<6))k++;
+ return{S:S,total:a+b,I:I,dj:dj,bit:BIT[k],fraco:dj<I||tab[k]<dj}}
+function terra(b){return b<=16?b:b<=35?16:25}
+/* ---------- material: nome, unidade, o que procurar no Google, palavras obrigatórias, proibidas e quanto vem na embalagem ---------- */
+var UNI=['kit','pacote','unidades','unid','pecas','pcs','usado','conjunto com','atacado'];
+function mm(b){var s=String(b);return s+'mm|'+s+' mm|'+s+'mm2'}
+function cabo(b){return{id:'cabo'+b,g:'Cabos',n:'Cabo flexível '+nb(b)+' mm² 750 V',u:'m',q:'cabo flexível '+nb(b)+'mm 750v rolo 100 metros',tem:['cabo|fio',mm(b),'100m|100 m|100 metros|100mt'],nao:['paralelo','polarizado',' pp ','aluminio','duplex','automotivo','usado','cca'],emb:100,loja:'rolo de 100 m'}}
+function disj(p,a){var t=['mono','bi','tri'][p-1];return{id:'dj'+p+'_'+a,g:'Caixa de luz',n:'Disjuntor DIN '+t+'polar '+a+' A curva C',u:'un',q:'disjuntor din '+t+'polar '+a+'a curva c',tem:['disjuntor',t+'|'+p+'p',a+'a|'+a+' a'],nao:UNI.concat(['nema','caixa moldada','motor','dr ']),emb:1}}
+function un(id,g,n,q,tem,nao,emb,loja,u){return{id:id,g:g,n:n,u:u||'un',q:q,tem:tem,nao:nao||UNI,emb:emb||1,loja:loja||''}}
+function materiais(o){
+ var cs=o.circ.map(function(c){return circuito(c,o)}),ge=geral(o,cs),L={},cor={},f=+o.fases,
+  add=function(m,q,nota){if(!(q>0))return;if(!L[m.id]){L[m.id]=m;m.qtd=0}L[m.id].qtd+=q;if(nota)L[m.id].nota=nota},
+  fio=function(b,q,c){q*=1.1;add(cabo(b),q);cor[b]=cor[b]||{};cor[b][c]=(cor[b][c]||0)+q}, /* 10% de sobra */
+  duto=function(m,grande){m*=1.1;if(o.duto==='apa')add(grande?un('rig32','Eletrodutos e caixas','Eletroduto rígido PVC 1" (barra de 3 m)','eletroduto pvc rígido 1 polegada barra 3 metros',['eletroduto','3m|3 m|3 metros|3mt'],UNI):un('rig25','Eletrodutos e caixas','Eletroduto rígido PVC 3/4" (barra de 3 m)','eletroduto pvc rígido 3/4 barra 3 metros',['eletroduto','3/4|25mm|25 mm','3m|3 m|3 metros|3mt'],UNI),m/3);
+   else add(grande?un('cor32','Eletrodutos e caixas','Eletroduto corrugado 32 mm','eletroduto corrugado 32mm rolo 25 metros',['corrugad','32mm|32 mm','25m|25 m|25 metros|25mt'],['50m','50 m','usado'],25,'rolo de 25 m','m'):un('cor25','Eletrodutos e caixas','Eletroduto corrugado 25 mm','eletroduto corrugado 25mm rolo 50 metros',['corrugad','25mm|25 mm','50m|50 m|50 metros|50mt'],['usado'],50,'rolo de 50 m','m'),m)};
+ var mods=0,drs=0,pontos=0;
+ o.circ.forEach(function(c,i){var r=cs[i],t=TIPOS[c.tipo],m=r.metros;
+  if(r.polos===2)fio(r.bit,m*2,'fase');else{fio(r.bit,m,'fase');fio(r.bit,m,'neutro')}fio(terra(r.bit),m,'terra');
+  duto(m/Math.max(1,c.ag),r.bit>=10);add(disj(r.polos,r.dj),1);mods+=r.polos;if(c.dr)drs++;
+  if(c.tipo==='luz'){fio(r.bit,c.inter*6,'retorno');duto(c.inter*3,false);
+   add(un('octo','Eletrodutos e caixas','Caixa de luz octogonal 4x4 para teto','caixa de luz octogonal 4x4 pvc eletroduto',['caixa','octogonal|4x4'],UNI),c.qtd);
+   add(un('cx42','Eletrodutos e caixas','Caixa de embutir 4x2','caixa de luz 4x2 embutir pvc',['caixa','4x2'],UNI.concat(['placa','tampa','tomada'])),c.inter);
+   add(un('inter','Tomadas e interruptores','Interruptor simples com placa 4x2','interruptor simples 10a com placa 4x2',['interruptor','4x2|placa|completo|conjunto'],['kit','unidades','duplo','triplo','paralelo','tomada','inteligente','wifi','touch','usado']),c.inter);
+   if(o.lamp){add(un('plafon','Luminárias','Plafon com soquete E27','plafon simples soquete e27 branco',['plafon'],UNI.concat(['led'])),c.qtd);add(un('lamp','Luminárias','Lâmpada LED 9 W E27','lâmpada led bulbo 9w e27',['lampada','9w|9 w'],UNI.concat(['inteligente','wifi'])),c.qtd)}
+  }else if(t.fixo){add(un('conp','Tomadas e interruptores','Conector de porcelana 3 polos','conector porcelana 3 polos chuveiro 10mm',['conector','porcelana|ceramic'],UNI),c.qtd);add(un('cx42','Eletrodutos e caixas','Caixa de embutir 4x2','caixa de luz 4x2 embutir pvc',['caixa','4x2'],UNI.concat(['placa','tampa','tomada'])),c.qtd);add(un('cego','Tomadas e interruptores','Placa 4x2 com furo para saída de fio','placa 4x2 saída de fio',['placa','4x2','saida|furo'],UNI),c.qtd)}
+  else{var a20=c.tipo==='coz'||!t.pts||r.bit>=4;add(un('cx42','Eletrodutos e caixas','Caixa de embutir 4x2','caixa de luz 4x2 embutir pvc',['caixa','4x2'],UNI.concat(['placa','tampa','tomada'])),c.qtd);
+   add(a20?un('tom20','Tomadas e interruptores','Tomada 2P+T 20 A com placa 4x2','tomada 2p+t 20a com placa 4x2',['tomada','20a|20 a'],['kit','unidades','dupla','usb','inteligente','wifi','usado','industrial']):un('tom10','Tomadas e interruptores','Tomada 2P+T 10 A com placa 4x2','tomada 2p+t 10a com placa 4x2',['tomada','10a|10 a'],['kit','unidades','dupla','usb','inteligente','wifi','usado','20a']),c.qtd)}
+  pontos+=c.qtd});
+ var q=null;
+ if(o.quadro){
+  var pd=f===1||(f===2&&o.rede==='220'&&0)?2:4,ind=o.dr==='ind',nd=drs?(ind?drs:1):0,ad=ge.dj<=40?40:ge.dj<=63?63:80,dps=f+1,res,x;
+  add(disj(f,ge.dj),1);
+  if(nd){var p=ind?2:pd,A=ind?40:ad;add(un('dr'+p+'_'+A,'Caixa de luz','Interruptor DR '+p+' polos '+A+' A 30 mA','interruptor dr '+p+' polos '+A+'a 30ma',['dr|idr|diferencial|residual',A+'a|'+A+' a','30ma|30 ma',(p===2?'2p|2 p|bipolar':'4p|4 p|tetrapolar')],UNI),nd);mods+=p*nd}
+  add(un('dps','Caixa de luz','DPS classe II 275 V 20 kA','dps 275v 20ka classe ii din',['dps','20ka|20 ka'],UNI.concat(['45ka'])),dps);mods+=f+dps;
+  x=o.circ.length;res=x<=6?2:x<=12?3:x<=30?4:Math.ceil(x*.15);
+  var nec=mods+res,tam=QUADROS.filter(function(z){return z>=nec})[0]||72;
+  add(un('quadro'+tam,'Caixa de luz','Quadro de distribuição de '+(o.qext?'sobrepor':'embutir')+' para '+tam+' módulos DIN','quadro de distribuição '+tam+' disjuntores din '+(o.qext?'sobrepor':'embutir'),['quadro',String(tam)],['usado','nema','montado']),1);
+  add(un('barn','Caixa de luz','Barramento de neutro e terra','barramento neutro terra quadro distribuição 12 furos',['barramento'],UNI.concat(['pente'])),2);
+  add(un('pente'+f,'Caixa de luz','Barramento pente '+['mono','bi','tri'][f-1]+'fásico 12 polos','barramento pente '+['mono','bi','tri'][f-1]+'fasico din 12 polos',['pente',['mono','bi','tri'][f-1]+'fas'],UNI),Math.ceil(mods/12));
+  q={mods:mods,reserva:res,tam:tam,dr:nd,drP:ind?2:pd,drA:ind?40:ad,dps:dps,cheio:nec>72}}
+ if(o.ramal>0){fio(ge.bit,o.ramal*f,'fase');fio(ge.bit,o.ramal,'neutro');fio(terra(ge.bit),o.ramal,'terra');duto(o.ramal,true)}
+ if(o.padrao){
+  add(un('med'+(f>1),'Padrão de entrada','Caixa de medição '+(f>1?'polifásica':'monofásica'),'caixa de medição padrão entrada '+(f>1?'polifásica trifásica':'monofásica'),['caixa','medic|medidor|padrao'],UNI),1);
+  add(disj(f,ge.dj),1);
+  add(un('haste','Padrão de entrada','Haste de aterramento 2,40 m cobreada','haste de aterramento 5/8 2,40m cobreada',['haste','2.4'],UNI),1);
+  add(un('grampo','Padrão de entrada','Conector para haste de aterramento','conector grampo haste aterramento 5/8',['conector|grampo','haste'],UNI),1);
+  add(un('cxat','Padrão de entrada','Caixa de inspeção de aterramento','caixa inspeção aterramento pvc com tampa',['caixa','inspecao|aterramento'],UNI),1)}
+ add(un('wago','Miudezas','Conector de emenda rápida 3 vias','conector emenda rápida 3 vias alavanca',['conector','3 vias|3 fios|3 polos'],['usado']),pontos*2);
+ if(pontos){add(un('fita','Miudezas','Fita isolante 20 m antichama','fita isolante 19mm x 20m antichama',['fita','isolante','20m|20 m|20 metros'],UNI.concat(['autofusao'])),Math.ceil(o.circ.length/3))}
+ (o.extra||[]).forEach(function(e,i){if(e.n&&e.qtd>0)add({id:'x'+i+e.n,g:'Outros materiais',n:e.n,u:'un',q:e.n,tem:[],nao:['usado'],emb:1,x:i},e.qtd)});
+ var ordem=['Caixa de luz','Cabos','Eletrodutos e caixas','Tomadas e interruptores','Luminárias','Padrão de entrada','Miudezas','Outros materiais'],lista=[];
+ ordem.forEach(function(g){Object.keys(L).forEach(function(k){var m=L[k];if(m.g!==g)return;m.qtd=Math.ceil(m.qtd-1e-9);
+  if(g==='Cabos'){var c=cor[parseFloat(k.slice(4))];m.nota=['fase','neutro','terra','retorno'].filter(function(z){return c[z]}).map(function(z){return z+' '+Math.ceil(c[z])+' m'}).join(', ')}lista.push(m)});});
+ lista.sort(function(a,b){return ordem.indexOf(a.g)-ordem.indexOf(b.g)||(a.g==='Cabos'?parseFloat(a.id.slice(4))-parseFloat(b.id.slice(4)):0)});
+ return{circ:cs,geral:ge,quadro:q,lista:lista}}
+function exemplo(){var o={rede:'127',fases:2,geral:0,quadro:true,qext:false,dr:'ger',ramal:10,padrao:false,duto:'emb',lamp:false,extra:[],circ:[]},p=function(t,x){var c=novo(t);for(var k in x)c[k]=x[k];o.circ.push(c)};
+ p('luz',{qtd:8,inter:6});p('tom',{nome:'Tomadas da sala e quartos',qtd:10,dist:14});p('coz',{qtd:4,dist:9});p('chu',{dist:12});p('ar',{nome:'Ar-condicionado do quarto',dist:15});return o}
+G.FC={BIT:BIT,DJ:DJ,TIPOS:TIPOS,novo:novo,circuito:circuito,materiais:materiais,exemplo:exemplo,nb:nb};
+})(typeof window==='undefined'?module.exports:window);
