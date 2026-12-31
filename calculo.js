@@ -37,24 +37,27 @@ function polos(c,o){return tri(c)?3: c.v==='220'&&o.rede!=='220'?2:1} /* 220 V e
 function carga(c,V){if(c.tipo==='ind')return c.w||Math.round(c.amp*V*(tri(c)?1.732:1));if(c.tipo==='mot')return Math.round(c.qtd*c.w*1.5); /* rendimento e fator de potência */if(c.tipo==='coz')return Math.min(c.qtd,3)*c.w+Math.max(0,c.qtd-3)*100;return c.qtd*c.w}
 function caminho(c){return c.dist+Math.max(0,c.qtd-1)*3} /* 3 m entre um ponto e o seguinte */
 function circuito(c,o){
- var t=TIPOS[c.tipo],V=tensao(c,o),S=carga(c,V),T3=tri(c),I=S/V/(T3?1.732:1),IZ=T3?IZ3:IZ2,f=FCA[Math.min(6,Math.max(1,c.ag))-1],av=[],i,
+ var t=TIPOS[c.tipo],V=tensao(c,o),S=carga(c,V),T3=tri(c),I=S/V/(T3?1.732:1),IZ=T3?IZ3:IZ2,f=FCA[Math.min(6,Math.max(1,c.ag))-1],av=[],gv=[],i,folga={mot:1.25,carro:1.15,chu:1.1,tor:1.1,cook:1.1}[c.tipo]||1,
+  grave=function(t){av.push(t);gv.push(t)}, /* grave: o circuito não entra na lista nem ganha passo a passo até corrigir */
   /* a carga vai sendo deixada pelo caminho: só o trecho até o 1º ponto leva a corrente toda */
   Lq=c.dist+(c.qtd>1?caminho(c)-c.dist:0)/2,
-  dj=c.tipo==='ind'?+c.amp:c.dj||DJ.filter(function(d){return d>=I*(c.tipo==='mot'?1.25:1)&&d>=t.dj})[0]||0,
+  dj=c.tipo==='ind'?+c.amp:c.dj||DJ.filter(function(d){return d>=I*folga&&d>=(c.tipo==='ar'&&c.w>=1700?20:t.dj)})[0]||0,
   minimo=c.tipo==='ind'?({16:2.5,32:4,63:10,125:35})[c.amp]:t.min,
   queda=function(k){return QT[k]*(T3?.866:1)*I*Lq/1000/V*100},serve=function(k){return IZ[k]*f>=dj&&queda(k)<=4},k=-1;
  if(c.bit)k=BIT.indexOf(+c.bit);else if(dj)for(i=0;i<BIT.length;i++)if(BIT[i]>=minimo&&serve(i)){k=i;break}
- if(!dj||k<0){av.push('Carga grande demais para um circuito só. Divida em mais circuitos.');k=k<0?BIT.length-1:k;dj=dj||125}
+ if(!dj||k<0){grave('Carga grande demais para um circuito só. Divida em mais circuitos.');k=k<0?BIT.length-1:k;dj=dj||125}
  else{
-  if(BIT[k]<minimo)av.push('A bitola mínima para este uso é '+nb(minimo)+' mm².');
-  if(dj<I-.5)av.push('O disjuntor de '+dj+' A desarma: a carga puxa '+I.toFixed(1).replace('.',',')+' A.');
-  if(IZ[k]*f<dj)av.push('O cabo de '+nb(BIT[k])+' mm² aguenta '+Math.floor(IZ[k]*f)+' A nessa condição e o disjuntor é de '+dj+' A. O cabo pode esquentar antes de desarmar.');
+  if(BIT[k]<minimo)grave('A bitola mínima para este uso é '+nb(minimo)+' mm².');
+  if(dj<I-.5)grave('O disjuntor de '+dj+' A desarma: a carga puxa '+I.toFixed(1).replace('.',',')+' A.');
+  if(IZ[k]*f<dj)grave('O cabo de '+nb(BIT[k])+' mm² aguenta '+Math.floor(IZ[k]*f)+' A nessa condição e o disjuntor é de '+dj+' A. O cabo pode esquentar antes de desarmar.');
   if(queda(k)>4)av.push('A queda de tensão chega a '+queda(k).toFixed(1).replace('.',',')+'%. O limite no circuito é 4%.')}
- if(T3&&+o.fases!==3)av.push((c.tipo==='ind'?'Tomada de '+c.pinos+' pontas é trifásica':'Motor trifásico')+': mude a entrada para três fases.');
- if(c.tipo==='ind'){var B=IND(+c.pinos,+c.amp,V).borne[1];if(BIT[k]>B)av.push('O borne da tomada de '+c.amp+' A aceita cabo até '+nb(B)+' mm². Encurte a distância ou refaça a conta com um profissional.');if(BIT[k]>=25)av.push('Com este cabo o eletroduto de 32 mm da lista fica pequeno. Calcule um maior.')}
- if((c.tipo==='tom'||c.tipo==='coz')&&dj>20)av.push('Tomada aguenta até 20 A. Divida em mais circuitos.');
- if(!T3&&c.v==='220'&&o.rede!=='220'&&o.fases==1)av.push('Com uma fase só de 127 V não existe 220 V. Mude a entrada para duas ou três fases.');
- return{V:V,S:S,I:I,dj:dj,bit:BIT[k],polos:polos(c,o),queda:queda(k),metros:caminho(c),avisos:av}}
+ if(c.falta)grave(c.falta);
+ if(T3&&+o.fases!==3)grave((c.tipo==='ind'?'Tomada de '+c.pinos+' pontas é trifásica':'Motor trifásico')+': mude a entrada para três fases.');
+ if(c.tipo==='ind'){var B=IND(+c.pinos,+c.amp,V).borne[1];if(BIT[k]>B)grave('O borne da tomada de '+c.amp+' A aceita cabo até '+nb(B)+' mm². Encurte a distância ou refaça a conta com um profissional.');if(BIT[k]>=25)av.push('Com este cabo o eletroduto de 32 mm da lista fica pequeno. Calcule um maior.')}
+ if((c.tipo==='cook'||c.tipo==='carro')&&V<200&&c.w/c.qtd>3700)grave('Aparelho de '+c.w+' W não é feito para 127 V. Confira a etiqueta e use 220 V.');
+ if((c.tipo==='tom'||c.tipo==='coz')&&dj>20)grave('Tomada aguenta até 20 A. Divida em mais circuitos.');
+ if(!T3&&c.v==='220'&&o.rede!=='220'&&o.fases==1)grave('Com uma fase só de 127 V não existe 220 V. Mude a entrada para duas ou três fases.');
+ return{V:V,S:S,I:I,dj:dj,bit:BIT[k],polos:polos(c,o),queda:queda(k),metros:caminho(c),avisos:av,grave:gv}}
 function nb(b){return String(b).replace('.',',')}
 function dem(p){p/=1000;var T=[.86,.75,.66,.59,.52,.45,.4,.35,.31,.27];return p<=0?0:T[Math.min(9,Math.ceil(p)-1)]*(p>10?.24/.27:1)}
 var FE=[1,1,.84,.76,.7,.65,.6,.57,.54,.52];
@@ -82,7 +85,7 @@ function materiais(o){
   add(un('ti'+p+'_'+A+'_'+v,'Tomadas e interruptores','Tomada industrial de sobrepor '+nome,'tomada industrial sobrepor '+s+' '+A+'a '+(v===110?127:v)+'v '+i.cor+' steck '+i.ref,['tomada','sobrepor|parede',A+'a|'+A+' a',lim(ref)],nao.concat(['plugue','acoplamento'])),q);
   add(un('pi'+p+'_'+A+'_'+v,'Tomadas e interruptores','Plugue industrial '+nome,'plugue industrial '+s+' '+A+'a '+(v===110?127:v)+'v '+i.cor+' steck '+i.plugue,['plug',A+'a|'+A+' a',lim(rp)],nao.concat(['tomada'])),q)};
  var mods=0,drs=0,pontos=0;
- o.circ.forEach(function(c,i){var r=cs[i],t=TIPOS[c.tipo],m=r.metros;
+ o.circ.forEach(function(c,i){var r=cs[i],t=TIPOS[c.tipo],m=r.metros;if(r.grave.length)return;
   if(r.polos===3){fio(r.bit,m*3,'fase');if(+c.pinos===5)fio(r.bit,m,'neutro')}else if(r.polos===2)fio(r.bit,m*2,'fase');else{fio(r.bit,m,'fase');fio(r.bit,m,'neutro')}fio(terra(r.bit),m,'terra');
   duto(m/Math.max(1,c.ag),r.bit>=10);add(disj(r.polos,r.dj),1);mods+=r.polos;if(c.dr)drs++;
   if(c.tipo==='luz'){fio(r.bit,c.inter*6,'retorno');duto(c.inter*3,false);

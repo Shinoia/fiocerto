@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0012','0007';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0013','0007';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -49,13 +49,20 @@ BOT=[('luz','Iluminação'),('tom','Tomadas'),('coz','Tomadas de cozinha'),('chu
 LOCAIS=['Sala','Cozinha','Banheiro','Quarto','Suíte','Corredor','Lavanderia','Área externa','Garagem','Varanda','Escritório','Loja','Oficina','Casa toda']
 op=lambda *l:''.join(f'<option value="{a}">{b}</option>' for a,b in l)
 pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
-<div><h1>Descreva a instalação e saia com o orçamento</h1>
+<div><h1>Escreva o que você precisa ou o que está acontecendo</h1>
 <p id="aviso" role="status" hidden></p>
-<form id="fler"><label for="texto">O que vai ser instalado</label><textarea id="texto" rows="5" maxlength="1500" required placeholder="Casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W a 15 metros da caixa, ar de 12000 BTU. Ou: uma Steck de 5 pontas de 32 A na oficina."></textarea>
-<div class="acoes"><button class="botao" id="ler">Montar pela descrição</button><button type="button" class="botao claro" id="voz" hidden>Falar</button></div>
+<form id="fler"><label for="texto">Orçamento, defeito, dúvida ou montagem</label><textarea id="texto" rows="5" maxlength="1500" required placeholder="Meu chuveiro desarma no frio. Ou: tenho uma Steck de 5 pontas de 32 A. Ou: casa com 8 pontos de luz, 12 tomadas e chuveiro de 7500 W."></textarea>
+<div class="acoes"><button class="botao" id="ler">Resolver</button><button type="button" class="botao claro" id="voz" hidden>Falar</button></div>
 <p class="msg" id="mler" role="status"></p></form>
-<p class="dica">Prefere tocar em vez de escrever? <a href="#circuitos">Monte circuito por circuito</a>.</p></div>
+<div class="novos exs" role="group" aria-label="Exemplos">{''.join(f'<button type="button" data-ex="{x}">{x}</button>' for x in ('DR desarmando','Tomada derretida','Como fazer emenda','Chuveiro de 7500 W em 220 V','Motor não liga'))}</div>
+<p class="dica" style="margin-top:14px">Prefere tocar em vez de escrever? <a href="#circuitos">Monte circuito por circuito</a>.</p></div>
 <div class="quadro"><header><span id="qtit"></span><span id="qres"></span></header><div class="trilhos" id="trilhos"></div><ol class="legenda" id="legenda" aria-label="Legenda do quadro"></ol><p class="dica" id="qobs" style="margin:10px 0 0"></p></div>
+</div></section>
+<section class="sec f nimp" id="resposta" hidden><div class="meio">
+<h2>Resposta</h2>
+<ol class="circ guia" id="rlista"></ol>
+<div class="acoes" id="rbot" hidden><button type="button" class="botao" id="rjunta" data-monta="junta">Juntar ao orçamento aberto</button><button type="button" class="botao claro" data-monta="novo">Montar um orçamento novo</button></div>
+<div class="acoes" id="rmais"></div>
 </div></section>
 <section class="sec nimp" id="circuitos"><div class="meio">
 <h2>Circuitos</h2>
@@ -105,7 +112,7 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <p class="dica">Preços anunciados na internet, sem frete. A loja do bairro pode cobrar diferente.</p>
 <div class="acoes nimp"><a class="botao" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Mandar no WhatsApp</a><button type="button" class="botao claro" id="salva">Guardar na conta</button><button type="button" class="botao claro" id="imprime">Imprimir ou PDF</button><button type="button" class="botao claro" id="copia">Copiar</button></div>
 <p class="msg nimp" id="msai" role="status"></p>
-</div></section>''',('distribuidoras.js','montagem.js','calculo.js','leitor.js','app.js'))
+</div></section>''',('distribuidoras.js','montagem.js','calculo.js','problemas.js','leitor.js','app.js'))
 ver=lambda i:f'<label class="ver"><input type="checkbox" data-ver="{i}"> Mostrar senha</label>'
 inp=lambda i,l,x='':f'<div><label for="{i}">{l}</label><input id="{i}" {x}></div>'
 pag('conta/index.html','Minha conta no Qual Fio','Entre para guardar seus orçamentos de instalação elétrica.',f'''<div class="meio sec"><h1>Minha conta</h1>
@@ -129,6 +136,8 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <p>O quadro leva o disjuntor geral, os disjuntores dos circuitos, o DR de 30 mA, o DPS e espaço livre para crescer. O disjuntor geral sai de uma demanda estimada. Escolhendo a distribuidora, o site usa a tabela da norma dela para o disjuntor geral, o cabo e o eletroduto da entrada. São 16 distribuidoras com a norma conferida. Nas outras vale a NBR 5410, e a tabela delas precisa ser consultada antes de pedir a ligação.</p>
 <h2>Como ligar</h2>
 <p>O passo a passo muda conforme o que você montou: tensão, número de fases, disjuntor e cabo. As informações vêm de manuais de fabricantes e da NR-10, com o link em cada parte. Na tomada industrial, a cor, a posição do terra e a bitola do borne vêm do catálogo da Steck.</p>
+<h2>Defeitos e técnicas</h2>
+<p>A mesma caixa serve para orçamento, defeito, dúvida e montagem. O site procura as palavras no texto, no seu aparelho, e mostra causas, testes, o que fazer e o que usar. Quando não reconhece, oferece a pesquisa no Google. Circuito com risco de choque ou incêndio fica fora da lista até ser corrigido.</p>
 <h2>Quantidade</h2>
 <p>A conta usa a distância até o primeiro ponto, mais 3 metros entre um ponto e o seguinte, mais 10% de sobra. É uma média. Se você já mediu, troque a quantidade na lista.</p>
 <h2>Preços</h2>
