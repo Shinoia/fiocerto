@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0013','0007';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0014','0007';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -112,7 +112,7 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <p class="dica">Preços anunciados na internet, sem frete. A loja do bairro pode cobrar diferente.</p>
 <div class="acoes nimp"><a class="botao" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Mandar no WhatsApp</a><button type="button" class="botao claro" id="salva">Guardar na conta</button><button type="button" class="botao claro" id="imprime">Imprimir ou PDF</button><button type="button" class="botao claro" id="copia">Copiar</button></div>
 <p class="msg nimp" id="msai" role="status"></p>
-</div></section>''',('distribuidoras.js','montagem.js','calculo.js','problemas.js','leitor.js','app.js'))
+</div></section>''',('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','leitor.js','app.js'))
 ver=lambda i:f'<label class="ver"><input type="checkbox" data-ver="{i}"> Mostrar senha</label>'
 inp=lambda i,l,x='':f'<div><label for="{i}">{l}</label><input id="{i}" {x}></div>'
 pag('conta/index.html','Minha conta no Qual Fio','Entre para guardar seus orçamentos de instalação elétrica.',f'''<div class="meio sec"><h1>Minha conta</h1>
