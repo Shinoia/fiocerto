@@ -1,13 +1,14 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0032','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0033','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
 SEMOP=''.join(f'<option value="sem:{b}">{b}</option>' for b in _D[1])
 TIT='Qual Fio? Orçamento de instalação elétrica'
 DES='Descreva a instalação e receba a lista de material, com bitola, disjuntor e preço médio pesquisado no Google. Grátis para eletricistas.'
+NAV=[('','Início'),('simulador/','Simulador de circuitos'),('projeto/','Meu projeto e preços'),('montagens/','Solar, motorhome e automação'),('clientes/','Clientes'),('agenda/','Agenda'),('empresa/','Meu logo no orçamento'),('como-funciona/','Como funciona')]
 def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
     og='' if not indexa else f'''<meta property="og:type" content="website"><meta property="og:site_name" content="{NOME}"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}{raiz and arq.replace('index.html','')}">
@@ -31,7 +32,7 @@ def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="topo"><div class="meio"><a class="marca" href="{raiz or './'}"><img src="{raiz}logo.svg" alt="" width="44" height="44">{NOME}</a><nav aria-label="Principal"><a href="{raiz}projeto/">Projeto</a><a href="{raiz}conta/" id="lconta">Entrar</a></nav></div></header>
+<header class="topo"><div class="meio"><a class="marca" href="{raiz or './'}"><img src="{raiz}logo.svg" alt="" width="44" height="44">{NOME}</a><nav aria-label="Principal"><details class="mnav"><summary>Menu</summary><ul>{''.join(f'<li><a href="{raiz+a or "./"}">{b}</a></li>' for a,b in NAV)}</ul></details><a href="{raiz}conta/" id="lconta">Entrar</a></nav></div></header>
 <main id="conteudo">
 {corpo}
 </main>

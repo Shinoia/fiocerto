@@ -25,3 +25,7 @@ var po=document.getElementById('porta');if(po&&!S&&!(W.livre&&!po.hasAttribute('
 var lv=document.getElementById('livre');if(lv&&!S&&W.livre)lv.hidden=false;
 var ln=document.getElementById('lconta');if(ln&&S)ln.textContent=S.perfil==='USER'?'Minha conta':S.nick;
 })();
+
+/* menu do topo: marca a página atual e fecha ao tocar fora ou no Esc */
+(function(){var m=document.querySelector('.mnav');if(!m)return;[].forEach.call(m.querySelectorAll('a'),function(a){if(a.pathname===location.pathname)a.setAttribute('aria-current','page');a.addEventListener('click',function(){m.open=false})});
+document.addEventListener('click',function(ev){if(!m.contains(ev.target))m.open=false});document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();
