@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0033','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0034','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -51,20 +51,31 @@ LOCAIS=['Sala','Cozinha','Banheiro','Quarto','Suíte','Corredor','Lavanderia','�
 op=lambda *l:''.join(f'<option value="{a}">{b}</option>' for a,b in l)
 APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','projetos.js','leitor.js','lugares.js','contas.js','simulador.js','pdf.js','app.js')
 PORTA='<div id="porta" hidden{1}><p>Esta parte é para quem tem cadastro. A conta é grátis.</p><div class="acoes"><a class="botao" href="{0}conta/#criar">Criar conta grátis</a><a class="botao claro" href="{0}conta/">Já tenho conta</a></div></div>'
-pag('index.html',TIT,DES,f'''<section class="abre so"><div class="meio">
-<h1>Escreva o que você precisa ou o que está acontecendo</h1>
+pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
+<div><h1>Descreva a instalação e saia com o orçamento</h1>
+<p>Escreva do seu jeito. O site monta o quadro, escolhe cabo e disjuntor, pesquisa os preços no Google e ensina a ligar.</p>
 <p id="aviso" role="status" hidden></p>
-<form id="fler"><label for="texto">Orçamento, defeito, dúvida ou montagem</label><textarea id="texto" rows="5" maxlength="1500" required placeholder="Exemplo: painel elétrico para restaurante com 20 mesas, cozinha, 5 banheiros e ar-condicionado central"></textarea>
+<form id="fler"><label for="texto">O que você precisa ou o que está acontecendo</label><textarea id="texto" rows="4" maxlength="1500" required placeholder="Casa com 3 quartos, 2 banheiros, chuveiro de 7500 W e ar-condicionado. Ou: o disjuntor do chuveiro desarma."></textarea>
 <div class="acoes"><button class="botao" id="ler">Resolver</button><button type="button" class="botao claro" id="voz" hidden>Falar</button></div>
 <p class="msg" id="mler" role="status"></p></form>
-<p class="cont" id="cont" hidden></p>
-</div></section>''',APP)
+<p class="cont" id="cont" hidden></p></div>
+<div class="quadro" id="demo" role="img" aria-label="Exemplo de quadro montado pelo site para uma casa pequena, com disjuntor geral, proteção contra raio, DR e um disjuntor por circuito"><header><span id="qtit"></span><span id="qres"></span></header><div class="trilhos" id="trilhos" inert></div><ol class="legenda" id="legenda"></ol><p class="dica" id="qobs" style="margin:10px 0 0"></p></div>
+</div></section>
+<section class="sec"><div class="meio"><h2>O que você resolve aqui</h2>
+<ul class="prontos dois">
+<li><a href="projeto/"><b>Projeto e orçamento</b><span>Quadro, circuitos, lista de material com preço e passo a passo. Sai em PDF ou no WhatsApp.</span></a></li>
+<li><a href="#texto"><b>Defeito e dúvida</b><span>Escreva o que está acontecendo. Você recebe as causas, como testar, o que fazer e as ferramentas.</span></a></li>
+<li><a href="simulador/"><b>Simulador de circuitos</b><span>Aperte os botões e veja por onde a energia passa: interruptor, chuveiro com DR, bomba e motor.</span></a></li>
+<li><a href="montagens/"><b>Solar, motorhome e automação</b><span>Conta, material e montagem do sistema inteiro.</span></a></li>
+<li><a href="clientes/"><b>Clientes e agenda</b><span>Guarde seus clientes, marque visitas e ponha seu logo no orçamento. Pede conta, que é grátis.</span></a></li>
+<li><a href="como-funciona/"><b>De onde vêm as contas</b><span>Cabo e disjuntor pela NBR 5410, preço pesquisado na hora e manual de fabricante.</span></a></li>
+</ul></div></section>''',APP)
 # cada etapa do orçamento é uma página
 ETAPAS=[('projeto','Projeto'),('circuitos','Circuitos'),('entrada','Entrada'),('ligar','Como ligar'),('material','Material'),('total','Total')]
 def etapa(i,h1,desc,corpo,vazio=True):
     pid=ETAPAS[i][0];a=ETAPAS[i-1] if i else None;d=ETAPAS[i+1] if i<5 else None
     nav=''.join(f'<li><a href="../{k}/"{" aria-current=\'page\'" if k==pid else ""}>{n}</a></li>' for k,n in ETAPAS)
-    V='<div id="vazio" hidden><p>Seu orçamento ainda está vazio.</p><div class="acoes"><a class="botao" href="../">Escrever o que preciso</a><a class="botao claro" href="../circuitos/">Montar por toque</a></div></div><div id="cheio">' if vazio else '<div>'
+    V='<div id="vazio" hidden><form id="fler"><label for="texto">Seu projeto está vazio. Escreva aqui o que você precisa</label><textarea id="texto" rows="5" maxlength="1500" required placeholder="Casa com 3 quartos, 2 banheiros, chuveiro de 7500 W e ar-condicionado"></textarea><div class="acoes"><button class="botao">Montar projeto</button><button type="button" class="botao claro" id="voz" hidden>Falar</button></div></form><p>Prefere tocar em vez de escrever? <a href="../circuitos/">Monte circuito por circuito</a>.</p></div><div id="cheio">' if vazio else '<div>'
     pag(pid+'/index.html',h1+' | '+NOME,desc,f'''<nav class="etapas nimp" aria-label="Etapas do orçamento"><ol class="meio">{nav}</ol></nav>
 <div class="meio sec"><h1>{h1}</h1>{PORTA.format('../','')}<div id="so_conta">
 {V}

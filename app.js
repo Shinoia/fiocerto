@@ -23,7 +23,9 @@ window.addEventListener('beforeunload',function(ev){if(buscando){ev.preventDefau
 
 /* ---------- quadro desenhado ---------- */
 var LARGO=window.matchMedia('(min-width:561px)');
-function desenha(){
+/* na página inicial o quadro é só um exemplo: não mexe no orçamento da pessoa */
+function desenha(){if(!aqui('demo'))return pinta();var d=D,r=R;D={o:FC.exemplo()};R=FC.materiais(D.o);pinta();D=d;R=r;$('qobs').textContent='Exemplo do que sai daqui: o quadro de uma casa pequena.'}
+function pinta(){
  var h='',q=R.quadro,f=+D.o.fases,col=LARGO.matches?12:8,pos=0,usados=0,vagos=0,
  fio=function(n,neu){var s='';for(var i=0;i<n;i++)s+='<b'+(neu&&i===n-1?' class="a"':i===1?' class="v"':'')+'></b>';return'<i>'+s+'</i>'},
  livre='<span class="mod livre" aria-hidden="true"></span>',
@@ -210,6 +212,8 @@ function responde(){var t=$('texto').value,m=$('mler'),A=FC_ACHA(t),K=A.proibido
   if(h){s.hidden=false;$('rlista').innerHTML=(K?'<li><div class="corpo" style="padding-top:14px"><p><b>'+e(K.t)+'</b></p><p class="valor">'+e(K.v)+'</p>'+K.p.map(function(x){return'<p>'+e(x)+'</p>'}).join('')+(K.n?'<p class="dica">'+e(K.n)+'</p>':'')+'</div></li>':'')+(PJ?'<li><div class="corpo" style="padding-top:14px"><p><b>'+e(PJ[1])+'</b></p><p>Veja a conta, o material com preço e a montagem passo a passo.</p><a class="botao" href="../montagens/'+PJ[0]+'/">Montar agora</a></div></li>':'')+F.map(function(f,i){return ficha(f,i===0)}).concat(A.lista.map(function(p,i){return carta(p,!PJ&&!F.length&&i===0)})).join('');$('rmais').innerHTML=google(t);m.textContent=K||PJ&&!A.lista.length?'':'Achei '+(A.lista.length+F.length===1?'uma resposta':A.lista.length+F.length+' respostas')+' abaixo.'}
   if(tem&&!(A.defeito&&L.circuitos.every(function(c){return/^(luz|tom|coz|bomba)$/.test(c.tipo)}))){espera=L;s.hidden=false;$('rbot').hidden=false;$('rjunta').hidden=!D.o.circ.length;if(!h){$('rlista').innerHTML='<li><p style="padding:14px 0;margin:0">Entendi: '+e(L.nome||L.circuitos.map(function(c){return c.nome}).join(', '))+'. Junto ao orçamento que está aberto ou começo outro?</p></li>'}}
   if(!h&&!tem){s.hidden=false;$('rlista').innerHTML='<li><p style="padding:14px 0;margin:0">Ainda não sei responder isso com segurança. Diga o aparelho, a tensão e o que acontece, ou pesquise no Google.</p></li>';$('rmais').innerHTML=google(t)}}}
+/* link que leva à caixa já deixa o cursor nela */
+[].forEach.call(document.querySelectorAll('a[href="#texto"]'),function(l){l.addEventListener('click',function(ev){ev.preventDefault();$('fler').scrollIntoView({block:'center'});$('texto').focus({preventScroll:true})})});
 $('fler').addEventListener('submit',function(ev){ev.preventDefault();responde()});
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR&&window.FC_API){var bv=$('voz'),r=null;bv.hidden=false;bv.addEventListener('click',function(){if(r){r.stop();return}r=new SR();r.lang='pt-BR';r.onresult=function(x){$('texto').value=($('texto').value+' '+x.results[0][0].transcript).trim().slice(0,1500)};r.onend=function(){r=null;bv.textContent='Falar'};bv.textContent='Ouvindo, toque para parar';try{r.start()}catch(x){r=null;bv.textContent='Falar'}})}
