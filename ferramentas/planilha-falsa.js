@@ -2,13 +2,14 @@
 const fs = require('fs'), vm = require('vm'), cr = require('crypto'), path = require('path'), R0 = path.join(__dirname, '..');
 class R { constructor(s, r, c, n, m) { Object.assign(this, { s, r, c, n, m }); }
   getValues() { const o = []; for (let i = 0; i < this.n; i++) { o.push([]); for (let j = 0; j < this.m; j++) o[i].push((this.s.d[this.r - 1 + i] || [])[this.c - 1 + j] ?? ''); } return o; }
+  getDisplayValues() { return this.getValues().map(l => l.map(String)); } clearContent() { return this.setValues(Array.from({ length: this.n }, () => Array(this.m).fill(''))); }
   setValues(v) { if (v.length !== this.n || v[0].length !== this.m) throw Error('tamanho'); v.forEach((l, i) => l.forEach((x, j) => { while (this.s.d.length < this.r + i) this.s.d.push([]); this.s.d[this.r - 1 + i][this.c - 1 + j] = x; })); return this; }
   setValue(v) { return this.setValues([[v]]); } }
 ['setNumberFormat', 'setFontSize', 'setFontWeight', 'setHorizontalAlignment', 'setVerticalAlignment', 'setBorder', 'setWrapStrategy'].forEach(k => R.prototype[k] = function () { return this; });
 class S { constructor() { this.d = []; }
   getRange(r, c, n = 1, m = 1) { return new R(this, r, c, n, m); } setFrozenRows() {} setColumnWidth() {}
   getLastRow() { let n = this.d.length; while (n && !(this.d[n - 1] || []).some(x => x !== '' && x !== undefined)) n--; return n; }
-  insertRowBefore(l) { this.d.splice(l - 1, 0, []); } deleteRow(l) { this.d.splice(l - 1, 1); } getMaxRows() { return 1000; } insertRowsAfter() {} }
+  insertRowBefore(l) { this.d.splice(l - 1, 0, []); } deleteRow(l) { this.d.splice(l - 1, 1); } getMaxRows() { return 1000; } getLastColumn() { return Math.max(0, ...this.d.map(l => (l || []).length)); } insertRowsAfter() {} }
 const ab = {}, pr = {}, ca = {}, u = { ia: true, saida: {} }, ss = { getSheetByName: n => ab[n] || null, insertSheet: n => ab[n] = new S(), toast: t => u.toast = t };
 const by = b => [...b].map(x => x > 127 ? x - 256 : x), b64 = b => Buffer.from(b.map(x => x & 255)).toString('base64');
 const g = vm.createContext({ console: { log() {}, warn() {}, error: x => u.erro = x }, Logger: { log() {} }, SpreadsheetApp: { getActive: () => ss, BorderStyle: {}, WrapStrategy: {} },

@@ -122,7 +122,7 @@ function materiais(o){
   add(un('cxat','Padrão de entrada','Caixa de inspeção de aterramento','caixa inspeção aterramento pvc com tampa',['caixa','inspecao|aterramento'],UNI),1)}
  add(un('wago','Miudezas','Conector de emenda rápida 3 vias','conector emenda rápida 3 vias alavanca',['conector','3 vias|3 fios|3 polos'],['usado']),pontos*2);
  if(pontos){add(un('fita','Miudezas','Fita isolante 20 m antichama','fita isolante 19mm x 20m antichama',['fita','isolante','20m|20 m|20 metros'],UNI.concat(['autofusao'])),Math.ceil(o.circ.length/3))}
- (o.extra||[]).forEach(function(e,i){if(e.n&&e.qtd>0)add({id:'x'+i+e.n,g:'Outros materiais',n:e.n,u:'un',q:e.n,tem:[],nao:['usado'],emb:1,x:i},e.qtd)});
+ (o.extra||[]).forEach(function(e,i){if(e.n&&e.qtd>0)add({id:'x'+e.n,g:'Outros materiais',n:e.n,u:'un',q:e.q||e.n,tem:[String(e.q||e.n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z]+/).filter(function(w){return w.length>3})[0]].filter(Boolean),nao:['usado'],emb:1,x:i},e.qtd)});
  var ordem=['Caixa de luz','Cabos','Eletrodutos e caixas','Tomadas e interruptores','Luminárias','Padrão de entrada','Miudezas','Outros materiais'],lista=[];
  ordem.forEach(function(g){Object.keys(L).forEach(function(k){var m=L[k];if(m.g!==g)return;m.qtd=Math.ceil(m.qtd-1e-9);
   if(g==='Cabos'){var c=cor[parseFloat(k.slice(4))];m.nota=['fase','neutro','terra','retorno'].filter(function(z){return c[z]}).map(function(z){return z+' '+Math.ceil(c[z])+' m'}).join(', ')}lista.push(m)});});

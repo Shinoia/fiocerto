@@ -8,30 +8,27 @@
 
 <meta name="theme-color" content="#ff7a29">
 <link rel="icon" href="../icones/icone.svg" type="image/svg+xml"><link rel="icon" href="../icones/icone-192.png" sizes="192x192"><link rel="apple-touch-icon" href="../icones/icone-180.png"><link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../estilo.css?v=0015">
-<script src="../kit.js?v=0015"></script>
+<link rel="stylesheet" href="../estilo.css?v=0016">
+<script src="../kit.js?v=0016"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo"><div class="meio"><a class="marca" href="../"><img src="../logo.svg" alt="" width="44" height="44">Qual Fio?</a><nav aria-label="Principal"><a href="../circuitos/">Orçamento</a><a href="../conta/" id="lconta">Entrar</a></nav></div></header>
 <main id="conteudo">
 <div class="meio sec"><h1>Minha conta</h1>
-<div id="fora"><p>A conta é grátis. Com ela você guarda os orçamentos e pesquisa mais preços por dia.</p>
+<div id="fora"><p>A conta é grátis. Com ela você monta circuitos, faz orçamento com seu logo, baixa em PDF e organiza seus clientes.</p>
 <form id="fent" class="form"><h2>Entrar</h2><div><label for="u1">Usuário</label><input id="u1" autocomplete="username" autocapitalize="none" required></div><div><label for="s1">Senha</label><input id="s1" type="password" autocomplete="current-password" required></div><label class="ver"><input type="checkbox" data-ver="s1"> Mostrar senha</label><button class="botao">Entrar</button></form>
 <form id="fcri" class="form" hidden><h2>Criar conta</h2><div><label for="c1">Nome</label><input id="c1" autocomplete="name" maxlength="60" required></div><div><label for="c2">Usuário, sem espaço</label><input id="c2" autocomplete="username" autocapitalize="none" maxlength="20" required></div><div><label for="c3">E-mail</label><input id="c3" type="email" autocomplete="email" required></div><div><label for="c4">Celular com DDD (se quiser)</label><input id="c4" type="tel" autocomplete="tel-national"></div><div><label for="c5">Senha, 6 ou mais</label><input id="c5" type="password" autocomplete="new-password" minlength="6" required></div><label class="ver"><input type="checkbox" data-ver="c5"> Mostrar senha</label><label class="ver"><input type="checkbox" id="c6" required><span>Li <a href="../como-funciona/#dados">como usamos os dados</a></span></label><button class="botao">Criar conta</button></form>
 <form id="fesq" class="form" hidden><h2>Esqueci a senha</h2><p>Mandamos uma senha nova para o e-mail do cadastro.</p><div><label for="e1">Usuário</label><input id="e1" autocomplete="username" autocapitalize="none" required></div><div><label for="e2">E-mail do cadastro</label><input id="e2" type="email" autocomplete="email" required></div><button class="botao">Receber senha nova</button></form>
 <p class="msg" id="mfora" role="alert" style="margin-top:14px"></p>
 <div class="acoes"><button type="button" class="liga" data-vai="fent">Já tenho conta</button><button type="button" class="liga" data-vai="fcri">Criar conta grátis</button><button type="button" class="liga" data-vai="fesq">Esqueci a senha</button></div></div>
-<div id="dentro" hidden><p id="ola"></p><div class="acoes"><a class="botao" href="../">Fazer orçamento</a><a class="botao claro" id="ladm" href="../admin/" hidden>Administração</a><button type="button" class="botao claro" id="sai">Sair</button></div>
-<h2 style="margin-top:30px">Orçamentos guardados</h2><ul class="circ" id="orcs"></ul>
-<h2 style="margin-top:36px">Trocar senha</h2><form id="ftro" class="form"><div><label for="t1">Senha atual</label><input id="t1" type="password" autocomplete="current-password" required></div><div><label for="t2">Senha nova</label><input id="t2" type="password" autocomplete="new-password" minlength="6" required></div><label class="ver"><input type="checkbox" data-ver="t1 t2"> Mostrar senha</label><button class="botao">Trocar senha</button><p class="msg" id="mtro" role="status"></p></form>
-<div id="bexc" hidden><h2 style="margin-top:36px">Excluir conta</h2><p>Apaga seu cadastro, os orçamentos guardados e suas mensagens. <b>Não dá para desfazer.</b></p><form id="fexc" class="form"><div><label for="x1">Sua senha</label><input id="x1" type="password" autocomplete="current-password" required></div><label class="ver"><input type="checkbox" data-ver="x1"> Mostrar senha</label><label class="ver"><input type="checkbox" id="x2" required><span>Quero apagar tudo para sempre</span></label><button class="botao claro">Excluir minha conta</button><p class="msg" id="mexc" role="status"></p></form></div></div></div>
+<div id="dentro" hidden><nav class="menu" aria-label="Minha conta"><ul><li><a href="../conta/" aria-current=page>Orçamentos</a></li><li><a href="../agenda/">Agenda</a></li><li><a href="../clientes/">Clientes</a></li><li><a href="../empresa/">Meu logo</a></li><li><a href="../conta/dados/">Senha</a></li></ul></nav><p id="ola"></p><h2>Orçamentos guardados</h2><ul class="circ" id="orcs"></ul><div class="acoes"><a class="botao" href="../">Fazer orçamento</a><a class="botao claro" id="ladm" href="../admin/" hidden>Administração</a><button type="button" class="botao claro" id="sai">Sair</button></div></div></div>
 </main>
 <footer><div class="meio">
 <p>O cálculo ajuda a orçar. Projeto e execução são de profissional habilitado.</p>
 <nav aria-label="Rodapé"><a href="../">Início</a><a href="../como-funciona/">Como funciona</a><a href="../como-funciona/#dados">Seus dados</a><a href="../como-funciona/#contato">Contato</a><a href="https://estudaevai.com.br/">Mais sites</a></nav>
-<span class="versao">Si v015 - Pla v007</span>
+<span class="versao">Si v016 - Pla v008</span>
 </div></footer>
-<script src="../config.js?v=0015"></script><script src="../comum.js?v=0015"></script><script src="../conta/conta.js?v=0015"></script>
+<script src="../config.js?v=0016"></script><script src="../comum.js?v=0016"></script><script src="../conta/conta.js?v=0016"></script>
 </body>
 </html>

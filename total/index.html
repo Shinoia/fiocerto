@@ -13,29 +13,31 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://qualfio.com.br/total/">
 <link rel="icon" href="../icones/icone.svg" type="image/svg+xml"><link rel="icon" href="../icones/icone-192.png" sizes="192x192"><link rel="apple-touch-icon" href="../icones/icone-180.png"><link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../estilo.css?v=0015">
-<script src="../kit.js?v=0015"></script>
+<link rel="stylesheet" href="../estilo.css?v=0016">
+<script src="../kit.js?v=0016"></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo"><div class="meio"><a class="marca" href="../"><img src="../logo.svg" alt="" width="44" height="44">Qual Fio?</a><nav aria-label="Principal"><a href="../circuitos/">Orçamento</a><a href="../conta/" id="lconta">Entrar</a></nav></div></header>
 <main id="conteudo">
 <nav class="etapas nimp" aria-label="Etapas do orçamento"><ol class="meio"><li><a href="../circuitos/">Circuitos</a></li><li><a href="../quadro/">Quadro</a></li><li><a href="../entrada/">Entrada</a></li><li><a href="../ligar/">Como ligar</a></li><li><a href="../material/">Material</a></li><li><a href="../total/" aria-current='page'>Total</a></li></ol></nav>
-<div class="meio sec"><h1>Total do orçamento</h1>
+<div class="meio sec"><h1>Total do orçamento</h1><div id="porta" hidden><p>Esta parte é para quem tem cadastro. A conta é grátis.</p><div class="acoes"><a class="botao" href="../conta/#criar">Criar conta grátis</a><a class="botao claro" href="../conta/">Já tenho conta</a></div></div><div id="so_conta">
 <div id="vazio" hidden><p>Seu orçamento ainda está vazio.</p><div class="acoes"><a class="botao" href="../">Escrever o que preciso</a><a class="botao claro" href="../circuitos/">Montar por toque</a></div></div><div id="cheio">
-<div class="campos nimp" style="margin-bottom:22px"><div><label for="cli">Cliente</label><input id="cli" maxlength="60" autocomplete="off"></div><div><label for="mao">Mão de obra (R$)</label><input id="mao" inputmode="decimal"></div><div><label for="marg">Acréscimo no material (%)</label><input id="marg" inputmode="decimal"></div></div>
+<div class="campos nimp" style="margin-bottom:22px"><div><label for="cli">Cliente</label><input id="cli" maxlength="60" autocomplete="off" list="ncli"><datalist id="ncli"></datalist></div><div><label for="mao">Mão de obra (R$)</label><input id="mao" inputmode="decimal"></div><div><label for="marg">Acréscimo no material (%)</label><input id="marg" inputmode="decimal"></div></div>
 <div class="imp"><p id="icli"></p><h2>Material</h2><table class="itab"><thead><tr><th>Material</th><th>Quantidade</th><th>Preço</th><th>Total</th></tr></thead><tbody id="ilista"></tbody></table><h3>Legenda do quadro</h3><ol class="legenda" id="ilegenda"></ol></div><dl class="soma"><dt>Material</dt><dd id="smat"></dd><dt id="lmar">Acréscimo no material</dt><dd id="smar"></dd><dt>Mão de obra</dt><dd id="smao"></dd><dt class="g">Total</dt><dd class="g" id="stot"></dd></dl>
 <p class="alerta" id="sfal" role="status" style="margin-top:10px"></p>
 <p class="dica">Preços anunciados na internet, sem frete. A loja do bairro pode cobrar diferente.</p>
-<div class="acoes nimp"><a class="botao" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Mandar no WhatsApp</a><button type="button" class="botao claro" id="salva">Guardar na conta</button><button type="button" class="botao claro" id="imprime">Imprimir ou PDF</button><button type="button" class="botao claro" id="copia">Copiar</button></div>
+<div class="barra nimp" id="prog" hidden><i id="pbar"></i></div><p class="msg nimp" id="mbusca" role="status"></p>
+<details class="mais nimp"><summary>Opções do PDF</summary><div><label for="serv">Descrição do serviço</label><textarea id="serv" rows="3" maxlength="600" placeholder="Vazio: usa o nome dos circuitos"></textarea></div><label class="ver"><input type="checkbox" id="so"> Mostrar só o total do material, sem o preço de cada item</label><p><a href="../empresa/">Pôr meu logo e meus dados</a></p></details>
+<div class="acoes nimp"><button type="button" class="botao" id="baixa">Baixar PDF</button><button type="button" class="botao claro" id="manda" hidden>Mandar PDF</button><a class="botao claro" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Texto no WhatsApp</a><button type="button" class="botao claro" id="salva">Guardar</button></div>
 <p class="msg nimp" id="msai" role="status"></p>
-<div class="passo nimp"><a class="botao claro" href="../material/">Voltar: Material</a></div></div></div>
+<div class="passo nimp"><a class="botao claro" href="../material/">Voltar: Material</a></div></div></div></div>
 </main>
 <footer><div class="meio">
 <p>O cálculo ajuda a orçar. Projeto e execução são de profissional habilitado.</p>
 <nav aria-label="Rodapé"><a href="../">Início</a><a href="../como-funciona/">Como funciona</a><a href="../como-funciona/#dados">Seus dados</a><a href="../como-funciona/#contato">Contato</a><a href="https://estudaevai.com.br/">Mais sites</a></nav>
-<span class="versao">Si v015 - Pla v007</span>
+<span class="versao">Si v016 - Pla v008</span>
 </div></footer>
-<script src="../config.js?v=0015"></script><script src="../comum.js?v=0015"></script><script src="../distribuidoras.js?v=0015"></script><script src="../montagem.js?v=0015"></script><script src="../calculo.js?v=0015"></script><script src="../problemas.js?v=0015"></script><script src="../equipamentos.js?v=0015"></script><script src="../leitor.js?v=0015"></script><script src="../app.js?v=0015"></script>
+<script src="../config.js?v=0016"></script><script src="../comum.js?v=0016"></script><script src="../distribuidoras.js?v=0016"></script><script src="../montagem.js?v=0016"></script><script src="../calculo.js?v=0016"></script><script src="../problemas.js?v=0016"></script><script src="../equipamentos.js?v=0016"></script><script src="../leitor.js?v=0016"></script><script src="../pdf.js?v=0016"></script><script src="../app.js?v=0016"></script>
 </body>
 </html>

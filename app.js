@@ -55,6 +55,9 @@ function circuitos(abre){
   X('ag','Circuitos no mesmo eletroduto',[1,2,3,4,5,6].map(function(b){return op(b,b,c.ag)}).join(''))+
   '</div><label class="ver"><input type="checkbox" data-i="'+i+'" data-k="dr"'+(c.dr?' checked':'')+'> Proteger com DR (área molhada ou externa)</label><div class="acoes">'+(c.falta?'<button type="button" class="botao" data-ok="'+i+'">Conferi, pode montar</button>':'')+'<button type="button" class="botao claro" data-guia="g'+i+'">Como ligar este circuito</button></div><button type="button" class="liga" data-tira="'+i+'">Tirar este circuito</button></div></details></li>'}).join('')||'<li><p>Nenhum circuito ainda. <a href="../">Escreva o que precisa</a>, acrescente abaixo ou <button type="button" class="liga" data-exemplo="1">veja um exemplo</button>.</p></li>'}
 /* ---------- lista e preços ---------- */
+/* item extra antigo ganha a pesquisa certa */
+D.o.extra.forEach(function(x){if(!x.q)for(var k in FC_USO)if(FC_USO[k][0]===x.n)x.q=FC_USOQ[k][0]});
+function poeExtra(n,q,qt){var a=D.o.extra.filter(function(x){return x.n===n})[0];if(a)return false;if(D.o.extra.length>=60)return false;var x={n:n,qtd:qt||1};if(q)x.q=q;D.o.extra.push(x);return true}
 function lista(){
  var g='',h='',ab={},G={};[].forEach.call(document.querySelectorAll('#lista>details[open]'),function(d){ab[d.getAttribute('data-g')]=1});
  R.lista.forEach(function(m){var x=G[m.g]=G[m.g]||{n:0,s:0,f:0},u=preco(m);x.n++;x.s+=u*qtd(m);if(!u&&qtd(m)>0)x.f++});
@@ -127,33 +130,42 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('button')
  if(v=b.getAttribute('data-novo')){if(D.o.circ.length>=40)return;D.o.circ.push(FC.novo(v));D.ex=false;tudo(D.o.circ.length-1);$('c'+(D.o.circ.length-1)).scrollIntoView({block:'center'})}
  if(v=b.getAttribute('data-guia')){ir('ligar/#'+v);return}
  if(b.getAttribute('data-exemplo')){D=Object.assign(zero(D.p),{o:FC.exemplo(),ex:true});tudo();return}
- if(v=b.getAttribute('data-fer')){var ja=0;v.split(' ').forEach(function(k){var n=FC_USO[k][0];if(D.o.extra.length<60&&!D.o.extra.some(function(x){return x.n===n})){D.o.extra.push({n:n,qtd:1});ja++}});b.textContent=ja?'Entraram na lista: '+ja:'Já estão na lista';calcula();lista();salvaLocal();return}
+ if(v=b.getAttribute('data-fer')){var ja=0;v.split(' ').forEach(function(k){var n=FC_USO[k][0];if(poeExtra(n,FC_USOQ[k][0],FC_USOQ[k][1]))ja++});b.textContent=ja?'Entraram na lista: '+ja:'Já estão na lista';calcula();lista();salvaLocal();return}
  if((v=b.getAttribute('data-ok'))!=null){delete D.o.circ[+v].falta;D.ex=false;tudo(+v);return}
   if(v=b.getAttribute('data-monta')){if(espera){aplica(espera,v==='junta');ses('fc_msg',$('mler').textContent);ir('circuitos/')}return}
  if((v=b.getAttribute('data-tira'))!=null){D.o.circ.splice(+v,1);D.ex=false;tudo()}
- if((v=b.getAttribute('data-xt'))!=null){D.o.extra.splice(+v,1);D.p={};parte()}
+ if((v=b.getAttribute('data-xt'))!=null){var t0=D.o.extra.splice(+v,1)[0];if(t0){delete D.p['x'+t0.n];delete D.q['x'+t0.n]}parte()}
  if(v=b.getAttribute('data-ir'))ir(v==='caixa'?'entrada/':'circuitos/#'+v)});
 $('limpa').addEventListener('click',function(){D=zero(D.p);campos();$('mler').textContent='';tudo();$('novo').open=true});
 $('lista').addEventListener('change',function(ev){var t=ev.target,q=t.getAttribute('data-q'),p=t.getAttribute('data-p');
  if(q){if(t.value.trim()==='')delete D.q[q];else D.q[q]=num(t.value)}
  if(p){var v=num(t.value),a=D.p[p];if(v)D.p[p]=Object.assign({},a,{manual:v});else if(a){delete a.manual;if(!a.medio)delete D.p[p]}}
  if(q||p){lista();salvaLocal()}});
-$('fx').addEventListener('submit',function(ev){ev.preventDefault();var n=$('xn').value.trim(),q=num($('xq').value)||1;if(!n)return;D.o.extra.push({n:n.slice(0,80),qtd:q});$('xn').value='';$('xq').value='1';parte()});
-function campos(){$('mao').value=D.mao?String(D.mao).replace('.',','):'';$('marg').value=D.marg||'';$('cli').value=D.cli||''}
+$('fx').addEventListener('submit',function(ev){ev.preventDefault();var n=$('xn').value.trim(),q=num($('xq').value)||1;if(!n)return;n=n.slice(0,80);if(!poeExtra(n,'',q)){D.o.extra.forEach(function(x){if(x.n===n)x.qtd=num(x.qtd)+q})}$('xn').value='';$('xq').value='1';parte();var g=document.querySelector('[data-g="Outros materiais"]');if(g)g.open=true;completa()});
+function campos(){$('mao').value=D.mao?String(D.mao).replace('.',','):'';$('marg').value=D.marg||'';$('cli').value=D.cli||'';$('serv').value=D.serv||'';$('so').checked=!!D.so}
 ['mao','marg','cli'].forEach(function(k){$(k).addEventListener('input',function(){D[k]=k==='cli'?this.value.slice(0,60):Math.min(k==='marg'?500:1e7,num(this.value));soma();salvaLocal()})});
 
 /* ---------- pesquisa no Google, 6 materiais por vez ---------- */
-$('buscar').addEventListener('click',function(){
- if(buscando)return;var fila=R.lista.filter(function(m){return qtd(m)>0}),n=fila.length,feito=0,aviso='',b=this;if(!n)return;
- buscando=true;b.disabled=true;$('prog').hidden=false;$('mbusca').textContent='Pesquisando '+n+' materiais no Google…';
+function procura(fila){
+ if(buscando||!fila.length)return;var n=fila.length,feito=0,aviso='',b=$('buscar');
+ buscando=true;b.disabled=true;$('prog').hidden=false;$('mbusca').textContent='Pesquisando '+n+(n===1?' material':' materiais')+' no Google…';
  (function vai(){
   if(!fila.length)return fim();var l=fila.splice(0,6);
   FCW.pede({acao:'precos',itens:l.map(function(m){return{id:m.id,q:m.q,tem:m.tem,nao:m.nao}})}).then(function(j){
    if(!j.ok){aviso=j.desligado?'A pesquisa automática ainda está sendo ligada. Você já pode digitar os preços ou abrir cada material no Google.':j.erro;fila=[];return fim()}
-   l.forEach(function(m){if(j.precos[m.id])D.p[m.id]=j.precos[m.id];else if(!D.p[m.id])D.p[m.id]={semPreco:true}});if(j.aviso)aviso=j.aviso;feito+=l.length;$('pbar').style.width=feito/n*100+'%';lista();salvaLocal();vai()})
+   l.forEach(function(m){var p=j.precos[m.id];if(p&&p.medio){var a=D.p[m.id];D.p[m.id]=a&&a.manual!=null?Object.assign({},p,{manual:a.manual}):p}else{if(!D.p[m.id])D.p[m.id]={semPreco:true};
+     /* não achou o nome inteiro: tenta de novo com menos palavras */
+     if(m.x!=null&&!m.de2)fila.push({id:m.id,q:m.q.split(/\s+/).slice(0,3).join(' '),tem:[],nao:m.nao,x:m.x,de2:1})}});
+   if(j.aviso)aviso=j.aviso;feito+=l.length;$('pbar').style.width=Math.min(100,feito/n*100)+'%';lista();salvaLocal();vai()})
  })();
- function fim(){buscando=false;b.disabled=false;$('prog').hidden=true;$('pbar').style.width=0;var c=conta();$('mbusca').textContent=aviso||(c.falta?'Pesquisa pronta. Onde não achei oferta certa, digite o preço.':'Pesquisa pronta.')}
-});
+ function fim(){buscando=false;b.disabled=false;$('prog').hidden=true;$('pbar').style.width=0;var c=conta();$('mbusca').textContent=c.falta?(aviso?aviso+' ':'')+'O Google não trouxe preço de '+c.falta+(c.falta===1?' material':' materiais')+'. Digite em: '+semPreco().slice(0,3).join(', ')+(c.falta>3?' e mais '+(c.falta-3):'')+'.':aviso||'Pesquisa pronta. Todos os materiais têm preço.';soma()}
+}
+function semPreco(){return R.lista.filter(function(m){return qtd(m)>0&&!preco(m)}).map(function(m){return m.n})}
+/* nada fica sem preço: o que ainda não foi pesquisado é pesquisado sozinho */
+function completa(){if(FCW.eu&&window.FC_API&&(aqui('lista')||aqui('stot')))procura(R.lista.filter(function(m){return qtd(m)>0&&!preco(m)&&!(D.p[m.id]&&D.p[m.id].semPreco)}))}
+$('buscar').addEventListener('click',function(){procura(R.lista.filter(function(m){return qtd(m)>0}))});
+/* só sai orçamento com todos os preços */
+function pronto(){var f=semPreco();if(buscando){$('msai').textContent='Espere a pesquisa de preços terminar.';return false}if(!f.length)return true;$('msai').innerHTML='Falta o preço de '+e(f.slice(0,5).join(', '))+(f.length>5?' e mais '+(f.length-5):'')+'. <a href="../material/">Digitar em Material</a>';return false}
 /* ---------- leitura do texto ---------- */
 function aplica(L,junta){var m=$('mler'),o=junta?D.o:Object.assign(FC.exemplo(),{circ:[],extra:D.ex?[]:D.o.extra.slice(),dis:D.o.dis||''}),antes=o.circ.length;if(FC_DIS[o.dis]&&!FC_DIS[o.dis].r[o.rede])o.rede=Object.keys(FC_DIS[o.dis].r)[0];
   if(L.rede==='220'||L.rede==='127')o.rede=L.rede;if(L.fases>=1&&L.fases<=3)o.fases=Math.round(L.fases);if(L.geral>0)o.geral=FC.DJ.indexOf(L.geral)>=0?L.geral:0;if(L.ramal>0)o.ramal=Math.min(500,L.ramal);if(L.padrao||!junta)o.padrao=!!L.padrao;
@@ -177,15 +189,27 @@ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR&&window.FC_API){var bv=$('voz'),r=null;bv.hidden=false;bv.addEventListener('click',function(){if(r){r.stop();return}r=new SR();r.lang='pt-BR';r.onresult=function(x){$('texto').value=($('texto').value+' '+x.results[0][0].transcript).trim().slice(0,1500)};r.onend=function(){r=null;bv.textContent='Falar'};bv.textContent='Ouvindo, toque para parar';try{r.start()}catch(x){r=null;bv.textContent='Falar'}})}
 /* ---------- saída ---------- */
 function texto(){var c=conta(),l=['*Orçamento de instalação elétrica*'];if(D.cli)l.push('Cliente: '+D.cli);l.push('Data: '+new Date().toLocaleDateString('pt-BR'),'');R.lista.forEach(function(m){if(qtd(m)>0)l.push('- '+m.n+': '+String(qtd(m)).replace('.',',')+' '+m.u+(preco(m)?', '+rs(preco(m)*qtd(m)*(1+D.marg/100)):''))});l.push('','Materiais: '+rs(c.mat+c.marg));if(D.mao)l.push('Mão de obra: '+rs(D.mao));l.push('*Total: '+rs(c.total)+'*');if(c.falta)l.push('Faltam os preços de '+c.falta+' materiais.');l.push('Preços de anúncios da internet, sem frete.');return l.join('\n')}
-$('zap').addEventListener('click',function(){this.href='https://wa.me/?text='+encodeURIComponent(texto())});
-$('copia').addEventListener('click',function(){var m=$('msai'),t=texto(),ok=function(){m.textContent='Orçamento copiado.'},nao=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){m.textContent='Não consegui copiar neste aparelho.'}a.remove()};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,nao):nao()});
-$('imprime').addEventListener('click',function(){window.print()});
+$('zap').addEventListener('click',function(ev){if(!pronto()){ev.preventDefault();return}this.href='https://wa.me/?text='+encodeURIComponent(texto())});
+/* PDF com o logo e os dados da empresa */
+function le(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(x){return null}}
+function pdf(){var c=conta(),mg=1+D.marg/100,ag=le('fc_neg')||{},cl=(ag.clientes||[]).filter(function(x){return x.nome===D.cli})[0]||{nome:D.cli},emp=le('fc_emp');
+ return(emp?Promise.resolve(emp):FCW.pede({acao:'empresa'}).then(function(j){if(j.ok&&j.empresa)try{localStorage.setItem('fc_emp',JSON.stringify(j.empresa))}catch(x){}return j.empresa||null})).then(function(E){
+  return FC_PDF({emp:E,cli:cl,data:new Date().toLocaleDateString('pt-BR'),servico:D.serv||D.o.circ.map(function(c){return c.nome+(c.local?' ('+c.local+')':'')}).join(', '),so:D.so,mat:rs(c.mat+c.marg),mao:rs(D.mao),total:rs(c.total),falta:c.falta,
+   itens:R.lista.filter(function(m){return qtd(m)>0}).map(function(m){var u=preco(m)*mg;return[m.n,String(qtd(m)).replace('.',',')+' '+m.u,u?rs(u):'',u?rs(u*qtd(m)):'']})})})}
+function nomePdf(){return('Orcamento '+(D.cli||'instalacao')).normalize('NFD').replace(/[^\w ]/g,'').trim().replace(/ +/g,'-')+'.pdf'}
+function fazPdf(b,usa){if(!pronto())return;var m=$('msai');b.disabled=true;m.textContent='Montando o PDF…';pdf().then(function(d){m.textContent='PDF pronto.';return usa(d)}).catch(function(x){if(!x||x.name!=='AbortError')m.textContent='Não consegui montar o PDF. Confira a internet e tente de novo.'}).then(function(){b.disabled=false})}
+$('baixa').addEventListener('click',function(){fazPdf(this,function(d){d.save(nomePdf())})});
+try{if(navigator.canShare&&navigator.canShare({files:[new File(['a'],'a.pdf',{type:'application/pdf'})]}))$('manda').hidden=false}catch(x){}
+$('manda').addEventListener('click',function(){fazPdf(this,function(d){return navigator.share({files:[new File([d.output('blob')],nomePdf(),{type:'application/pdf'})],title:'Orçamento'})})});
+$('serv').addEventListener('input',function(){D.serv=this.value.slice(0,600);salvaLocal()});$('so').addEventListener('change',function(){D.so=this.checked;salvaLocal()});
 $('salva').addEventListener('click',function(){var m=$('msai');if(!FCW.eu){m.innerHTML='Para guardar, <a href="'+RAIZ+'conta/">entre ou crie sua conta grátis</a>. Este orçamento continua aqui.';return}m.textContent='Guardando…';
  var P={};R.lista.forEach(function(x){var p=D.p[x.id];if(p)P[x.id]=Object.assign({},p,{lojas:(p.lojas||[]).slice(0,4).map(function(l){return{loja:l.loja,preco:l.preco,nome:l.nome.slice(0,60),url:l.url.length<260?l.url:''}})})});
- FCW.pede({acao:'salvar',id:D.id,nome:D.cli||'Orçamento de '+new Date().toLocaleDateString('pt-BR'),total:rs(conta().total),dados:{o:D.o,p:P,q:D.q,esc:D.esc,usa:D.usa,mao:D.mao,marg:D.marg,cli:D.cli}}).then(function(j){if(j.ok){D.id=j.id;salvaLocal()}m.textContent=j.ok?'Orçamento guardado na sua conta.':j.erro})});
-campos();tudo();
+ FCW.pede({acao:'salvar',id:D.id,nome:D.cli||'Orçamento de '+new Date().toLocaleDateString('pt-BR'),total:rs(conta().total),dados:{o:D.o,p:P,q:D.q,esc:D.esc,usa:D.usa,mao:D.mao,marg:D.marg,cli:D.cli,serv:D.serv||'',so:!!D.so}}).then(function(j){if(j.ok){D.id=j.id;salvaLocal()}m.textContent=j.ok?'Orçamento guardado na sua conta.':j.erro})});
+if(!D.cli&&ses('fc_cli')){D.cli=ses('fc_cli')}ses('fc_cli','');
+campos();tudo();completa();
+if(aqui('ncli'))$('ncli').innerHTML=((le('fc_neg')||{}).clientes||[]).map(function(c){return'<option value="'+e(c.nome)+'">'}).join('');
 if(aqui('rlista')){$('texto').value=ses('fc_txt');if($('texto').value){$('perg').textContent=$('texto').value;responde()}else $('rlista').innerHTML='<li><p style="padding:14px 0;margin:0">Escreva na página inicial o que você precisa.</p></li>'}
-if(aqui('circ')){$('mler').textContent=ses('fc_msg');ses('fc_msg','');$('novo').open=!D.o.circ.length}
+if(aqui('circ')&&FCW.eu){$('mler').textContent=ses('fc_msg');ses('fc_msg','');$('novo').open=!D.o.circ.length}
 if(aqui('cont')&&D.o.circ.length){var tt=conta().total;$('cont').innerHTML='<a href="circuitos/">Continuar meu orçamento</a><span>'+D.o.circ.length+(D.o.circ.length===1?' circuito':' circuitos')+(tt?', '+rs(tt):'')+'</span>';$('cont').hidden=false}
 /* veio de outra página direto para um circuito */
 if(/^#[cg][q\d]+$/.test(location.hash)&&aqui(location.hash.slice(1))){var al=$(location.hash.slice(1)),dt=al.tagName==='DETAILS'?al:al.querySelector('details');dt.open=true;setTimeout(function(){dt.scrollIntoView({block:'start'});dt.querySelector('summary').focus({preventScroll:true})},60)}

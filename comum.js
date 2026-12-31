@@ -3,7 +3,7 @@
 var S=null;try{S=JSON.parse(localStorage.getItem('fc_eu')||'null')}catch(e){}
 var W=window.FCW={
  get eu(){return S},
- guarda:function(s){S=s;try{s?localStorage.setItem('fc_eu',JSON.stringify(s)):localStorage.removeItem('fc_eu')}catch(e){}},
+ guarda:function(s){S=s;if(!s)['fc_emp','fc_neg'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});try{s?localStorage.setItem('fc_eu',JSON.stringify(s)):localStorage.removeItem('fc_eu')}catch(e){}},
  aparelho:function(){var i='';try{i=localStorage.getItem('fc_ap')||''}catch(e){}if(!i){i=(Math.random().toString(36)+'00000000').slice(2,10);try{localStorage.setItem('fc_ap',i)}catch(e){}}return i},
  e:function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})},
  rs:function(n){return'R$ '+Number(n||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')},
@@ -17,5 +17,7 @@ document.addEventListener('change',function(ev){var v=ev.target.getAttribute('da
 var ct=document.getElementById('fcont');
 if(ct)ct.addEventListener('submit',function(ev){ev.preventDefault();var m=document.getElementById('mcont'),v=function(i){return document.getElementById(i).value};m.textContent='Enviando…';
  W.pede({acao:'contato',nome:v('cnome'),email:v('cmail'),mensagem:v('cmsg'),site:v('csite')}).then(function(j){m.textContent=j.ok?'Mensagem enviada. A resposta chega no seu e-mail.':j.erro;if(j.ok)ct.reset()})});
+/* páginas só para quem tem cadastro: depois de entrar, volta para cá */
+var po=document.getElementById('porta');if(po&&!S){po.hidden=false;document.getElementById('so_conta').hidden=true;try{sessionStorage.setItem('fc_volta',location.href)}catch(e){}}
 var ln=document.getElementById('lconta');if(ln&&S)ln.textContent=S.perfil==='USER'?'Minha conta':S.nick;
 })();

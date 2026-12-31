@@ -16,19 +16,20 @@ a(!JSON.stringify(post({ acao: 'painel', nick: 'Shino', token: S.token })).inclu
 let n = post({ acao: 'senha', ...eu, senha: 'abc12345', nova: 'nova12345' }); a(n.ok); a(!post({ acao: 'lista', ...eu }).ok); eu.token = n.token;
 a(post({ acao: 'esqueci', nick: 'ze_luz', email: 'ze@x.com' }).ok); const s2 = /Senha nova: (\w+)/.exec(u.mail.body)[1]; z = post({ acao: 'entrar', nick: 'ze_luz', senha: s2 }); a(z.ok);
 u.mail = null; a(post({ acao: 'esqueci', nick: 'shino', email: 'a@b.co' }).ok); a.equal(u.mail, null);
-// preços
+// preços: só com cadastro
+const zz = { nick: 'ze_luz', token: z.token }; a(post({ acao: 'precos', aparelho: 'abc', itens: [{ id: 'x', q: 'cabo' }] }).sair);
 const L = FC.materiais(FC.exemplo()).lista, it = id => { const m = L.find(x => x.id === id); return { id, q: m.q, tem: m.tem, nao: m.nao }; };
-let r = post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5')] }); a(r.ok && r.aviso); pr.SERPER_KEY = 'x';
+let r = post({ acao: 'precos', ...zz, itens: [it('cabo2.5')] }); a(r.ok && r.aviso); pr.SERPER_KEY = 'x';
 const F = (title, price, source = 'Loja') => ({ title, price, source, link: 'https://loja.com/a' });
 u.loja = q => /cabo/.test(q) ? [F('Cabo Flexível 2,5mm² 750V Rolo 100 Metros Azul', 'R$ 200,00'), F('Fio cabo 2,5 mm 100m preto', 'R$ 1.220,00'), F('Cabo flexivel 2.5mm 100m', 'R$ 240,00 agora'), F('Cabo 12,5mm 100m', 'R$ 9,00'), F('Cabo flex 2,5mm 50m', 'R$ 90,00'), F('Cabo PP 2,5mm 100m paralelo', 'R$ 300'), F('Cabo flexível 2,5mm 100 m', 'R$ 210,50')]
   : /disjuntor din mono/.test(q) ? [F('Disjuntor Din Monopolar 16A Curva C', 'R$ 10,00'), F('Kit 10 Disjuntor monopolar 16a', 'R$ 99,00'), F('Disjuntor monopolar 1p 160a', 'R$ 80,00'), F('Mini Disjuntor 1P 16A DIN', 'R$ 14,00')] : [];
-r = post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5'), it('dj1_16'), it('octo')].filter(Boolean) });
+r = post({ acao: 'precos', ...zz, itens: [it('cabo2.5'), it('dj1_16'), it('octo')].filter(Boolean) });
 const c = r.precos['cabo2.5'], d = r.precos['dj1_16']; a.equal(c.n, 3); a.equal(c.medio, 216.83); a.equal(c.menor, 200); a.equal(c.lojas.length, 3); a(c.lojas.some(l => l.preco === c.maior) && c.lojas.some(l => l.preco === c.menor)); a.equal(d.medio, 12); a.equal(d.n, 2); a(r.precos.octo.semPreco); a.equal(ab.PRECOS.d[1][1], '216,83');
-const antes = u.n; post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5')] }); a.equal(u.n, antes); // não gasta de novo
+const antes = u.n; post({ acao: 'precos', ...zz, itens: [it('cabo2.5')] }); a.equal(u.n, antes); // não gasta de novo
 Object.keys(ca).forEach(k => delete ca[k]); ab.PRECOS.d[1][5] = new Date(Date.now() - 2 * 864e5).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + ' 10:00';
-r = post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5')] }); a.equal(u.n, antes); a.equal(r.precos['cabo2.5'].lojas.length, 3); // 2 dias: vale para todos
-ab.PRECOS.d[1][5] = '01/01/2020 10:00'; u.cod = 403; r = post({ acao: 'precos', aparelho: 'abc', itens: [it('cabo2.5')] }); a(r.precos['cabo2.5'].guardado && r.aviso); u.cod = 200; // sem crédito usa o guardado
-for (let i = 0; i < 12; i++) r = post({ acao: 'precos', aparelho: 'zzz', itens: [0, 1, 2, 3, 4, 5].map(k => ({ id: 'k' + k, q: 'coisa ' + i + '-' + k, tem: [], nao: [] })) }); a(/sem conta/.test(r.aviso));
+r = post({ acao: 'precos', ...zz, itens: [it('cabo2.5')] }); a.equal(u.n, antes); a.equal(r.precos['cabo2.5'].lojas.length, 3); // 2 dias: vale para todos
+ab.PRECOS.d[1][5] = '01/01/2020 10:00'; u.cod = 403; r = post({ acao: 'precos', ...zz, itens: [it('cabo2.5')] }); a(r.precos['cabo2.5'].guardado && r.aviso); u.cod = 200; // sem crédito usa o guardado
+for (let i = 0; i < 26; i++) r = post({ acao: 'precos', ...zz, itens: [0, 1, 2, 3, 4, 5].map(k => ({ id: 'k' + k, q: 'coisa ' + i + '-' + k, tem: [], nao: [] })) }); a(/limite de pesquisas/.test(r.aviso));
 a.equal(g.valor_('R$ 1.234,50'), 1234.5); a.equal(g.valor_('R$ 189,90 agora'), 189.9);
 a(!/gemini/i.test(require('fs').readFileSync(__dirname+'/../apps-script/Codigo.gs','utf8'))); a(!post({ acao: 'ler', texto: 'um chuveiro de 7500' }).ok);
 // contas elétricas conferidas à mão
@@ -48,7 +49,7 @@ const N = t => g.pacote_(' ' + g.norma_(t) + ' ');
 [['Kit 10 Conector Emenda Rápida 3 Vias', 10], ['10x Conector Alavanca 3 Vias', 10], ['10pcs Conectores De Fio', 10], ['4 Caixa De Luz Octogonal Simples 4x4', 4], ['2 Protetores Surto Dps 275v', 2], ['Conector 3 vias c/ 50 unidades', 50], ['Caixa de Luz 4x2 Embutir', 1], ['Disjuntor 16A Curva C', 1], ['Fita Isolante 19mm x 20m', 1], ['20 metros fita isolante', 1], ['Quadro Embutir 24 Disjuntores', 1], ['Conector de Porcelana 3 Polos', 1], ['4x4 caixa octogonal', 1], ['Kit Quadro com barramentos', 1], ['Rolo 100 Metros Cabo Flexível 2,5mm²', 1]].forEach(x => a.equal(N(x[0]), x[1], x[0]));
 Object.keys(ca).forEach(k => delete ca[k]); const cb = FC.BIT.map(b => FC.materiais({ rede: '127', fases: 2, circ: [Object.assign(FC.novo('out'), { bit: b })] }).lista.find(m => m.id === 'cabo' + b));
 u.loja = () => [F('Cabo Flexível 10mm 100m barato', 'R$ 304,10'), F('Cabo Flexível 10mm² 100m Sil', 'R$ 1.383,21')];
-r = post({ acao: 'precos', aparelho: 'novo1', itens: [{ id: 'c', q: cb[4].q, tem: cb[4].tem, nao: cb[4].nao }] }); a.equal(r.precos.c.medio, 1383.21); a.equal(r.precos.c.n, 1);
+r = post({ acao: 'precos', nick: 'Shino', token: S.token, itens: [{ id: 'c', q: cb[4].q, tem: cb[4].tem, nao: cb[4].nao }] }); a.equal(r.precos.c.medio, 1383.21); a.equal(r.precos.c.n, 1);
 const et = t => ler(t).circuitos.map(c => FC.etiqueta(Object.assign(FC.novo(c.tipo), { nome: c.nome }, c.local ? { local: c.local } : {}))).join();
 a.equal(et('4 tomadas na sala, 3 tomadas no quarto, chuveiro da suíte, chuveiro, 5 lâmpadas, 2 tomadas na área externa'), 'Sala,Quarto,Suíte,Banheiro,Luz,Área externa');
 // distribuidoras: tabelas em ordem e escolha da categoria
@@ -72,7 +73,7 @@ for (const rede of ['127', '220']) for (const fases of [1, 2, 3]) for (const t i
 }
 const si = FC.materiais({ rede: '220', fases: 3, dr: 'ger', quadro: true, ramal: 0, circ: [Object.assign(FC.novo('ind'), { dist: 20 })] }); a.equal(si.circ[0].bit, 6); a.equal(si.circ[0].V, 380); a(si.lista.some(i => i.id === 'dj3_32') && si.lista.some(i => /S-5206/.test(i.q)));
 Object.keys(ca).forEach(k => delete ca[k]); const ti = si.lista.find(i => /^ti/.test(i.id)); u.loja = () => [F('Tomada Industrial Sobrepor 3P+T 32A 380V Steck S-4206', 'R$ 60,00'), F('Tomada Sobrepor 3P+N+T 32A 380V 6H Vermelha Steck S-5206', 'R$ 80,00'), F('Tomada de Sobrepor 5 Polos 32A S5206', 'R$ 90,00'), F('Plugue 3P+N+T 32A', 'R$ 40,00')];
-r = post({ acao: 'precos', aparelho: 'novo2', itens: [{ id: 't', q: ti.q, tem: ti.tem, nao: ti.nao }] }); a.equal(r.precos.t.n, 2); a.equal(r.precos.t.medio, 85);
+r = post({ acao: 'precos', nick: 'Shino', token: S.token, itens: [{ id: 't', q: ti.q, tem: ti.tem, nao: ti.nao }] }); a.equal(r.precos.t.n, 2); a.equal(r.precos.t.medio, 85);
 // erros perigosos achados na conferência de 31/12/2026: o circuito fica fora da lista
 const mt = (txt, x) => { const L = ler(txt), o = Object.assign({ rede: L.rede || '127', fases: L.fases || 2, dr: 'ger', quadro: true, ramal: 0, circ: L.circuitos.map(c => { const n = FC.novo(c.tipo); for (const k of ['pinos', 'amp', 'falta', 'nome']) if (c[k]) n[k] = c[k]; if (c.w) n.w = c.w; if (c.qtd) n.qtd = c.qtd; if (c.dist) n.dist = c.dist; if (c.bit) n.bit = c.bit; if (c.dj) n.dj = c.dj; if (c.v) n.v = c.v === '127' ? 'fn' : '220'; return n; }) }, x); return FC.materiais(o); };
 for (const txt of ['tomada industrial 5 pontas de 20a 220v', 'steck 4 pontas 32a pra maquina que precisa de neutro pro comando', 'casa bifasica com uma steck 5 pontas 32a', 'casa monofasica 127 com chuveiro de 5500w 220v', 'chuveiro 6800w com cabo de 2,5mm que ja tenho aqui', 'tomadas com disjuntor de 32a pra nao desarmar', 'cooktop 7000w ligado em 127v', 'carregador de carro 7400w em 127v', 'chuveiro 7500w 220 numa casa sem aterramento nenhum', 'ar de 12000 btus 127 ligado em 220 pra gelar mais', 'steck amarela 3 pontas 16a em 220v', 'chuveiro 5500w 220 com disjuntor de 16a que sobrou', 'stek 32a na oficina', '30 tomadas nos quartos', 'wallbox trifasico de 22kw 380v']) { const m = mt(txt); a(m.circ.length && m.circ[0].grave.length, txt); a(!m.lista.some(i => i.g === 'Cabos'), txt); }
@@ -91,4 +92,14 @@ FC_FICHAS.forEach(f => { a(f.t && f.a); if (f.g) a(f.d.length && !f.s && !f.b, f
 Object.entries({ 'portão eletrônico': /Portão/, 'como ligar fotocélula': /fotocélula/, 'ligar inversor de frequência': /Inversor de freq/, 'estrela-triângulo': /estrela/i, 'relé falta de fase': /falta de fase/i, 'betoneira': /Betoneira/ }).forEach(([k, v]) => a(v.test(FC_FICHA(k)[0].t), k));
 for (const k of ['instalar energia solar', 'elevador', 'para-raios', 'carregador de carro no condomínio', 'pivô central']) a(FC_FICHA(k)[0].g, k);
 Object.entries({ 'geladeira desliga quando ligo a air fryer': 'apdes', 'disjuntor não rearma': 'rearma', 'interruptor não acende': 'tomfalha', 'fio descascado': 'cabof', 'cabo caído na rua': 'ruaenergia', 'fita led piscando': 'ledfonte', 'resistência queima toda hora': 'chuoutro' }).forEach(([k, v]) => a.equal(FC_ACHA(k).lista[0].id, v, k));
+// empresa, clientes e agenda
+const sh = { nick: 'Shino', token: S.token }, png = 'data:image/png;base64,iVBORw0KGgo=';
+a(post({ acao: 'empresa', ...zz }).empresa === null); a(!post({ acao: 'empresa', ...zz, dados: { nome: 'Zé Elétrica', logo: 'data:image/svg+xml;base64,PHN2Zz4=' } }).ok); a(!post({ acao: 'empresa', ...zz, dados: { nome: 'Z' } }).ok);
+a(post({ acao: 'empresa', ...zz, dados: { nome: 'Zé Elétrica', logo: png, validade: 10 } }).ok); a.equal(post({ acao: 'empresa', ...zz }).empresa.logo, png); a.equal(post({ acao: 'empresa', ...sh }).empresa, null);
+const cl = post({ acao: 'guardar', ...zz, tipo: 'cliente', dados: { nome: 'Dona Ana', telefone: '11999998888' } }); a(cl.ok); a(!post({ acao: 'guardar', ...zz, tipo: 'cliente', dados: { nome: '' } }).ok); a(!post({ acao: 'guardar', ...zz, tipo: 'constructor', dados: {} }).ok);
+const vz = { cliente: cl.id, dia: '2027-01-05', hora: '09:00', servico: 'Trocar chuveiro' }; a(!post({ acao: 'guardar', ...sh, tipo: 'visita', dados: vz }).ok); a(!post({ acao: 'guardar', ...zz, tipo: 'visita', dados: { ...vz, dia: '5/1' } }).ok);
+const vi = post({ acao: 'guardar', ...zz, tipo: 'visita', dados: vz }); a(vi.ok); a(post({ acao: 'guardar', ...zz, tipo: 'visita', id: vi.id, dados: { ...vz, situacao: 'FEITA' } }).ok); let ag = post({ acao: 'agenda', ...zz }); a.equal(ag.visitas.length, 1); a.equal(ag.visitas[0].situacao, 'FEITA'); a(!('dono' in ag.clientes[0]));
+a.equal(post({ acao: 'agenda', ...sh }).clientes.length, 0); a(!post({ acao: 'tirar', ...sh, tipo: 'cliente', id: cl.id }).ok); a(!post({ acao: 'guardar', ...sh, tipo: 'cliente', id: cl.id, dados: { nome: 'Outro' } }).ok); a(post({ acao: 'agenda', nick: 'ze_luz', token: 'x' }).sair);
+a(post({ acao: 'tirar', ...zz, tipo: 'cliente', id: cl.id }).ok); ag = post({ acao: 'agenda', ...zz }); a.equal(ag.clientes.length + ag.visitas.length, 0);
+post({ acao: 'guardar', ...zz, tipo: 'visita', dados: { ...vz, cliente: post({ acao: 'guardar', ...zz, tipo: 'cliente', dados: { nome: 'Seu Zé' } }).id } }); const ex = post({ acao: 'excluir', ...zz, senha: s2 }); a(ex.excluida, ex.erro); for (const n of ['KEY', 'ORCAMENTOS', 'EMPRESAS', 'CLIENTES', 'AGENDA']) a(!JSON.stringify(ab[n].d).includes('ze_luz'), n + ' sem rastro da conta excluída');
 console.log('tudo certo:', L.length, 'materiais no exemplo');

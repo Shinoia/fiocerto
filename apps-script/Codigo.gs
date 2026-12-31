@@ -5,7 +5,7 @@
  *   SERPER_KEY  pesquisa de preços no Google Shopping (serper.dev)
  *   RESEND_KEY  envio de e-mail (sem ela, sai pela conta Google dona da planilha)
  */
-const VERSAO_PLANILHA = '0007';
+const VERSAO_PLANILHA = '0008';
 const NOME = 'Qual Fio?';
 const SITE = 'https://qualfio.com.br/';
 const ORIGEM = 'Google Shopping 3'; // mude o número quando a conta da média mudar: os preços antigos deixam de valer
@@ -17,6 +17,9 @@ const CAB = {
   AJUSTES: ['Ajuste', 'Valor', 'O que faz'],
   PRECOS: ['Pesquisa', 'Preço médio', 'Menor', 'Maior', 'Ofertas', 'Data', 'Origem', 'Lojas'],
   ORCAMENTOS: ['Código', 'Usuário', 'Nome', 'Data', 'Total', 'Dados'],
+  EMPRESAS: ['Usuário', 'Nome da empresa', 'CNPJ', 'Telefone', 'E-mail', 'Endereço', 'Registro (CREA ou CFT)', 'Validade em dias', 'Condições', 'Logo', 'Atualizado em'],
+  CLIENTES: ['Código', 'Usuário', 'Nome', 'Telefone', 'Endereço', 'Anotação', 'Atualizado em'],
+  AGENDA: ['Código', 'Usuário', 'Cliente', 'Dia', 'Hora', 'Serviço', 'Quem vai', 'Situação', 'Atualizado em'],
   CONTATO: ['Data/hora', 'Nome', 'E-mail', 'Usuário', 'Mensagem'],
   LOG: ['Data/hora', 'Versão', 'Tipo', 'Descrição']
 };
@@ -24,7 +27,6 @@ const AJUSTES = [
   ['Pesquisa ligada', 'SIM', 'SIM pesquisa preços no Google. NÃO usa só os preços guardados.'],
   ['Validade do preço', '7', 'Por quantos dias um preço pesquisado vale para todos, sem gastar crédito.'],
   ['Cobre por kg', '65', 'Cabo anunciado por menos que o cobre que ele teria não entra na média.'],
-  ['Itens sem conta', '40', 'Quantos materiais cada aparelho sem conta pode pesquisar por dia.'],
   ['Itens com conta', '150', 'Quantos materiais cada usuário pode pesquisar por dia.'],
   ['Teto por dia', '300', 'Total de pesquisas do site por dia. Protege os créditos.'],
   ['Aviso', '', 'Texto curto que aparece no topo do site. Vazio não mostra nada.']
@@ -38,7 +40,7 @@ function executar() {
   });
   const tem = linhas_(aj, 1).map(function (l) { return String(l[0]); });
   AJUSTES.forEach(function (a) { if (tem.indexOf(a[0]) < 0) escreve_(aj, aj.getLastRow() + 1, a); });
-  ['PRECOS', 'ORCAMENTOS', 'CONTATO', 'LOG'].forEach(function (n) { aba_(ss, n); });
+  ['PRECOS', 'ORCAMENTOS', 'EMPRESAS', 'CLIENTES', 'AGENDA', 'CONTATO', 'LOG'].forEach(function (n) { aba_(ss, n); });
   if (!ss.getSheetByName('PRECOS').getRange(1, 8).getValues()[0][0]) escreve_(ss.getSheetByName('PRECOS'), 1, CAB.PRECOS);
   comTrava_(function () { fechaKey_(key); });
   CacheService.getScriptCache().remove('ajustes');
@@ -56,7 +58,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents), ss = SpreadsheetApp.getActive();
     const livres = { aviso: aviso_, precos: precos_ };
-    const comTrava = { criar: criar_, entrar: entrar_, esqueci: esqueci_, senha: senha_, excluir: excluir_, salvar: salvar_, lista: lista_, abrir: abrir_, apagar: apagar_, contato: contato_, painel: painel_, usuario: usuario_, ajustar: ajustar_ };
+    const comTrava = { criar: criar_, entrar: entrar_, esqueci: esqueci_, senha: senha_, excluir: excluir_, salvar: salvar_, lista: lista_, abrir: abrir_, apagar: apagar_, contato: contato_, empresa: empresa_, agenda: agenda_, guardar: guardar_, tirar: tirar_, painel: painel_, usuario: usuario_, ajustar: ajustar_ };
     const tem = function (o) { return Object.prototype.hasOwnProperty.call(o, d.acao); };
     if (tem(livres)) r = livres[d.acao](ss, d);
     else if (tem(comTrava)) r = comTrava_(function () { return comTrava[d.acao](ss, d); });
@@ -74,6 +76,7 @@ function aviso_(ss) { const a = ajustes_(ss); return { ok: true, aviso: a.aviso,
 
 /** Recebe até 8 materiais por vez e devolve o preço médio de cada um, com as lojas. */
 function precos_(ss, d) {
+  const u = sessao_(ss, d); if (!u) return sair_(); // só quem tem cadastro pesquisa
   const aj = ajustes_(ss), cache = CacheService.getScriptCache(), chave = props_().getProperty('SERPER_KEY');
   const itens = (Array.isArray(d.itens) ? d.itens : []).slice(0, 8).map(function (i) {
     const t = function (v) { return (Array.isArray(v) ? v : []).slice(0, 14).map(function (x) { return norma_(String(x).slice(0, 60)); }).filter(String); };
@@ -99,9 +102,8 @@ function precos_(ss, d) {
   });
   let erro = '';
   if (novos.length && chave && aj.ligada) {
-    const u = d.token ? sessao_(ss, d) : null;
-    const vez = comTrava_(function () { return conta_('BUSCAS', u ? 'u_' + sem_(u.nick) : 'a_' + String(d.aparelho || '').replace(/[^a-z0-9]/gi, '').slice(0, 8), novos.length, u ? aj.comConta : aj.semConta, aj.teto); });
-    if (vez) erro = vez === 'teto' ? 'O site chegou ao limite de pesquisas de hoje.' : u ? 'Você chegou ao limite de pesquisas de hoje.' : 'Você chegou ao limite de hoje sem conta. Crie uma conta grátis para pesquisar mais.';
+    const vez = comTrava_(function () { return conta_('BUSCAS', 'u_' + sem_(u.nick), novos.length, aj.comConta, aj.teto); });
+    if (vez) erro = vez === 'teto' ? 'O site chegou ao limite de pesquisas de hoje.' : 'Você chegou ao limite de pesquisas de hoje.';
     else {
       const rs = UrlFetchApp.fetchAll(novos.map(function (o) {
         return { url: 'https://google.serper.dev/shopping', method: 'post', contentType: 'application/json', headers: { 'X-API-KEY': chave }, muteHttpExceptions: true, payload: JSON.stringify({ q: o.q, gl: 'br', hl: 'pt-br' }) };
@@ -225,7 +227,7 @@ function senha_(ss, d) {
   u.sh.getRange(u.linha, 2).setNumberFormat('@').setValue(u.senha);
   return logado_(u);
 }
-/** A própria pessoa exclui a conta. Pede a senha e apaga cadastro, orçamentos e mensagens. */
+/** A própria pessoa exclui a conta. Pede a senha e apaga cadastro, empresa, clientes, agenda, orçamentos e mensagens. */
 function excluir_(ss, d) {
   if (!sessao_(ss, d)) return sair_();
   const u = confere_(ss, d.nick, d.senha);
@@ -238,6 +240,8 @@ function excluir_(ss, d) {
 function apagaConta_(ss, u) {
   const eu = sem_(u.nick);
   tiraLinhas_(ss.getSheetByName('ORCAMENTOS'), function (l) { return sem_(l[1]) === eu; });
+  tiraLinhas_(ss.getSheetByName('EMPRESAS'), function (l) { return sem_(l[0]) === eu; });
+  ['CLIENTES', 'AGENDA'].forEach(function (n) { tiraLinhas_(ss.getSheetByName(n), function (l) { return sem_(l[1]) === eu; }); });
   tiraLinhas_(ss.getSheetByName('CONTATO'), function (l) { return (!!l[3] && sem_(l[3]) === eu) || (!!u.email && l[2].toLowerCase() === u.email); });
   if (u.linha < LINHA_USUARIOS) u.sh.getRange(u.linha, 1, 1, 9).clearContent(); // não desloca as linhas de cima
   else u.sh.deleteRow(u.linha);
@@ -317,6 +321,60 @@ function apagar_(ss, d) {
   return { ok: true };
 }
 
+// ---------- empresa, clientes e agenda: cada um só vê o que é seu ----------
+/** Sem dados: devolve a empresa. Com dados: guarda. O logo já chega reduzido pelo site. */
+function empresa_(ss, d) {
+  const u = sessao_(ss, d); if (!u) return sair_();
+  const sh = aba_(ss, 'EMPRESAS'), ls = linhas_(sh, 10), i = ls.findIndex(function (l) { return sem_(l[0]) === sem_(u.nick); }), x = d.dados;
+  if (!x) { const l = ls[i]; return { ok: true, empresa: l ? { nome: String(l[1]), cnpj: String(l[2]), telefone: String(l[3]), email: String(l[4]), endereco: String(l[5]), registro: String(l[6]), validade: String(l[7]), condicoes: String(l[8]), logo: String(l[9]) } : null }; }
+  const nome = limpa_(x.nome, 60), logo = String(x.logo || ''), val = parseInt(x.validade, 10);
+  if (nome.length < 2) return erro_('Escreva o nome que sai no orçamento.');
+  if (logo && (logo.length > 45000 || !/^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(logo))) return erro_('O logo não foi aceito. Use uma imagem PNG ou JPG.');
+  escreve_(sh, i < 0 ? sh.getLastRow() + 1 : i + 2, [u.nick, nome, limpa_(x.cnpj, 20), limpa_(x.telefone, 20), limpa_(x.email, 80), limpa_(x.endereco, 120), limpa_(x.registro, 40), val > 0 && val < 366 ? String(val) : '', limpa_(x.condicoes, 500), logo, agora_()]);
+  return { ok: true };
+}
+const FICHAS = {
+  cliente: { aba: 'CLIENTES', max: 300, campos: { nome: 60, telefone: 20, endereco: 120, nota: 300 } },
+  visita: { aba: 'AGENDA', max: 600, campos: { cliente: 8, dia: 10, hora: 5, servico: 120, quem: 60, situacao: 10 } }
+};
+function fichas_(ss, u, tipo) {
+  const f = FICHAS[tipo], cs = Object.keys(f.campos);
+  return linhas_(aba_(ss, f.aba), cs.length + 2).map(function (l, i) { const o = { id: String(l[0]), linha: i + 2, dono: sem_(l[1]) }; cs.forEach(function (c, j) { o[c] = String(l[j + 2]); }); return o; }).filter(function (o) { return o.id && o.dono === sem_(u.nick); });
+}
+function agenda_(ss, d) {
+  const u = sessao_(ss, d); if (!u) return sair_();
+  const so = function (t) { return fichas_(ss, u, t).map(function (o) { delete o.linha; delete o.dono; return o; }); };
+  return { ok: true, clientes: so('cliente'), visitas: so('visita') };
+}
+function guardar_(ss, d) {
+  const u = sessao_(ss, d); if (!u) return sair_();
+  if (!Object.prototype.hasOwnProperty.call(FICHAS, d.tipo)) return erro_('Pedido desconhecido.');
+  const f = FICHAS[d.tipo], x = d.dados || {}, v = Object.keys(f.campos).map(function (c) { return limpa_(x[c], f.campos[c]); }), ls = fichas_(ss, u, d.tipo);
+  if (d.tipo === 'cliente' && v[0].length < 2) return erro_('Escreva o nome do cliente.');
+  if (d.tipo === 'visita') {
+    if (!fichas_(ss, u, 'cliente').some(function (c) { return c.id === v[0]; })) return erro_('Escolha um cliente.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v[1])) return erro_('Escolha o dia.');
+    if (v[2] && !/^\d{2}:\d{2}$/.test(v[2])) return erro_('Confira a hora.');
+    if (['MARCADA', 'FEITA'].indexOf(v[5]) < 0) v[5] = 'MARCADA';
+  }
+  const velha = d.id ? ls.filter(function (o) { return o.id === String(d.id); })[0] : null;
+  if (d.id && !velha) return erro_('Não encontrado. Abra a página de novo.');
+  if (!velha && ls.length >= f.max) return erro_('Você chegou ao limite de ' + f.max + '. Apague os antigos.');
+  const sh = aba_(ss, f.aba), id = velha ? velha.id : Utilities.getUuid().slice(0, 8);
+  escreve_(sh, velha ? velha.linha : sh.getLastRow() + 1, [id, u.nick].concat(v, [agora_()]));
+  return { ok: true, id: id };
+}
+/** Apagar um cliente apaga também as visitas dele. */
+function tirar_(ss, d) {
+  const u = sessao_(ss, d); if (!u) return sair_();
+  if (!Object.prototype.hasOwnProperty.call(FICHAS, d.tipo)) return erro_('Pedido desconhecido.');
+  const o = fichas_(ss, u, d.tipo).filter(function (x) { return x.id === String(d.id); })[0];
+  if (!o) return erro_('Não encontrado. Abra a página de novo.');
+  aba_(ss, FICHAS[d.tipo].aba).deleteRow(o.linha);
+  if (d.tipo === 'cliente') fichas_(ss, u, 'visita').filter(function (v) { return v.cliente === o.id; }).reverse().forEach(function (v) { aba_(ss, 'AGENDA').deleteRow(v.linha); });
+  return { ok: true };
+}
+
 // ---------- contato ----------
 function contato_(ss, d) {
   if (d.site) return { ok: true }; // campo escondido preenchido = robô
@@ -375,7 +433,7 @@ function usuario_(ss, d) {
 function ajustar_(ss, d) {
   const u = sessao_(ss, d); if (!u) return sair_();
   if (u.perfil !== 'SUPREME') return erro_('Só a conta TÉCNICA pode mudar os ajustes.');
-  const novo = { 'Pesquisa ligada': d.ligada ? 'SIM' : 'NÃO', 'Aviso': limpa_(d.aviso, 200) }, nums = { 'Validade do preço': d.validade, 'Cobre por kg': d.cobre, 'Itens sem conta': d.semConta, 'Itens com conta': d.comConta, 'Teto por dia': d.teto };
+  const novo = { 'Pesquisa ligada': d.ligada ? 'SIM' : 'NÃO', 'Aviso': limpa_(d.aviso, 200) }, nums = { 'Validade do preço': d.validade, 'Cobre por kg': d.cobre, 'Itens com conta': d.comConta, 'Teto por dia': d.teto };
   for (const k in nums) { const n = parseInt(nums[k], 10); if (!(n >= 0 && n <= 5000)) return erro_(k + ': de 0 a 5000.'); novo[k] = String(n); }
   const sh = aba_(ss, 'AJUSTES');
   linhas_(sh, 1).forEach(function (l, i) { const k = String(l[0]).trim(); if (Object.prototype.hasOwnProperty.call(novo, k)) sh.getRange(i + 2, 2).setNumberFormat('@').setValue(novo[k]); });
@@ -389,7 +447,7 @@ function ajustes_(ss) {
   const m = {}, sh = ss.getSheetByName('AJUSTES');
   (sh ? linhas_(sh, 2) : []).forEach(function (l) { m[String(l[0]).trim()] = String(l[1]).trim(); });
   const num = function (k, p) { const n = parseInt(m[k], 10); return n >= 0 ? Math.min(n, 5000) : p; };
-  const a = { ligada: !/^n/i.test(m['Pesquisa ligada'] || 'SIM'), validade: num('Validade do preço', 7), cobre: num('Cobre por kg', 65), semConta: num('Itens sem conta', 40), comConta: num('Itens com conta', 150), teto: num('Teto por dia', 300), aviso: limpa_(m['Aviso'], 200) };
+  const a = { ligada: !/^n/i.test(m['Pesquisa ligada'] || 'SIM'), validade: num('Validade do preço', 7), cobre: num('Cobre por kg', 65), comConta: num('Itens com conta', 150), teto: num('Teto por dia', 300), aviso: limpa_(m['Aviso'], 200) };
   cache.put('ajustes', JSON.stringify(a), 300);
   return a;
 }

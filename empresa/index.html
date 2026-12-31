@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu logo e meus dados | Qual Fio?</title>
+<meta name="description" content="O que aparece no topo do seu orçamento em PDF.">
+
+<meta name="theme-color" content="#ff7a29">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml"><link rel="icon" href="../icones/icone-192.png" sizes="192x192"><link rel="apple-touch-icon" href="../icones/icone-180.png"><link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../estilo.css?v=0016">
+<script src="../kit.js?v=0016"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="meio"><a class="marca" href="../"><img src="../logo.svg" alt="" width="44" height="44">Qual Fio?</a><nav aria-label="Principal"><a href="../circuitos/">Orçamento</a><a href="../conta/" id="lconta">Entrar</a></nav></div></header>
+<main id="conteudo">
+<div class="meio sec"><h1>Meu logo e meus dados</h1><div id="porta" hidden><p>Esta parte é para quem tem cadastro. A conta é grátis.</p><div class="acoes"><a class="botao" href="../conta/#criar">Criar conta grátis</a><a class="botao claro" href="../conta/">Já tenho conta</a></div></div><div id="so_conta"><nav class="menu" aria-label="Minha conta"><ul><li><a href="../conta/">Orçamentos</a></li><li><a href="../agenda/">Agenda</a></li><li><a href="../clientes/">Clientes</a></li><li><a href="../empresa/" aria-current=page>Meu logo</a></li><li><a href="../conta/dados/">Senha</a></li></ul></nav><p>Isto aparece no topo do seu orçamento em PDF.</p>
+<form id="femp" class="form"><div><label for="m_logo">Logo (PNG ou JPG)</label><img id="vlogo" class="vlogo" alt="Seu logo" hidden><input id="m_logo" type="file" accept="image/*"><button type="button" class="liga" id="xlogo" hidden>Tirar o logo</button></div><div><label for="m_nome">Seu nome ou da empresa</label><input id="m_nome" maxlength="60" required></div><div><label for="m_telefone">Telefone</label><input id="m_telefone" type="tel" maxlength="20"></div>
+<details class="mais" style="margin:0"><summary>Mais dados, se quiser</summary><div class="form"><div><label for="m_email">E-mail</label><input id="m_email" type="email" maxlength="80"></div><div><label for="m_endereco">Endereço</label><input id="m_endereco" maxlength="120"></div><div><label for="m_cnpj">CNPJ</label><input id="m_cnpj" maxlength="20" inputmode="numeric"></div><div><label for="m_registro">Registro profissional (CREA ou CFT)</label><input id="m_registro" maxlength="40"></div><div><label for="m_validade">Dias de validade do orçamento</label><input id="m_validade" type="number" min="1" max="365"></div><div><label for="m_condicoes">Condições de pagamento e garantia</label><textarea id="m_condicoes" rows="4" maxlength="500"></textarea></div></div></details>
+<button class="botao">Guardar</button><p class="msg" id="memp" role="status"></p></form></div></div>
+</main>
+<footer><div class="meio">
+<p>O cálculo ajuda a orçar. Projeto e execução são de profissional habilitado.</p>
+<nav aria-label="Rodapé"><a href="../">Início</a><a href="../como-funciona/">Como funciona</a><a href="../como-funciona/#dados">Seus dados</a><a href="../como-funciona/#contato">Contato</a><a href="https://estudaevai.com.br/">Mais sites</a></nav>
+<span class="versao">Si v016 - Pla v008</span>
+</div></footer>
+<script src="../config.js?v=0016"></script><script src="../comum.js?v=0016"></script><script src="../negocio.js?v=0016"></script>
+</body>
+</html>

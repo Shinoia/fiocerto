@@ -24,6 +24,10 @@ var U={
  wago:['Conector de emenda com alavanca','emendar e derivar sem fita, até a bitola do modelo',1],porc:['Conector de porcelana','ligar chuveiro e torneira elétrica',1],
  fita:['Fita isolante antichama 750 V','cobrir e acabar a emenda',1],auto:['Fita de autofusão','vedar emenda contra umidade',1],termo:['Tubo termocontrátil 2:1','isolar emenda e ponta de cabo',1],sopra:['Soprador térmico','contrair o tubo sem chama',1],
  passa:['Passa-fio','puxar cabo no eletroduto',1],meg:['Megômetro','medir a isolação do cabo desligado',1],terrom:['Terrômetro','medir o aterramento',1],trava:['Trava e etiqueta de bloqueio para disjuntor','ninguém religar enquanto você trabalha',1]};
+/* o que pesquisar no Google e quantas unidades entram na lista */
+var UQ={multi:['multímetro digital'],amp:['alicate amperímetro digital'],det:['detector de tensão caneta'],univ:['alicate universal isolado 1000v'],corte:['alicate corte diagonal isolado 1000v'],desc:['alicate desencapador de fios'],bico:['alicate bico isolado 1000v'],chave:['jogo chave isolada 1000v'],torq:['chave torquimétrica isolada 1000v'],luva:['luva isolante borracha eletricista classe 0'],
+ cili:['alicate crimpador ilhós tubular'],cpre:['alicate crimpador terminal pré isolado'],comp:['alicate compressão terminal cobre'],ilhos:['terminal tubular ilhós 2,5mm',20],olhal:['terminal olhal pré isolado 2,5mm',10],lv:['luva emenda pré isolada 2,5mm',10],wago:['conector emenda rápida 3 vias alavanca',10],porc:['conector porcelana 3 polos chuveiro 10mm'],
+ fita:['fita isolante 19mm x 20m antichama'],auto:['fita autofusão 19mm x 10m'],termo:['tubo termo retrátil 6mm 1 metro'],sopra:['soprador térmico'],passa:['passa fio 20 metros'],meg:['megômetro digital'],terrom:['terrômetro digital'],trava:['bloqueio disjuntor cadeado']};
 var BASE=['multi','det','chave','univ','trava'],D='(?:d[ie]s?j?untor(?:es)?|dijuntor(?:es)?|disjunto|breaker)',C='(?:desarm\\w*|\\bcai(?:u|ndo|r)?\\b|deslig(?!ad)\\w*|derrub\\w*|\\bpul(?:a|ando)\\b|nao (?:segura|para|arma|rearma|fica)|dispar\\w*)';
 function R(s){return new RegExp(s)}
 var P=[
@@ -329,5 +333,5 @@ G.FC_KIT=function(c,r){var nb=String(r.bit).replace('.',','),k=['multi','det','c
  if(/^(mot|bomba)$/.test(c.tipo)){k.push('olhal','cpre');p.push('No motor: terminal olhal na bitola do cabo e do parafuso.')}
  k.push('fita');if(/extern|quintal|piscina/i.test(c.local||'')){k.push('auto');p.push('Área externa: vede com autofusão e cubra com fita isolante.')}
  return{itens:k,dicas:p}};
-G.FC_USO=U;G.FC_PROB=P;G.FC_PFONTE=function(k){return FT[k]||(G.FC_MFONTE||{})[k]};G.FC_BASE=BASE;
+G.FC_USO=U;G.FC_USOQ=UQ;G.FC_PROB=P;G.FC_PFONTE=function(k){return FT[k]||(G.FC_MFONTE||{})[k]};G.FC_BASE=BASE;
 })(typeof window==='undefined'?module.exports:window);

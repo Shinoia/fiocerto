@@ -42,6 +42,9 @@ textarea{resize:vertical}textarea::placeholder,input::placeholder{color:var(--su
 @media(max-width:480px){.passo{flex-direction:column-reverse}.passo .botao{width:100%}}
 .perg{font-size:19px;overflow-wrap:anywhere}.perg:empty{display:none}
 .mais{margin:22px 0 0}.mais>summary{cursor:pointer;font-weight:700;min-height:48px;display:inline-flex;align-items:center;color:var(--azul);text-decoration:underline}.mais .novos{margin-top:8px}
+/* área de quem tem conta */
+.menu ul{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:0 20px;border-bottom:1px solid var(--linha)}.menu a{display:flex;align-items:center;min-height:44px;color:var(--tinta);text-decoration:none;border-bottom:4px solid transparent}.menu a[aria-current]{font-weight:700;border-color:var(--faixa)}.k-contraste .menu a[aria-current]{border-color:var(--azul)}
+.dia{margin:26px 0 8px;font-size:24px}.vlogo{display:block;max-width:240px;max-height:130px;margin:6px 0 10px;background:#fff;border:1px solid var(--linha);padding:6px}.mais .form{margin-top:8px}
 /* o quadro: trilhos DIN com os disjuntores da instalação */
 .quadro{background:var(--caixa);color:#16191d;border:3px solid #16191d;border-radius:10px;padding:12px 12px 14px;--col:12}
 .quadro header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font:600 17px Bar,sans-serif;margin-bottom:8px}
@@ -115,7 +118,7 @@ body>*:not(.kit):not([vw]){zoom:var(--z)}
 .k-noturno.k-cor-verde{--azul:#9cc4ff;--alerta:#ffc27a}.k-noturno.k-cor-azul{--azul:#7fe0e6;--alerta:#ffb0b6;--faixa:#8a2f45}
 .k-cor-cinza{filter:grayscale(1)}
 .k-contraste{--tinta:#fff;--papel:#000;--branco:#000;--fundo:#000;--faixa:#000;--sobre-faixa:#fff;--azul:#ffeb3b;--sobre-azul:#000;--linha:#fff;--suave:#fff;--alerta:#ffb3b8;--sobre-alerta:#000;--versao:#262626;color-scheme:dark}.k-contraste .abre{--azul:#ffeb3b}.k-contraste .topo{border-bottom:2px solid #fff}
-@media(max-width:480px){.kit-abre span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.kit .kit-abre{padding:8px 10px}}
+@media(max-width:700px){.kit-abre span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.kit .kit-abre{padding:8px 10px}}
 .dist{margin-top:16px;padding:14px 16px;border:2px solid var(--tinta);border-radius:5px;background:var(--branco)}.dist h3{margin:0 0 10px}.dist dl{display:grid;grid-template-columns:minmax(8.5em,max-content) 1fr;gap:6px 16px;margin:0 0 12px}.dist dt{color:var(--suave)}.dist dd{margin:0;font-weight:700}.dist p:last-child{margin-bottom:0}
 .guia h4{margin:16px 0 6px}.guia table{width:100%;border-collapse:collapse;font-size:16px}.guia th,.guia td{text-align:left;vertical-align:top;padding:7px 8px 7px 0;border-bottom:1px solid var(--linha)}.guia ol,.guia ul{margin:0 0 12px;padding-left:1.4em}.guia li li{margin:0 0 8px;padding:0;border:0;background:none}.guia figure{margin:0 0 12px}.face{width:190px;max-width:100%;height:auto;display:block}.guia figcaption{font-size:15px;color:var(--suave)}
 .guia summary{grid-template-columns:minmax(0,1fr)}.guia summary .conta{grid-column:1}.guia summary b::after{content:" +";color:var(--azul)}.guia details[open] summary b::after{content:" \2212"}
