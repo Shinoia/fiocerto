@@ -166,7 +166,7 @@ function procura(fila){
  (function vai(){
   if(!fila.length)return fim();var l=fila.splice(0,6);
   FCW.pede({acao:'precos',itens:l.map(function(m){return{id:m.id,q:m.q,tem:m.tem,nao:m.nao}})}).then(function(j){
-   if(!j.ok){aviso=j.desligado?'A pesquisa automática ainda está sendo ligada. Você já pode digitar os preços ou abrir cada material no Google.':j.erro;fila=[];return fim()}
+   if(!j.ok){aviso=j.sair&&FCW.livre?'A pesquisa sem cadastro ainda está sendo ligada. Digite os preços ou entre na sua conta.':j.desligado?'A pesquisa automática ainda está sendo ligada. Você já pode digitar os preços ou abrir cada material no Google.':j.erro;fila=[];return fim()}
    l.forEach(function(m){var p=j.precos[m.id];if(p&&p.medio){var a=D.p[m.id];D.p[m.id]=a&&a.manual!=null?Object.assign({},p,{manual:a.manual}):p}else{if(!D.p[m.id])D.p[m.id]={semPreco:true};
      /* não achou o nome inteiro: tenta de novo com menos palavras */
      if(m.x!=null&&!m.f&&!m.de2)fila.push({id:m.id,q:m.q.split(/\s+/).slice(0,3).join(' '),tem:[],nao:m.nao,x:m.x,de2:1})}});
@@ -176,7 +176,7 @@ function procura(fila){
 }
 function semPreco(){return R.lista.filter(function(m){return qtd(m)>0&&!preco(m)}).map(function(m){return m.n})}
 /* nada fica sem preço: o que ainda não foi pesquisado é pesquisado sozinho */
-function completa(){if(FCW.eu&&window.FC_API&&(aqui('lista')||aqui('stot')))procura(R.lista.filter(function(m){return qtd(m)>0&&!preco(m)&&!(D.p[m.id]&&D.p[m.id].semPreco)}))}
+function completa(){if(FCW.pode&&window.FC_API&&(aqui('lista')||aqui('stot')))procura(R.lista.filter(function(m){return qtd(m)>0&&!preco(m)&&!(D.p[m.id]&&D.p[m.id].semPreco)}))}
 $('buscar').addEventListener('click',function(){procura(R.lista.filter(function(m){return qtd(m)>0}))});
 /* só sai orçamento com todos os preços */
 function pronto(){var f=semPreco();if(buscando){$('msai').textContent='Espere a pesquisa de preços terminar.';return false}if(!f.length)return true;$('msai').innerHTML='Falta o preço de '+e(f.slice(0,5).join(', '))+(f.length>5?' e mais '+(f.length-5):'')+'. <a href="../material/">Digitar em Material</a>';return false}
@@ -229,7 +229,7 @@ if(!D.cli&&ses('fc_cli')){D.cli=ses('fc_cli')}ses('fc_cli','');
 campos();tudo();completa();
 if(aqui('ncli'))$('ncli').innerHTML=((le('fc_neg')||{}).clientes||[]).map(function(c){return'<option value="'+e(c.nome)+'">'}).join('');
 if(aqui('rlista')){$('texto').value=ses('fc_txt');if($('texto').value){$('perg').textContent=$('texto').value;responde()}else $('rlista').innerHTML='<li><p style="padding:14px 0;margin:0">Escreva na página inicial o que você precisa.</p></li>'}
-if((aqui('circ')||aqui('plist'))&&FCW.eu){$('mler').textContent=ses('fc_msg');ses('fc_msg','');$('novo').open=!D.o.circ.length}
+if((aqui('circ')||aqui('plist'))&&FCW.pode){$('mler').textContent=ses('fc_msg');ses('fc_msg','');$('novo').open=!D.o.circ.length}
 /* início: continuar ou cancelar o orçamento aberto. Cancelar pode ser desfeito até sair do site */
 function aberto(){return D.o.circ.length||(D.o.extra||[]).length}
 function cancela(){ses('fc_desf',JSON.stringify(D));D=zero();ses('fc_msg','');ses('fc_cli','');salvaLocal()}

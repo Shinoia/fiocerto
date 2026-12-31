@@ -1,6 +1,6 @@
 /* Tela das montagens prontas. As contas ficam em projetos.js. */
 (function(){
-var f=document.getElementById('fmon'),s=document.getElementById('rmon');if(!f||!window.FCW||!FCW.eu)return;
+var f=document.getElementById('fmon'),s=document.getElementById('rmon');if(!f||!window.FCW||!FCW.pode)return;
 var P=FC_PROJ,e=FCW.e,tipo=f.getAttribute('data-tipo'),raiz=new URL('.',document.currentScript.src).href,R=null;
 var S=function(k,l,o,v,c){return{k:k,l:l,o:o,v:v,c:c}},N=function(k,l,a,b,v,c){return{k:k,l:l,n:[a,b],v:v,c:c}},C=function(k,l,o,v,c){return{k:k,l:l,m:o,v:v,c:c}},reg=Object.keys(P.SOL).map(function(k){return[k,P.SOL[k][0]]});
 var est=function(x){return x.tipo!=='bateria'},bat=function(x){return x.tipo==='bateria'};

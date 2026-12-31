@@ -20,6 +20,7 @@ const g = vm.createContext({ console: { log() {}, warn() {}, error: x => u.erro 
   MailApp: { sendEmail: m => u.mail = m },
   UrlFetchApp: { fetchAll: l => l.map(o => { u.n = (u.n || 0) + 1; const q = JSON.parse(o.payload).q; const r = u.loja ? u.loja(q) : []; return { getResponseCode: () => u.cod || 200, getContentText: () => JSON.stringify({ shopping: r }) }; }),
     fetch: (url, o) => ({ getResponseCode: () => 200, getContentText: () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(u.lido) }] } }] }) }) },
+  Date,
   Utilities: { base64EncodeWebSafe: b => b64(b).replace(/\+/g, '-').replace(/\//g, '_'), getUuid: () => cr.randomUUID(), formatDate: () => '29/12/2026 13:30', DigestAlgorithm: {}, Charset: {},
     computeDigest: (a, t) => by(cr.createHash('sha256').update(t).digest()), computeHmacSha256Signature: (t, k) => by(cr.createHmac('sha256', k).update(t).digest()) } });
 vm.runInContext(fs.readFileSync(R0 + '/apps-script/Codigo.gs', 'utf8'), g);

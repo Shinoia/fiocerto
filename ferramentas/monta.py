@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0025','0008';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0026','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -49,7 +49,7 @@ BOT=[('luz','Iluminação'),('tom','Tomadas'),('coz','Tomadas de cozinha'),('chu
 LOCAIS=['Sala','Cozinha','Banheiro','Quarto','Suíte','Corredor','Lavanderia','Área externa','Garagem','Varanda','Escritório','Loja','Oficina','Casa toda']
 op=lambda *l:''.join(f'<option value="{a}">{b}</option>' for a,b in l)
 APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','projetos.js','leitor.js','lugares.js','pdf.js','app.js')
-PORTA='<div id="porta" hidden><p>Esta parte é para quem tem cadastro. A conta é grátis.</p><div class="acoes"><a class="botao" href="{0}conta/#criar">Criar conta grátis</a><a class="botao claro" href="{0}conta/">Já tenho conta</a></div></div>'
+PORTA='<div id="porta" hidden{1}><p>Esta parte é para quem tem cadastro. A conta é grátis.</p><div class="acoes"><a class="botao" href="{0}conta/#criar">Criar conta grátis</a><a class="botao claro" href="{0}conta/">Já tenho conta</a></div></div>'
 pag('index.html',TIT,DES,f'''<section class="abre so"><div class="meio">
 <h1>Escreva o que você precisa ou o que está acontecendo</h1>
 <p id="aviso" role="status" hidden></p>
@@ -65,7 +65,7 @@ def etapa(i,h1,desc,corpo,vazio=True):
     nav=''.join(f'<li><a href="../{k}/"{" aria-current=\'page\'" if k==pid else ""}>{n}</a></li>' for k,n in ETAPAS)
     V='<div id="vazio" hidden><p>Seu orçamento ainda está vazio.</p><div class="acoes"><a class="botao" href="../">Escrever o que preciso</a><a class="botao claro" href="../circuitos/">Montar por toque</a></div></div><div id="cheio">' if vazio else '<div>'
     pag(pid+'/index.html',h1+' | '+NOME,desc,f'''<nav class="etapas nimp" aria-label="Etapas do orçamento"><ol class="meio">{nav}</ol></nav>
-<div class="meio sec"><h1>{h1}</h1>{PORTA.format('../')}<div id="so_conta">
+<div class="meio sec"><h1>{h1}</h1>{PORTA.format('../','')}<div id="so_conta">
 {V}
 {corpo}
 <div class="passo nimp">{f'<a class="botao claro" href="../{a[0]}/">Voltar: {a[1]}</a>' if a else ''}{f'<a class="botao" href="../{d[0]}/">Próximo: {d[1]}</a>' if d else ''}</div>{'<p class="nimp"><button type="button" class="liga" id="cancela">Cancelar este orçamento</button></p>' if vazio else ''}</div></div></div>''',APP,'../')
@@ -113,12 +113,12 @@ etapa(5,'Total do orçamento','Some material e mão de obra, mande no WhatsApp o
 <div class="barra nimp" id="prog" hidden><i id="pbar"></i></div><p class="msg nimp" id="mbusca" role="status"></p>
 <details class="mais nimp"><summary>Opções do PDF</summary><div><label for="serv">Descrição do serviço</label><textarea id="serv" rows="3" maxlength="600" placeholder="Vazio: usa o nome dos circuitos"></textarea></div><label class="ver"><input type="checkbox" id="so"> Mostrar só o total do material, sem o preço de cada item</label><p><a href="../empresa/">Pôr meu logo e meus dados</a></p></details>
 <div class="acoes nimp"><button type="button" class="botao" id="baixa">Baixar PDF</button><button type="button" class="botao claro" id="manda" hidden>Mandar PDF</button><a class="botao claro" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Texto no WhatsApp</a><button type="button" class="botao claro" id="salva">Guardar</button></div>
-<p class="msg nimp" id="msai" role="status"></p>''')
+<p class="msg nimp" id="msai" role="status"></p><p class="dica nimp" id="livre" hidden>Sem cadastro até 20/02/2027. Com a <a href="../conta/#criar">conta grátis</a> você guarda o orçamento e põe seu logo no PDF.</p>''')
 ver=lambda i:f'<label class="ver"><input type="checkbox" data-ver="{i}"> Mostrar senha</label>'
 inp=lambda i,l,x='':f'<div><label for="{i}">{l}</label><input id="{i}" {x}></div>'
 MENU=[('conta','Orçamentos'),('agenda','Agenda'),('clientes','Clientes'),('empresa','Meu logo'),('conta/dados','Senha')]
 def menu(k,rz='../'): return '<nav class="menu" aria-label="Minha conta"><ul>'+''.join(f'<li><a href="{rz}{a}/"{" aria-current=page" if a==k else ""}>{b}</a></li>' for a,b in MENU)+'</ul></nav>'
-def area(k,h1,desc,corpo,js,rz='../'): pag(k+'/index.html',h1+' | '+NOME,desc,f'<div class="meio sec"><h1>{h1}</h1>{PORTA.format(rz)}<div id="so_conta">{menu(k,rz)}{corpo}</div></div>',(js,),rz,False)
+def area(k,h1,desc,corpo,js,rz='../'): pag(k+'/index.html',h1+' | '+NOME,desc,f'<div class="meio sec"><h1>{h1}</h1>{PORTA.format(rz,' data-conta')}<div id="so_conta">{menu(k,rz)}{corpo}</div></div>',(js,),rz,False)
 pag('conta/index.html','Minha conta no Qual Fio','Entre para guardar seus orçamentos de instalação elétrica.',f'''<div class="meio sec"><h1>Minha conta</h1>
 <div id="fora"><p>A conta é grátis. Com ela você monta circuitos, faz orçamento com seu logo, baixa em PDF e organiza seus clientes.</p>
 <form id="fent" class="form"><h2>Entrar</h2>{inp('u1','Usuário','autocomplete="username" autocapitalize="none" required')}{inp('s1','Senha','type="password" autocomplete="current-password" required')}{ver('s1')}<button class="botao">Entrar</button></form>
@@ -142,7 +142,7 @@ area('empresa','Meu logo e meus dados','O que aparece no topo do seu orçamento 
 pag('admin/index.html','Administração do Qual Fio','Acesso restrito.','<div class="meio sec"><h1>Administração</h1><div id="painel"><p>Abrindo…</p></div></div>',('admin/admin.js',),'../',False)
 MONT=[('solar','Energia solar residencial','Ligada na rede, com microinversor ou com bateria.'),('motorhome','Elétrica de motorhome','Do fim de semana ao completo, com solar, motor e tomada externa.'),('automacao','Automação residencial e comercial','Wi-Fi, Zigbee ou cabeada no quadro.')]
 pag('montagens/index.html','Montagens prontas | '+NOME,'Solar residencial, motorhome e automação: conta, material com preço e passo a passo.','<div class="meio sec"><h1>Montagens prontas</h1><p>Abra uma ou escreva do seu jeito na <a href="../">página inicial</a>.</p><ul class="prontos">'+''.join(f'<li><a href="{a}/"><b>{b}</b><span>{c}</span></a></li>' for a,b,c in MONT)+'</ul></div>',(),'../')
-for a,b,c in MONT: pag(f'montagens/{a}/index.html',b+' | '+NOME,c+' Conta, material com preço e montagem passo a passo.',f'<div class="meio sec"><h1>{b}</h1>{PORTA.format("../../")}<div id="so_conta"><p class="perg" id="perg"></p><form id="fmuda"><label for="muda">Mudar o projeto</label><textarea id="muda" rows="2" maxlength="600"></textarea><div class="acoes"><button class="botao">Mudar</button></div><p class="msg" id="mmuda" role="status"></p></form><div id="rmon" class="guia" aria-live="polite"></div><details class="mais"><summary>Ajustar os números da conta</summary><form id="fmon" class="campos" data-tipo="{a}"></form></details></div></div>',('distribuidoras.js','montagem.js','calculo.js','problemas.js','projetos.js','leitor.js','lugares.js','montagens.js'),'../../')
+for a,b,c in MONT: pag(f'montagens/{a}/index.html',b+' | '+NOME,c+' Conta, material com preço e montagem passo a passo.',f'<div class="meio sec"><h1>{b}</h1>{PORTA.format("../../","")}<div id="so_conta"><p class="perg" id="perg"></p><form id="fmuda"><label for="muda">Mudar o projeto</label><textarea id="muda" rows="2" maxlength="600"></textarea><div class="acoes"><button class="botao">Mudar</button></div><p class="msg" id="mmuda" role="status"></p></form><div id="rmon" class="guia" aria-live="polite"></div><details class="mais"><summary>Ajustar os números da conta</summary><form id="fmon" class="campos" data-tipo="{a}"></form></details></div></div>',('distribuidoras.js','montagem.js','calculo.js','problemas.js','projetos.js','leitor.js','lugares.js','montagens.js'),'../../')
 pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde vêm as bitolas, os disjuntores e os preços, e o que você precisa conferir.','''<div class="meio sec texto"><h1>Como funciona</h1>
 <h2>Cabo e disjuntor</h2>
 <p>O site soma a carga do circuito, acha a corrente e escolhe o primeiro disjuntor que aguenta. Depois procura o cabo mais fino que atende a três regras:</p>
@@ -162,7 +162,7 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <p>Quando você toca em pesquisar, o site procura cada material no Google Shopping, separa os anúncios do produto certo, divide o preço quando o anúncio é de um pacote, tira os preços muito fora da curva e faz a média. Cabo mais barato que o cobre que ele deveria ter fica de fora: costuma ser cabo fora da norma. Cada preço pesquisado vale por alguns dias para todos os usuários, com a data à vista, e depois é pesquisado de novo. Você escolhe usar o mais barato, o médio ou o mais caro, em tudo ou em cada material, e a escolha vai para o orçamento.</p>
 <p>Se o Google não responder, aparece o último preço guardado, com a data. Material que você acrescenta também é pesquisado. O PDF e a mensagem só saem quando todos os itens têm preço. O frete não entra.</p>
 <h2 id="dados">Seus dados</h2>
-<p>A caixa da página inicial funciona sem conta. Para montar circuitos e orçamentos é preciso ter cadastro. Guardamos seu nome, usuário, e-mail, celular se você informar, os orçamentos que você mandar guardar, os dados e o logo da sua empresa, seus clientes e sua agenda. A senha fica embaralhada. Só você vê seus clientes no site. O administrador do site tem acesso à planilha onde tudo fica guardado. Não vendemos nem repassamos esses dados.</p>
+<p>A caixa da página inicial funciona sem conta. Montar circuitos e orçamentos é livre até 20/02/2027; depois será preciso ter cadastro, que é grátis. Guardar orçamento, pôr logo, clientes e agenda já pedem conta. Sem conta, o orçamento fica só no seu aparelho. Guardamos seu nome, usuário, e-mail, celular se você informar, os orçamentos que você mandar guardar, os dados e o logo da sua empresa, seus clientes e sua agenda. A senha fica embaralhada. Só você vê seus clientes no site. O administrador do site tem acesso à planilha onde tudo fica guardado. Não vendemos nem repassamos esses dados.</p>
 <p>Cadastre só o que precisa para atender o cliente, e avise a ele que você guarda esses dados.</p>
 <p>O texto da descrição é lido no seu aparelho. Ele não sai daí e não passa por inteligência artificial. Não escreva nome, endereço nem documento do cliente nele. Para apagar tudo, entre em <a href="../conta/dados/">Minha conta</a> e use Excluir conta. Isso apaga também empresa, clientes, agenda e orçamentos.</p>
 <h2 id="contato">Contato</h2>

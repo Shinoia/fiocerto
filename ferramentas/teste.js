@@ -16,8 +16,13 @@ a(!JSON.stringify(post({ acao: 'painel', nick: 'Shino', token: S.token })).inclu
 let n = post({ acao: 'senha', ...eu, senha: 'abc12345', nova: 'nova12345' }); a(n.ok); a(!post({ acao: 'lista', ...eu }).ok); eu.token = n.token;
 a(post({ acao: 'esqueci', nick: 'ze_luz', email: 'ze@x.com' }).ok); const s2 = /Senha nova: (\w+)/.exec(u.mail.body)[1]; z = post({ acao: 'entrar', nick: 'ze_luz', senha: s2 }); a(z.ok);
 u.mail = null; a(post({ acao: 'esqueci', nick: 'shino', email: 'a@b.co' }).ok); a.equal(u.mail, null);
-// preços: só com cadastro
-const zz = { nick: 'ze_luz', token: z.token }; a(post({ acao: 'precos', aparelho: 'abc', itens: [{ id: 'x', q: 'cabo' }] }).sair);
+// preços: livre sem cadastro até 20/02/2027, depois só com conta
+const zz = { nick: 'ze_luz', token: z.token }; 
+{ const D = g.Date || Date, real = D.now, em = (iso, f) => { const v = Date.parse(iso); D.now = () => v; try { return f(); } finally { D.now = real; } }, v = { acao: 'precos', aparelho: 'abc', itens: [{ id: 'x', q: 'cabo tal' }] };
+  a(em('2027-02-20T23:00:00-03:00', () => post(v)).ok); a(em('2027-02-21T00:01:00-03:00', () => post(v)).sair);
+  pr.SERPER_KEY = 'x'; const lj = u.loja; u.loja = () => []; let w;
+  em('2027-01-05T10:00:00-03:00', () => { for (let i = 0; i < 20; i++) w = post({ acao: 'precos', aparelho: 'abc', itens: [0, 1, 2, 3, 4, 5].map(k => ({ id: 'k' + k, q: 'visita ' + i + '-' + k })) }); }); a(/conta grátis/.test(w.aviso), 'limite do visitante');
+  u.loja = lj; delete pr.SERPER_KEY; delete pr.BUSCAS; }
 const L = FC.materiais(FC.exemplo()).lista, it = id => { const m = L.find(x => x.id === id); return { id, q: m.q, tem: m.tem, nao: m.nao }; };
 let r = post({ acao: 'precos', ...zz, itens: [it('cabo2.5')] }); a(r.ok && r.aviso); pr.SERPER_KEY = 'x';
 const F = (title, price, source = 'Loja') => ({ title, price, source, link: 'https://loja.com/a' });

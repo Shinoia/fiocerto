@@ -5,7 +5,8 @@
  *   SERPER_KEY  pesquisa de preços no Google Shopping (serper.dev)
  *   RESEND_KEY  envio de e-mail (sem ela, sai pela conta Google dona da planilha)
  */
-const VERSAO_PLANILHA = '0008';
+const VERSAO_PLANILHA = '0009';
+const LIVRE_ATE = '2027-02-20'; // até este dia, orçamento e pesquisa de preço funcionam sem cadastro; depois, só com conta
 const NOME = 'Qual Fio?';
 const SITE = 'https://qualfio.com.br/';
 const ORIGEM = 'Google Shopping 3'; // mude o número quando a conta da média mudar: os preços antigos deixam de valer
@@ -27,6 +28,7 @@ const AJUSTES = [
   ['Pesquisa ligada', 'SIM', 'SIM pesquisa preços no Google. NÃO usa só os preços guardados.'],
   ['Validade do preço', '7', 'Por quantos dias um preço pesquisado vale para todos, sem gastar crédito.'],
   ['Cobre por kg', '65', 'Cabo anunciado por menos que o cobre que ele teria não entra na média.'],
+  ['Itens sem conta', '100', 'Quantos materiais cada aparelho sem cadastro pesquisa por dia, até 20/02/2027.'],
   ['Itens com conta', '150', 'Quantos materiais cada usuário pode pesquisar por dia.'],
   ['Teto por dia', '300', 'Total de pesquisas do site por dia. Protege os créditos.'],
   ['Aviso', '', 'Texto curto que aparece no topo do site. Vazio não mostra nada.']
@@ -76,7 +78,7 @@ function aviso_(ss) { const a = ajustes_(ss); return { ok: true, aviso: a.aviso,
 
 /** Recebe até 8 materiais por vez e devolve o preço médio de cada um, com as lojas. */
 function precos_(ss, d) {
-  const u = sessao_(ss, d); if (!u) return sair_(); // só quem tem cadastro pesquisa
+  const u = sessao_(ss, d), livre = Date.now() < Date.parse(LIVRE_ATE + 'T23:59:59-03:00'); if (!u && !livre) return sair_(); // depois da data, só quem tem cadastro pesquisa
   const aj = ajustes_(ss), cache = CacheService.getScriptCache(), chave = props_().getProperty('SERPER_KEY');
   const itens = (Array.isArray(d.itens) ? d.itens : []).slice(0, 8).map(function (i) {
     const t = function (v) { return (Array.isArray(v) ? v : []).slice(0, 14).map(function (x) { return norma_(String(x).slice(0, 60)); }).filter(String); };
@@ -102,8 +104,9 @@ function precos_(ss, d) {
   });
   let erro = '';
   if (novos.length && chave && aj.ligada) {
-    const vez = comTrava_(function () { return conta_('BUSCAS', 'u_' + sem_(u.nick), novos.length, aj.comConta, aj.teto); });
-    if (vez) erro = vez === 'teto' ? 'O site chegou ao limite de pesquisas de hoje.' : 'Você chegou ao limite de pesquisas de hoje.';
+    const vez = comTrava_(function () { return u ? conta_('BUSCAS', 'u_' + sem_(u.nick), novos.length, aj.comConta, aj.teto)
+      : conta_('BUSCAS', 'a_' + sem_(String(d.aparelho || '')).replace(/[^a-z0-9]/g, '').slice(0, 12), novos.length, aj.semConta, Math.floor(aj.teto * 0.7)); }); // visitante não gasta tudo: sobra para quem tem conta
+    if (vez) erro = vez === 'teto' ? 'O site chegou ao limite de pesquisas de hoje.' : 'Você chegou ao limite de pesquisas de hoje.' + (u ? '' : ' Com a conta grátis o limite é maior.');
     else {
       const rs = UrlFetchApp.fetchAll(novos.map(function (o) {
         return { url: 'https://google.serper.dev/shopping', method: 'post', contentType: 'application/json', headers: { 'X-API-KEY': chave }, muteHttpExceptions: true, payload: JSON.stringify({ q: o.q, gl: 'br', hl: 'pt-br' }) };
@@ -447,7 +450,7 @@ function ajustes_(ss) {
   const m = {}, sh = ss.getSheetByName('AJUSTES');
   (sh ? linhas_(sh, 2) : []).forEach(function (l) { m[String(l[0]).trim()] = String(l[1]).trim(); });
   const num = function (k, p) { const n = parseInt(m[k], 10); return n >= 0 ? Math.min(n, 5000) : p; };
-  const a = { ligada: !/^n/i.test(m['Pesquisa ligada'] || 'SIM'), validade: num('Validade do preço', 7), cobre: num('Cobre por kg', 65), comConta: num('Itens com conta', 150), teto: num('Teto por dia', 300), aviso: limpa_(m['Aviso'], 200) };
+  const a = { ligada: !/^n/i.test(m['Pesquisa ligada'] || 'SIM'), validade: num('Validade do preço', 7), cobre: num('Cobre por kg', 65), comConta: num('Itens com conta', 150), semConta: num('Itens sem conta', 100), teto: num('Teto por dia', 300), aviso: limpa_(m['Aviso'], 200) };
   cache.put('ajustes', JSON.stringify(a), 300);
   return a;
 }
