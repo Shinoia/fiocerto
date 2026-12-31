@@ -133,3 +133,4 @@ body>*:not(.kit):not([vw]){zoom:var(--z)}
 .guia summary{grid-template-columns:minmax(0,1fr)}.guia summary .conta{grid-column:1}.guia summary b::after{content:" +";color:var(--azul)}.guia details[open] summary b::after{content:" \2212"}
 .exs{margin-top:16px}.exs button{font-weight:400}.usar{columns:2 260px;column-gap:28px}.usar li{break-inside:avoid}
 .itab{width:100%;border-collapse:collapse}.itab th,.itab td{text-align:left;padding:3px 6px 3px 0;border-bottom:1px solid #bbb;vertical-align:top}.itab th:nth-child(n+2),.itab td:nth-child(n+2){text-align:right;white-space:nowrap}
+.lim{color:var(--suave);font-size:15px}
