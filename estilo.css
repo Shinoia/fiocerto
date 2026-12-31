@@ -154,3 +154,4 @@ body>*:not(.kit):not([vw]){zoom:var(--z)}
 /* início */
 @media(min-width:760px){.prontos.dois{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}}
 #demo{cursor:default}#demo .mod{cursor:default}
+.gira.lento{animation-duration:2.6s}
