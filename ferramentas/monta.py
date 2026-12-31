@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0037','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0038','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -65,7 +65,7 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <ul class="prontos dois">
 <li><a href="projeto/"><b>Projeto e orçamento</b><span>Quadro, circuitos, lista de material com preço e passo a passo. Sai em PDF ou no WhatsApp.</span></a></li>
 <li><a href="#texto"><b>Defeito e dúvida</b><span>Escreva o que está acontecendo. Você recebe as causas, como testar, o que fazer e as ferramentas.</span></a></li>
-<li><a href="simulador/"><b>Simulador de circuitos</b><span>Aperte os botões e veja por onde a energia passa: interruptor, chuveiro com DR, bomba e motor.</span></a></li>
+<li><a href="simulador/"><b>Simulador de circuitos</b><span>Aperte os botões e veja por onde a energia passa: interruptor, chuveiro com DR, persiana, irrigação, bomba e motor.</span></a></li>
 <li><a href="simbolos/"><b>Símbolos da planta</b><span>O desenho e o significado de tomada, interruptor, fio, quadro e comando.</span></a></li>
 <li><a href="montagens/"><b>Solar, motorhome e automação</b><span>Conta, material e montagem do sistema inteiro.</span></a></li>
 <li><a href="clientes/"><b>Clientes e agenda</b><span>Guarde seus clientes, marque visitas e ponha seu logo no orçamento. Pede conta, que é grátis.</span></a></li>
