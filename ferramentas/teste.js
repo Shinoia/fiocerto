@@ -123,4 +123,14 @@ a.equal(FC_MUDA(rs, 'tira a fritadeira e põe mais 2 ar-condicionado de 12000 bt
 a(!/Fritadeira|Letreiro/.test(nm(pj('quadro para lanchonete com 6 mesas sem fritadeira e sem letreiro'))));
 ['casa com 3 quartos, sala, cozinha, 2 banheiros e ar nos quartos', 'quadro elétrico para barbearia com 3 cadeiras', 'elétrica de padaria com 100 m2 e câmara fria', 'pousada com 6 quartos', 'pousada com 18 quartos', 'oficina com solda e elevador automotivo', 'escritório com 10 computadores', 'montar painel de loja de 200 m2', 'clínica com 4 salas', 'escola com 8 salas', 'igreja de 300 m2 com ar central', 'academia de 400 m2 com ar central', 'mercado de 500 m2 com 6 caixas', 'apartamento de 2 quartos com chuveiro de 7500 w'].forEach(pj);
 for (const k of ['casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W', 'refletor da loja queimou', 'qual fio pro chuveiro', 'dr desarmando', 'motor trifásico de 5 cv']) a(!FC_LUGAR(k), k);
+// mudança pedida com o nome do lugar, solar por ramais e híbrido
+{ const nomes = x => FC_LUGAR(x).circuitos.map(c => c.nome).join('|');
+  a(!/Fritadeira/.test(nomes('sem fritadeira, coloca letreiro na fachada no lugar, no restaurante de 10 mesas')));
+  a(/Câmera/.test(nomes('troca servidor e rede por câmeras e mantém o resto do escritório')));
+  a(!/Freezer/.test(nomes('tira freezer, câmeras fica, e põe ar central no mercado')));
+  a(/central/.test(nomes('tira secador de cabelo, banheiros fica, e põe ar central no salão')));
+  a(/Luz da área social/.test(nomes('põe mais um portão eletrônico e tira o cozinha que eu tinha pedido pro casa')));
+  a.equal(PJ.acha('solar com 10 painéis e inversor solar')[0], 'solar');
+  for (const kwh of [100, 300, 600, 900, 1200, 1500]) for (const dca of [5, 40, 80]) for (const tipo of ['micro', 'hibrido', 'string', 'bateria']) { const r = PJ.solar({ tipo, kwh, placa: 550, dca, dias: 2, pico: 3000 }), s = JSON.stringify(r); a(!/NaN|undefined|Infinity/.test(s), tipo + kwh);
+    if (tipo === 'micro') { const m = /até (\d+)/.exec(s.match(/Ramais","([^"]+)/)[1])[1], d = +/(\d+) A/.exec(s.match(/Disjuntor do ramal","([^"]+)/)[1])[1]; a(m <= 5 && d <= 32, 'ramal ' + s.slice(0, 300)); } } }
 console.log('tudo certo:', L.length, 'materiais no exemplo');

@@ -282,7 +282,7 @@ var P=[
   ['Tensão alta constante','Queima sem ter chuva.','Meça a tensão e procure neutro solto.'],
   ['Ligação longa','Cabos do DPS com mais de 50 cm ou enrolados.','Encurte e deixe reto.']],
  u:['terrom','torq'],n:['Tirar o DPS e deixar sem.'],f:['clamper']},
-{id:'agua',r:['(agua|molh\\w*|umid\\w*|infiltra\\w*|goteira|chuva|chove).*(quadro|tomada|caixa|eletroduto|fio|luminaria|lampada|cai|desarm\\w*)','(quadro|tomada|caixa|luminaria).*(agua|molh\\w*|umid\\w*|goteira|pingando|chuva)'],x:'caixa d.?agua|chuveiro',t:'Água ou umidade na instalação',urg:'Não encoste. Desligue o geral por um lugar seco. Se não dá para chegar nele em segurança, chame a distribuidora.',
+{id:'agua',r:['(agua|molh\\w*|umid\\w*|infiltra\\w*|goteira|chuva|chove).*(quadro|tomada|caixa|eletroduto|fio|luminaria|lampada|cai|desarm\\w*)','(quadro|tomada|caixa|luminaria).*(agua|molh\\w*|umid\\w*|goteira|pingando|chuva)'],x:'caixa d.?agua|chuveiro|bomba (d.? ?|de )agua',t:'Água ou umidade na instalação',urg:'Não encoste. Desligue o geral por um lugar seco. Se não dá para chegar nele em segurança, chame a distribuidora.',
  c:[['Infiltração pela laje ou parede','O eletroduto traz água para a caixa.','Resolva a água primeiro. Depois troque os cabos molhados e as peças oxidadas.'],
   ['Peça de uso interno do lado de fora','Tomada ou luminária sem vedação.','Troque por peça com grau de proteção para chuva e vede as entradas.'],
   ['Emenda exposta','Falha só quando chove.','Refaça com conector próprio, caixa vedada e fita de autofusão coberta com fita isolante.']],
