@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0014','0007';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0015','0007';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -19,7 +19,7 @@ def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
     h=f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">{base}{'' if indexa else '<meta name="robots" content="noindex">'}
+<meta charset="utf-8">{base}{'' if indexa is True else '<meta name="robots" content="noindex">'}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo}</title>
 <meta name="description" content="{desc}">
@@ -31,49 +31,55 @@ def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="topo"><div class="meio"><a class="marca" href="{raiz or './'}"><img src="{raiz}logo.svg" alt="" width="44" height="44">{NOME}</a><nav aria-label="Principal"><a href="{raiz}como-funciona/">Como funciona</a><a href="{raiz}conta/" id="lconta">Entrar</a></nav></div></header>
+<header class="topo"><div class="meio"><a class="marca" href="{raiz or './'}"><img src="{raiz}logo.svg" alt="" width="44" height="44">{NOME}</a><nav aria-label="Principal"><a href="{raiz}circuitos/">Orçamento</a><a href="{raiz}conta/" id="lconta">Entrar</a></nav></div></header>
 <main id="conteudo">
 {corpo}
 </main>
 <footer><div class="meio">
-<p>O cálculo é uma ajuda para orçar. O projeto e a execução são de profissional habilitado, que confere tudo na NBR 5410, na NR-10 e na norma da distribuidora.</p>
-<nav aria-label="Rodapé"><a href="{raiz or './'}">Fazer orçamento</a><a href="{raiz}como-funciona/">Como funciona</a><a href="{raiz}como-funciona/#dados">Seus dados</a><a href="{raiz}como-funciona/#contato">Contato</a><a href="https://estudaevai.com.br/">Mais sites</a></nav>
+<p>O cálculo ajuda a orçar. Projeto e execução são de profissional habilitado.</p>
+<nav aria-label="Rodapé"><a href="{raiz or './'}">Início</a><a href="{raiz}como-funciona/">Como funciona</a><a href="{raiz}como-funciona/#dados">Seus dados</a><a href="{raiz}como-funciona/#contato">Contato</a><a href="https://estudaevai.com.br/">Mais sites</a></nav>
 <span class="versao">Si v{VS[1:]} - Pla v{VP[1:]}</span>
 </div></footer>
 <script src="{raiz}config.js{v}"></script><script src="{raiz}comum.js{v}"></script>{''.join(f'<script src="{raiz}{s}{v}"></script>' for s in scripts)}
 </body>
 </html>
 '''
-    open(arq,'w').write(h)
+    os.makedirs(os.path.dirname(arq) or '.',exist_ok=True);open(arq,'w').write(h)
 BOT=[('luz','Iluminação'),('tom','Tomadas'),('coz','Tomadas de cozinha'),('chu','Chuveiro'),('ar','Ar-condicionado'),('forno','Forno'),('cook','Cooktop'),('maq','Máquina de lavar'),('ind','Tomada industrial (Steck)'),('mot','Motor trifásico'),('solda','Máquina de solda'),('tor','Torneira elétrica'),('bomba','Bomba ou motor'),('carro','Carregador de carro'),('out','Outro')]
 LOCAIS=['Sala','Cozinha','Banheiro','Quarto','Suíte','Corredor','Lavanderia','Área externa','Garagem','Varanda','Escritório','Loja','Oficina','Casa toda']
 op=lambda *l:''.join(f'<option value="{a}">{b}</option>' for a,b in l)
-pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
-<div><h1>Escreva o que você precisa ou o que está acontecendo</h1>
+APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','leitor.js','app.js')
+pag('index.html',TIT,DES,f'''<section class="abre so"><div class="meio">
+<h1>Escreva o que você precisa ou o que está acontecendo</h1>
 <p id="aviso" role="status" hidden></p>
-<form id="fler"><label for="texto">Orçamento, defeito, dúvida ou montagem</label><textarea id="texto" rows="5" maxlength="1500" required placeholder="Meu chuveiro desarma no frio. Ou: tenho uma Steck de 5 pontas de 32 A. Ou: casa com 8 pontos de luz, 12 tomadas e chuveiro de 7500 W."></textarea>
+<form id="fler"><label for="texto">Orçamento, defeito, dúvida ou montagem</label><textarea id="texto" rows="5" maxlength="1500" required placeholder="Exemplo: meu chuveiro desarma no frio"></textarea>
 <div class="acoes"><button class="botao" id="ler">Resolver</button><button type="button" class="botao claro" id="voz" hidden>Falar</button></div>
 <p class="msg" id="mler" role="status"></p></form>
-<div class="novos exs" role="group" aria-label="Exemplos">{''.join(f'<button type="button" data-ex="{x}">{x}</button>' for x in ('DR desarmando','Tomada derretida','Como fazer emenda','Chuveiro de 7500 W em 220 V','Motor não liga'))}</div>
-<p class="dica" style="margin-top:14px">Prefere tocar em vez de escrever? <a href="#circuitos">Monte circuito por circuito</a>.</p></div>
-<div class="quadro"><header><span id="qtit"></span><span id="qres"></span></header><div class="trilhos" id="trilhos"></div><ol class="legenda" id="legenda" aria-label="Legenda do quadro"></ol><p class="dica" id="qobs" style="margin:10px 0 0"></p></div>
-</div></section>
-<section class="sec f nimp" id="resposta" hidden><div class="meio">
-<h2>Resposta</h2>
+<p class="cont" id="cont" hidden></p>
+</div></section>''',APP)
+# cada etapa do orçamento é uma página
+ETAPAS=[('circuitos','Circuitos'),('quadro','Quadro'),('entrada','Entrada'),('ligar','Como ligar'),('material','Material'),('total','Total')]
+def etapa(i,h1,desc,corpo,vazio=True):
+    pid=ETAPAS[i][0];a=ETAPAS[i-1] if i else None;d=ETAPAS[i+1] if i<5 else None
+    nav=''.join(f'<li><a href="../{k}/"{" aria-current=\'page\'" if k==pid else ""}>{n}</a></li>' for k,n in ETAPAS)
+    V='<div id="vazio" hidden><p>Seu orçamento ainda está vazio.</p><div class="acoes"><a class="botao" href="../">Escrever o que preciso</a><a class="botao claro" href="../circuitos/">Montar por toque</a></div></div><div id="cheio">' if vazio else '<div>'
+    pag(pid+'/index.html',h1+' | '+NOME,desc,f'''<nav class="etapas nimp" aria-label="Etapas do orçamento"><ol class="meio">{nav}</ol></nav>
+<div class="meio sec"><h1>{h1}</h1>
+{V}
+{corpo}
+<div class="passo nimp">{f'<a class="botao claro" href="../{a[0]}/">Voltar: {a[1]}</a>' if a else ''}{f'<a class="botao" href="../{d[0]}/">Próximo: {d[1]}</a>' if d else ''}</div></div></div>''',APP,'../')
+pag('resposta/index.html','Resposta | '+NOME,'Causa, teste, passo a passo e o que usar no serviço elétrico que você descreveu.','''<div class="meio sec" id="resposta"><h1>Resposta</h1>
+<p class="perg" id="perg"></p><p class="msg" id="mler" role="status"></p>
 <ol class="circ guia" id="rlista"></ol>
-<div class="acoes" id="rbot" hidden><button type="button" class="botao" id="rjunta" data-monta="junta">Juntar ao orçamento aberto</button><button type="button" class="botao claro" data-monta="novo">Montar um orçamento novo</button></div>
+<div class="acoes" id="rbot" hidden><button type="button" class="botao" id="rjunta" data-monta="junta">Juntar ao orçamento aberto</button><button type="button" class="botao claro" data-monta="novo">Montar orçamento</button></div>
 <div class="acoes" id="rmais"></div>
-</div></section>
-<section class="sec nimp" id="circuitos"><div class="meio">
-<h2>Circuitos</h2>
-<p id="ex">Isto é um exemplo de casa pequena. Mude o que quiser ou <button type="button" class="liga" id="limpa">comece do zero</button>.</p>
-<ol class="circ" id="circ"></ol><datalist id="locais">'''+''.join(f'<option value="{l}">' for l in LOCAIS)+f'''</datalist>
-<p class="rot" style="margin-top:18px">Acrescentar circuito</p>
-<div class="novos" style="margin-top:0">{''.join(f'<button type="button" data-novo="{a}">{b}</button>' for a,b in BOT)}</div>
-</div></section>
-<section class="sec f nimp" id="caixa"><div class="meio">
-<h2>Caixa de luz e entrada</h2>
-<div class="campos">
+<p><a href="../">Perguntar outra coisa</a></p></div>''',APP,'../','og')
+etapa(0,'Circuitos','Monte os circuitos da instalação e veja disjuntor e cabo de cada um, pela NBR 5410.',f'''<p class="msg" id="mler" role="status"></p>
+<p id="ex">Isto é um exemplo de casa pequena. <button type="button" class="liga" id="limpa">Começar do zero</button></p>
+<ol class="circ" id="circ"></ol><datalist id="locais">{''.join(f'<option value="{l}">' for l in LOCAIS)}</datalist>
+<details class="mais" id="novo"><summary>Acrescentar circuito</summary><div class="novos">{''.join(f'<button type="button" data-novo="{a}">{b}</button>' for a,b in BOT)}</div></details>''',False)
+etapa(1,'Quadro de disjuntores','Veja o desenho do quadro, com o cômodo escrito em cada disjuntor.','''<div class="quadro"><header><span id="qtit"></span><span id="qres"></span></header><div class="trilhos" id="trilhos"></div><ol class="legenda" id="legenda" aria-label="Legenda do quadro"></ol><p class="dica" id="qobs" style="margin:10px 0 0"></p></div>''')
+etapa(2,'Caixa de luz e entrada','Escolha a distribuidora e veja disjuntor geral, cabo e eletroduto da entrada.',f'''<div class="campos">
 <div><label for="k_dis">Distribuidora de energia</label><select id="k_dis"><option value="">Não escolhida</option><optgroup label="Norma conferida">{DISOP}</optgroup><optgroup label="Norma ainda não conferida">{SEMOP}</optgroup></select></div>
 <div><label for="k_rede">Tensão entre fase e neutro</label><select id="k_rede">{op(('127','127 V'),('220','220 V'))}</select></div>
 <div><label for="k_fases">Fases na entrada</label><select id="k_fases">{op((1,'Uma (monofásica)'),(2,'Duas (bifásica)'),(3,'Três (trifásica)'))}</select></div>
@@ -85,34 +91,21 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <div style="margin-top:12px"><label class="ver"><input type="checkbox" id="k_quadro"> Incluir o quadro de disjuntores</label><label class="ver"><input type="checkbox" id="k_qext"> Quadro de sobrepor, por fora da parede</label><label class="ver"><input type="checkbox" id="k_padrao"> Incluir o padrão de entrada (caixa do medidor e aterramento)</label><label class="ver"><input type="checkbox" id="k_lamp"> Incluir plafon e lâmpada nos pontos de luz</label></div>
 <p id="ventr"></p><p class="alerta" id="acx" role="status"></p>
 <div class="dist" id="dist" role="status" hidden></div>
-<p class="dica" id="dica">O padrão de entrada muda conforme a distribuidora. Escolha a sua acima para ver o que ela pede.</p>
-</div></section>
-<section class="sec nimp" id="ligar"><div class="meio">
-<h2>Como ligar, passo a passo</h2>
-<p>Abra o quadro ou um circuito e veja o que vai em cada borne, a ordem da montagem e o que nunca fazer.</p>
-<p class="alerta">Serviço em eletricidade é para profissional qualificado. Se você não é, use isto para acompanhar e chame um eletricista.</p>
-<ol class="circ guia" id="guia"></ol>
-</div></section>
-<section class="sec f" id="material"><div class="meio">
-<p class="imp" id="icli"></p>
-<h2>Material e preço</h2>
-<div class="nimp"><p>Os metros de cabo e eletroduto já têm 10% de sobra. Você pode mudar qualquer quantidade ou preço.</p>
+<p class="dica" id="dica">O padrão de entrada muda conforme a distribuidora. Escolha a sua acima para ver o que ela pede.</p>''',False)
+etapa(3,'Como ligar','O que vai em cada borne, a ordem da montagem e o que nunca fazer em cada circuito.','''<p>Toque no quadro ou num circuito para abrir. Serviço em eletricidade é para profissional qualificado.</p>
+<ol class="circ guia" id="guia"></ol>''')
+etapa(4,'Material e preço','Lista de material com preço pesquisado no Google: mais barato, médio e mais caro.','''<div class="nimp"><p>Toque num grupo para ver os materiais e mudar quantidade ou preço.</p>
 <button type="button" class="botao vai" id="buscar">Pesquisar preços no Google agora</button>
 <div class="barra" id="prog" hidden><i id="pbar"></i></div><p class="msg" id="mbusca" role="status" style="margin-top:10px"></p></div>
 <div class="tudo nimp" id="tudo" hidden><p class="rot">Preço usado em todos os materiais</p><div class="opc" id="otudo" role="group" aria-label="Preço usado em todos os materiais"></div><p class="dica">Também dá para escolher em cada material. O mais barato pode ser de marca sem selo do Inmetro: confira, principalmente cabo, disjuntor e DR.</p></div>
-<div class="cab" aria-hidden="true"><span>Material</span><span>Quantidade</span><span>Preço</span><span>Total</span></div>
 <div class="lista" id="lista"></div>
-<form id="fx" class="campos nimp" style="margin-top:22px"><div style="grid-column:span 2"><label for="xn">Outro material</label><input id="xn" maxlength="80" placeholder="Luminária de emergência"></div><div><label for="xq">Quantidade</label><input id="xq" type="number" min="1" value="1"></div><button class="botao claro">Pôr na lista</button></form>
-</div></section>
-<section class="sec"><div class="meio">
-<h2>Total do orçamento</h2>
-<div class="campos nimp" style="margin-bottom:22px"><div><label for="cli">Cliente</label><input id="cli" maxlength="60" autocomplete="off"></div><div><label for="mao">Mão de obra (R$)</label><input id="mao" inputmode="decimal"></div><div><label for="marg">Acréscimo no material (%)</label><input id="marg" inputmode="decimal"></div></div>
-<div class="imp"><h3>Legenda do quadro</h3><ol class="legenda" id="ilegenda"></ol></div><dl class="soma"><dt>Material</dt><dd id="smat"></dd><dt id="lmar">Acréscimo no material</dt><dd id="smar"></dd><dt>Mão de obra</dt><dd id="smao"></dd><dt class="g">Total</dt><dd class="g" id="stot"></dd></dl>
+<details class="mais nimp"><summary>Acrescentar outro material</summary><form id="fx" class="campos"><div style="grid-column:span 2"><label for="xn">Outro material</label><input id="xn" maxlength="80" placeholder="Luminária de emergência"></div><div><label for="xq">Quantidade</label><input id="xq" type="number" min="1" value="1"></div><button class="botao claro">Pôr na lista</button></form></details>''')
+etapa(5,'Total do orçamento','Some material e mão de obra, mande no WhatsApp ou imprima.','''<div class="campos nimp" style="margin-bottom:22px"><div><label for="cli">Cliente</label><input id="cli" maxlength="60" autocomplete="off"></div><div><label for="mao">Mão de obra (R$)</label><input id="mao" inputmode="decimal"></div><div><label for="marg">Acréscimo no material (%)</label><input id="marg" inputmode="decimal"></div></div>
+<div class="imp"><p id="icli"></p><h2>Material</h2><table class="itab"><thead><tr><th>Material</th><th>Quantidade</th><th>Preço</th><th>Total</th></tr></thead><tbody id="ilista"></tbody></table><h3>Legenda do quadro</h3><ol class="legenda" id="ilegenda"></ol></div><dl class="soma"><dt>Material</dt><dd id="smat"></dd><dt id="lmar">Acréscimo no material</dt><dd id="smar"></dd><dt>Mão de obra</dt><dd id="smao"></dd><dt class="g">Total</dt><dd class="g" id="stot"></dd></dl>
 <p class="alerta" id="sfal" role="status" style="margin-top:10px"></p>
 <p class="dica">Preços anunciados na internet, sem frete. A loja do bairro pode cobrar diferente.</p>
 <div class="acoes nimp"><a class="botao" id="zap" href="https://wa.me/" target="_blank" rel="noopener">Mandar no WhatsApp</a><button type="button" class="botao claro" id="salva">Guardar na conta</button><button type="button" class="botao claro" id="imprime">Imprimir ou PDF</button><button type="button" class="botao claro" id="copia">Copiar</button></div>
-<p class="msg nimp" id="msai" role="status"></p>
-</div></section>''',('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','leitor.js','app.js'))
+<p class="msg nimp" id="msai" role="status"></p>''')
 ver=lambda i:f'<label class="ver"><input type="checkbox" data-ver="{i}"> Mostrar senha</label>'
 inp=lambda i,l,x='':f'<div><label for="{i}">{l}</label><input id="{i}" {x}></div>'
 pag('conta/index.html','Minha conta no Qual Fio','Entre para guardar seus orçamentos de instalação elétrica.',f'''<div class="meio sec"><h1>Minha conta</h1>
@@ -151,5 +144,5 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 pag('404.html','Página não encontrada no Qual Fio','Página não encontrada','<div class="meio sec"><h1>Esta página não existe</h1><p>O endereço pode ter mudado. Volte ao início e faça seu orçamento.</p><p><a class="botao" href="./">Ir para o início</a></p></div>',(),'',False,f'<base href="{BASE}">')
 s=open('404.html').read().replace('href="#conteudo"',f'href="{BASE}404.html#conteudo"');open('404.html','w').write(s)
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: {BASE}admin/\nSitemap: {SITE}sitemap.xml\n')
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in('','como-funciona/'))+'</urlset>\n')
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['como-funciona/'])+'</urlset>\n')
 open('manifest.webmanifest','w').write(json.dumps({'name':NOME,'short_name':NOME,'description':DES,'lang':'pt-BR','start_url':'./','display':'standalone','background_color':'#ff7a29','theme_color':'#ff7a29','icons':[{'src':f'icones/icone-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':p} for n,p in((192,'any'),(512,'any'),(512,'maskable'))]},ensure_ascii=False))

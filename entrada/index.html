@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caixa de luz e entrada | Qual Fio?</title>
+<meta name="description" content="Escolha a distribuidora e veja disjuntor geral, cabo e eletroduto da entrada.">
+
+<meta name="theme-color" content="#ff7a29">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Qual Fio?"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Caixa de luz e entrada | Qual Fio?"><meta property="og:description" content="Escolha a distribuidora e veja disjuntor geral, cabo e eletroduto da entrada."><meta property="og:url" content="https://qualfio.com.br/entrada/">
+<meta property="og:image" content="https://qualfio.com.br/og-qual-fio.png"><meta property="og:image:secure_url" content="https://qualfio.com.br/og-qual-fio.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Qual Fio? Orçamento de instalação elétrica">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://qualfio.com.br/entrada/">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml"><link rel="icon" href="../icones/icone-192.png" sizes="192x192"><link rel="apple-touch-icon" href="../icones/icone-180.png"><link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../estilo.css?v=0015">
+<script src="../kit.js?v=0015"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="meio"><a class="marca" href="../"><img src="../logo.svg" alt="" width="44" height="44">Qual Fio?</a><nav aria-label="Principal"><a href="../circuitos/">Orçamento</a><a href="../conta/" id="lconta">Entrar</a></nav></div></header>
+<main id="conteudo">
+<nav class="etapas nimp" aria-label="Etapas do orçamento"><ol class="meio"><li><a href="../circuitos/">Circuitos</a></li><li><a href="../quadro/">Quadro</a></li><li><a href="../entrada/" aria-current='page'>Entrada</a></li><li><a href="../ligar/">Como ligar</a></li><li><a href="../material/">Material</a></li><li><a href="../total/">Total</a></li></ol></nav>
+<div class="meio sec"><h1>Caixa de luz e entrada</h1>
+<div>
+<div class="campos">
+<div><label for="k_dis">Distribuidora de energia</label><select id="k_dis"><option value="">Não escolhida</option><optgroup label="Norma conferida"><option value="cpflp">CPFL Paulista (SP)</option><option value="cpflt">CPFL Piratininga (SP)</option><option value="cpfls">CPFL Santa Cruz (SP, MG e PR)</option><option value="celesc">Celesc (SC)</option><option value="cemig">Cemig (MG)</option><option value="edpes">EDP Espírito Santo (ES)</option><option value="edpsp">EDP São Paulo (SP)</option><option value="enelce">Enel Ceará (CE)</option><option value="enelrj">Enel Rio (RJ)</option><option value="enelsp">Enel São Paulo (SP)</option><option value="neodf">Neoenergia Brasília (DF)</option><option value="neoba">Neoenergia Coelba (BA)</option><option value="neorn">Neoenergia Cosern (RN)</option><option value="neosp">Neoenergia Elektro (SP e MS)</option><option value="neope">Neoenergia Pernambuco (PE)</option><option value="rge">RGE (RS)</option></optgroup><optgroup label="Norma ainda não conferida"><option value="sem:Âmbar Energia (AM)">Âmbar Energia (AM)</option><option value="sem:CEEE Equatorial (RS)">CEEE Equatorial (RS)</option><option value="sem:Copel (PR)">Copel (PR)</option><option value="sem:Energisa (todas)">Energisa (todas)</option><option value="sem:Equatorial (AL, AP, GO, MA, PA e PI)">Equatorial (AL, AP, GO, MA, PA e PI)</option><option value="sem:Light (RJ)">Light (RJ)</option><option value="sem:Outra">Outra</option></optgroup></select></div>
+<div><label for="k_rede">Tensão entre fase e neutro</label><select id="k_rede"><option value="127">127 V</option><option value="220">220 V</option></select></div>
+<div><label for="k_fases">Fases na entrada</label><select id="k_fases"><option value="1">Uma (monofásica)</option><option value="2">Duas (bifásica)</option><option value="3">Três (trifásica)</option></select></div>
+<div><label for="k_geral">Disjuntor geral</label><select id="k_geral"><option value="0">Calcular</option><option value="32">32 A</option><option value="40">40 A</option><option value="50">50 A</option><option value="63">63 A</option><option value="80">80 A</option><option value="100">100 A</option><option value="125">125 A</option></select></div>
+<div><label for="k_ramal">Metros do padrão ao quadro</label><input id="k_ramal" type="number" inputmode="decimal" min="0" max="500"></div>
+<div><label for="k_dr">Interruptor DR</label><select id="k_dr"><option value="ger">Um para a casa toda</option><option value="ind">Um por circuito</option></select></div>
+<div><label for="k_duto">Eletroduto</label><select id="k_duto"><option value="emb">Embutido (corrugado)</option><option value="apa">Aparente (PVC rígido)</option></select></div>
+</div>
+<div style="margin-top:12px"><label class="ver"><input type="checkbox" id="k_quadro"> Incluir o quadro de disjuntores</label><label class="ver"><input type="checkbox" id="k_qext"> Quadro de sobrepor, por fora da parede</label><label class="ver"><input type="checkbox" id="k_padrao"> Incluir o padrão de entrada (caixa do medidor e aterramento)</label><label class="ver"><input type="checkbox" id="k_lamp"> Incluir plafon e lâmpada nos pontos de luz</label></div>
+<p id="ventr"></p><p class="alerta" id="acx" role="status"></p>
+<div class="dist" id="dist" role="status" hidden></div>
+<p class="dica" id="dica">O padrão de entrada muda conforme a distribuidora. Escolha a sua acima para ver o que ela pede.</p>
+<div class="passo nimp"><a class="botao claro" href="../quadro/">Voltar: Quadro</a><a class="botao" href="../ligar/">Próximo: Como ligar</a></div></div></div>
+</main>
+<footer><div class="meio">
+<p>O cálculo ajuda a orçar. Projeto e execução são de profissional habilitado.</p>
+<nav aria-label="Rodapé"><a href="../">Início</a><a href="../como-funciona/">Como funciona</a><a href="../como-funciona/#dados">Seus dados</a><a href="../como-funciona/#contato">Contato</a><a href="https://estudaevai.com.br/">Mais sites</a></nav>
+<span class="versao">Si v015 - Pla v007</span>
+</div></footer>
+<script src="../config.js?v=0015"></script><script src="../comum.js?v=0015"></script><script src="../distribuidoras.js?v=0015"></script><script src="../montagem.js?v=0015"></script><script src="../calculo.js?v=0015"></script><script src="../problemas.js?v=0015"></script><script src="../equipamentos.js?v=0015"></script><script src="../leitor.js?v=0015"></script><script src="../app.js?v=0015"></script>
+</body>
+</html>
