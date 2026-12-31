@@ -141,7 +141,7 @@ body>*:not(.kit):not([vw]){zoom:var(--z)}
 @media(min-width:760px){.stela.duas{grid-template-columns:1fr 1fr;align-items:start}}
 .stela .f{fill:none;stroke-width:3;stroke-linecap:round;stroke:var(--trilho)}.stela .lam{stroke-width:4}.stela .lam.sem{stroke:var(--tinta)}
 .stela .f.l1,.simleg .l1{stroke:var(--vermelho)}.stela .f.l2,.simleg .l2{stroke:#b26a00}.stela .f.l3,.simleg .l3{stroke:#7a3fb0}.stela .f.nn,.simleg .nn{stroke:var(--azul)}
-.stela .no{fill:var(--tinta)}.stela .p{fill:none;stroke:var(--tinta);stroke-width:2}.stela .cheio{fill:var(--branco)}.stela .b{fill:var(--branco);stroke:var(--tinta);stroke-width:2}
+.stela .f.pe{stroke:var(--verde)}.stela .no{fill:var(--tinta)}.stela .p{fill:none;stroke:var(--tinta);stroke-width:2}.stela .cheio{fill:var(--branco)}.stela .b{fill:var(--branco);stroke:var(--tinta);stroke-width:2}
 .stela text{font:12px Atk,sans-serif;fill:var(--tinta)}.stela .nome{font-weight:700;font-size:15px}.stela .bn{font-size:11px}
 .stela .lamp,.stela .bob{fill:var(--branco);stroke:var(--tinta);stroke-width:2}.stela .lamp.on,.stela .bob.on{fill:#ffd23f}.stela .bob.on+text{fill:#16191d}
 .stela .seta{fill:none;stroke:var(--verde);stroke-width:4}.stela .ponta{fill:var(--verde)}.gira{animation:gira 1.2s linear infinite}.gira.esq{animation-direction:reverse}.gira.esq path{transform:scaleX(-1);transform-box:view-box;transform-origin:inherit}

@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0031','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0032','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -144,7 +144,7 @@ MONT=[('solar','Energia solar residencial','Ligada na rede, com microinversor ou
 pag('montagens/index.html','Montagens prontas | '+NOME,'Solar residencial, motorhome e automação: conta, material com preço e passo a passo.','<div class="meio sec"><h1>Montagens prontas</h1><p>Abra uma ou escreva do seu jeito na <a href="../">página inicial</a>.</p><ul class="prontos">'+''.join(f'<li><a href="{a}/"><b>{b}</b><span>{c}</span></a></li>' for a,b,c in MONT)+'</ul></div>',(),'../')
 for a,b,c in MONT: pag(f'montagens/{a}/index.html',b+' | '+NOME,c+' Conta, material com preço e montagem passo a passo.',f'<div class="meio sec"><h1>{b}</h1>{PORTA.format("../../","")}<div id="so_conta"><p class="perg" id="perg"></p><form id="fmuda"><label for="muda">Mudar o projeto</label><textarea id="muda" rows="2" maxlength="600"></textarea><div class="acoes"><button class="botao">Mudar</button></div><p class="msg" id="mmuda" role="status"></p></form><div id="rmon" class="guia" aria-live="polite"></div><details class="mais"><summary>Ajustar os números da conta</summary><form id="fmon" class="campos" data-tipo="{a}"></form></details></div></div>',('distribuidoras.js','montagem.js','calculo.js','problemas.js','projetos.js','leitor.js','lugares.js','montagens.js'),'../../')
 leg=lambda k,n:f'<li><svg viewBox="0 0 26 8" aria-hidden="true"><path class="{k}" d="M0 4h26"/></svg>{n}</li>'
-pag('simulador/index.html','Simulador de circuitos elétricos | '+NOME,'Simule no celular interruptor paralelo, partida direta, reversão e estrela-triângulo. Toque nos botões e veja por onde a energia passa.',f'''<div class="meio sec"><h1>Simulador de circuitos</h1>
+pag('simulador/index.html','Simulador de circuitos elétricos | '+NOME,'Simule no celular interruptor paralelo, sensor, minuteria, chuveiro com DR, bomba com boia, reversão e estrela-triângulo. Toque nos botões e veja por onde a energia passa.',f'''<div class="meio sec"><h1>Simulador de circuitos</h1>
 <label for="sesc">Circuito</label><select id="sesc"></select>
 <div id="sim"><h2 id="snome" style="margin-top:22px"></h2><p id="sdiz" role="status"></p><div class="acoes" id="sbot"></div>
 <ul class="simleg" id="sleg">{leg('l1','L1')}{leg('l2','L2')}{leg('l3','L3')}{leg('nn','Neutro')}</ul>
@@ -165,7 +165,7 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <h2>Contas rápidas</h2>
 <p>A caixa também faz conta: quanto um aparelho gasta por mês, volts, ampères e watts, AWG para mm², quanto o cabo aguenta, mínimo de tomadas por cômodo e o que quer dizer o grau IP. Exemplo: quanto gasta um chuveiro de 7500 W por 20 minutos.</p>
 <h2>Simulador</h2>
-<p>O <a href="../simulador/">simulador</a> calcula por onde a energia passa em seis circuitos: três de interruptor e três de motor. Os botões, o selo, a trava e o relé de tempo funcionam como no quadro.</p>
+<p>O <a href="../simulador/">simulador</a> calcula por onde a energia passa em circuitos de luz, tomada, chuveiro, motor e bomba. Os botões, o selo, a trava e o relé de tempo funcionam como no quadro.</p>
 <h2>Solar, motorhome e automação</h2>
 <p>As contas usam margem de segurança: placa com perda de 22%, cabo de bateria com queda de até 2%, fusível 25% acima da corrente e cabo que aguenta mais que o fusível. O sol de cada região é uma média do ano. É técnica geral: os limites do inversor, da bateria e do módulo que você comprar valem mais que a conta. Solar ligado na rede só funciona com responsável técnico e aprovação da distribuidora.</p>
 <h2>Quantidade</h2>
