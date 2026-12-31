@@ -133,4 +133,7 @@ for (const k of ['casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W', 're
   a.equal(PJ.acha('solar com 10 painéis e inversor solar')[0], 'solar');
   for (const kwh of [100, 300, 600, 900, 1200, 1500]) for (const dca of [5, 40, 80]) for (const tipo of ['micro', 'hibrido', 'string', 'bateria']) { const r = PJ.solar({ tipo, kwh, placa: 550, dca, dias: 2, pico: 3000 }), s = JSON.stringify(r); a(!/NaN|undefined|Infinity/.test(s), tipo + kwh);
     if (tipo === 'micro') { const m = /até (\d+)/.exec(s.match(/Ramais","([^"]+)/)[1])[1], d = +/(\d+) A/.exec(s.match(/Disjuntor do ramal","([^"]+)/)[1])[1]; a(m <= 5 && d <= 32, 'ramal ' + s.slice(0, 300)); } } }
+{ const h = PJ.solar({ tipo: 'hibrido', kwh: 600, placa: 550, dca: 10 }), l = h.mat.map(m => m.n).join('|'); a(/58 V CC ou mais para cada bateria/.test(l) && !/fusível \d+ A para/.test(l), l);
+  a.equal(h.mat.filter(m => /Disjuntor DIN bipolar/.test(m.n)).reduce((s, m) => s + m.qtd, 0), 2);
+  const m = PJ.solar({ tipo: 'micro', kwh: 900, placa: 550, dca: 10 }); a(m.mat.some(x => /tronco.*10 AWG/.test(x.n))); }
 console.log('tudo certo:', L.length, 'materiais no exemplo');
