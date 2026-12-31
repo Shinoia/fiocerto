@@ -1,14 +1,14 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0035','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0036','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
 SEMOP=''.join(f'<option value="sem:{b}">{b}</option>' for b in _D[1])
 TIT='Qual Fio? Orçamento de instalação elétrica'
 DES='Descreva a instalação e receba a lista de material, com bitola, disjuntor e preço médio pesquisado no Google. Grátis para eletricistas.'
-NAV=[('','Início'),('simulador/','Simulador de circuitos'),('projeto/','Meu projeto e preços'),('montagens/','Solar, motorhome e automação'),('clientes/','Clientes'),('agenda/','Agenda'),('empresa/','Meu logo no orçamento'),('como-funciona/','Como funciona')]
+NAV=[('','Início'),('simulador/','Simulador de circuitos'),('simbolos/','Símbolos da planta'),('projeto/','Meu projeto e preços'),('montagens/','Solar, motorhome e automação'),('clientes/','Clientes'),('agenda/','Agenda'),('empresa/','Meu logo no orçamento'),('como-funciona/','Como funciona')]
 def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
     og='' if not indexa else f'''<meta property="og:type" content="website"><meta property="og:site_name" content="{NOME}"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}{raiz and arq.replace('index.html','')}">
@@ -66,6 +66,7 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <li><a href="projeto/"><b>Projeto e orçamento</b><span>Quadro, circuitos, lista de material com preço e passo a passo. Sai em PDF ou no WhatsApp.</span></a></li>
 <li><a href="#texto"><b>Defeito e dúvida</b><span>Escreva o que está acontecendo. Você recebe as causas, como testar, o que fazer e as ferramentas.</span></a></li>
 <li><a href="simulador/"><b>Simulador de circuitos</b><span>Aperte os botões e veja por onde a energia passa: interruptor, chuveiro com DR, bomba e motor.</span></a></li>
+<li><a href="simbolos/"><b>Símbolos da planta</b><span>O desenho e o significado de tomada, interruptor, fio, quadro e comando.</span></a></li>
 <li><a href="montagens/"><b>Solar, motorhome e automação</b><span>Conta, material e montagem do sistema inteiro.</span></a></li>
 <li><a href="clientes/"><b>Clientes e agenda</b><span>Guarde seus clientes, marque visitas e ponha seu logo no orçamento. Pede conta, que é grátis.</span></a></li>
 <li><a href="como-funciona/"><b>De onde vêm as contas</b><span>Cabo e disjuntor pela NBR 5410, preço pesquisado na hora e manual de fabricante.</span></a></li>
@@ -163,6 +164,56 @@ pag('simulador/index.html','Simulador de circuitos elétricos | '+NOME,'Simule n
 <div id="stela" class="stela"></div><p id="snota" hidden></p></div>
 <div class="acoes"><button type="button" class="botao" id="smonta">Ver como montar</button></div>
 <p class="dica">Fio colorido está com energia. Fio cinza está sem. O desenho é para estudar: na obra, siga o diagrama do fabricante, desligue, trave e confirme com o multímetro.</p></div>''',('simulador.js',),'../')
+# símbolos: desenhos próprios, quadro de 60 x 60; "P" desenha a parede embaixo
+P='<path class="pa" d="M4 54h52"/>'
+def cir(x,y,d,c=''):return f'<circle class="{c}" cx="{x}" cy="{y}" r="{d}"/>'
+def lin(d,c=''):return f'<path class="{c}" d="{d}"/>'
+def let(x,y,t,k=15):return f'<text x="{x}" y="{y}" font-size="{k}" text-anchor="middle">{t}</text>'
+TRI='M14 54L30 24L46 54z'
+SIMB=[('Luz e comando',[
+('Ponto de luz no teto',cir(30,30,19)+let(30,35,'a'),'Lâmpada no teto. A letra diz qual interruptor acende.'),
+('Arandela',P+lin('M14 54a16 16 0 0 1 32 0'),'Luz na parede. A altura vem na legenda.'),
+('Interruptor simples',P+cir(30,43,10)+let(48,36,'a'),'Uma tecla. A letra é a mesma do ponto de luz que ela acende.'),
+('Interruptor de duas teclas',P+cir(30,43,10)+lin('M30 33v20')+let(12,36,'a')+let(48,36,'b'),'Duas teclas, duas letras, dois pontos de luz.'),
+('Interruptor de três teclas',P+cir(30,43,10)+lin('M30 43v-10M30 43l-9 5M30 43l9 5')+let(10,34,'a')+let(30,26,'b')+let(50,34,'c'),'Três teclas, três letras.'),
+('Interruptor paralelo',P+cir(30,43,10,'ch')+let(48,36,'a'),'Acende a mesma luz de dois lugares. Aparece aos pares.'),
+('Interruptor intermediário',P+cir(30,43,10)+lin('M20 43a10 10 0 0 0 20 0z','ch')+let(48,36,'a'),'Fica entre dois paralelos, para três lugares ou mais.'),
+('Botão de campainha',P+cir(30,43,10)+cir(30,43,2.5,'ch'),'Pulsador. Volta sozinho quando solta.'),
+('Campainha',P+lin('M18 30h24v24h-24z')+cir(30,42,2.5,'ch'),'O aparelho que toca.')]),
+('Tomadas e pontos de força',[
+('Tomada baixa',P+lin(TRI),'Perto do piso, em geral a 30 cm. Triângulo vazio.'),
+('Tomada média',P+lin(TRI)+lin('M30 24L46 54H30z','ch'),'Em geral a 1,30 m, como na bancada. Triângulo meio cheio.'),
+('Tomada alta',P+lin(TRI,'ch'),'Em geral a 2 m ou mais. Triângulo cheio.'),
+('Tomada no piso',lin('M10 10h40v40h-40z')+lin('M17 44L30 18L43 44z'),'Triângulo dentro de um quadrado, no meio do cômodo.'),
+('Tomada de 20 A',P+lin('M8 54L22 28L36 54z')+let(46,36,'20 A',12),'A corrente e a tensão ficam escritas ao lado quando fogem do comum.'),
+('Saída de fio',P+cir(30,35,19)+lin('M19 44L30 24L41 44z'),'Espera sem tomada, para chuveiro ou aparelho ligado direto.')]),
+('Quadro, tubos e caixas',[
+('Quadro de distribuição',P+lin('M8 38h44v16h-44z')+lin('M8 54L52 38V54z','ch'),'De onde saem os circuitos. A legenda diz se é embutido ou aparente.'),
+('Quadro de medição',P+lin('M8 32h44v22h-44z')+let(30,48,'QM',14),'Onde fica o medidor da distribuidora.'),
+('Eletroduto no teto ou na parede',lin('M4 30h52'),'Linha cheia. O tubo passa embutido.'),
+('Eletroduto no piso',lin('M4 30h52','tr'),'Linha tracejada.'),
+('Diâmetro do eletroduto',lin('M4 38h52')+let(30,28,'ø25'),'Medida do tubo em milímetros.'),
+('Caixa de passagem',lin('M4 30h16M40 30h16M20 20h20v20h-20z'),'Para puxar e emendar fios. A medida vem escrita ao lado.'),
+('Tubo que sobe',cir(26,36,11)+lin('M34 28L50 12M50 12h-10M50 12v10'),'Vai para o andar de cima.'),
+('Tubo que desce',cir(34,24,11)+lin('M26 32L10 48M10 48h10M10 48v-10'),'Vai para o andar de baixo.')]),
+('Fios dentro do tubo',[
+('Fase',lin('M4 34h52')+lin('M30 20v28'),'Um traço que corta a linha. Dois traços, duas fases.'),
+('Neutro',lin('M4 34h52')+lin('M30 48V20h12'),'Traço com a ponta dobrada.'),
+('Retorno',lin('M4 34h52')+lin('M30 34V20'),'Meio traço, só de um lado da linha.'),
+('Terra',lin('M4 34h52')+lin('M30 48V20M21 20h18'),'Traço em forma de T.'),
+('Número do circuito',lin('M4 38h52')+let(30,29,'3'),'Diz qual disjuntor do quadro alimenta aquele trecho.'),
+('Bitola do fio',lin('M4 38h52')+let(30,29,'#2,5'),'Seção de cada fio, em mm².')]),
+('Motor e aterramento',[
+('Motor',cir(30,30,19)+let(30,36,'M',18),'A potência e o circuito vêm ao lado.'),
+('Aterramento',lin('M30 8v24M12 32h36M18 40h24M24 48h12'),'Ligação com a terra.')]),
+('Diagrama de comando',[
+('Contato aberto (NA)',lin('M30 4v16M30 56V40L20 22'),'Fecha quando o botão ou o contator atua. Números terminados em 3 e 4.'),
+('Contato fechado (NF)',lin('M30 4v16h9M30 56V40L36 18'),'Abre quando atua. Números terminados em 1 e 2.'),
+('Bobina de contator',lin('M30 4v16M30 40v16M12 20h36v20h-36z')+let(30,35,'K1',14),'Recebe energia em A1 e A2 e puxa os contatos.'),
+('Disjuntor',lin('M30 4v16M30 56V40L20 22M25 15l10 10M35 15L25 25'),'Contato com um xis na ponta.'),
+('Relé térmico',lin('M30 4v10M30 46v10M18 14h24v32h-24zM30 14v8h8v16h-8v8'),'Desarma por sobrecarga. Contatos 95-96 e 97-98.'),
+('Lâmpada de sinal',cir(30,30,17)+lin('M30 4v9M30 47v9M18 18l24 24M42 18L18 42'),'Avisa ligado, parado ou defeito.')])]
+pag('simbolos/index.html','Símbolos de planta elétrica | '+NOME,'Veja o desenho e o significado dos símbolos de planta elétrica: tomada, interruptor, fase, neutro, terra, quadro e comando.','<div class="meio sec"><h1>Símbolos de planta elétrica</h1><p>Cada projetista pode mudar um desenho ou uma altura. Se a sua planta traz uma legenda, vale a legenda dela.</p>'+''.join(f'<h2>{g}</h2><ul class="simb">'+''.join(f'<li><svg viewBox="0 0 60 60" aria-hidden="true">{d}</svg><div><h3>{t}</h3><p>{x}</p></div></li>' for t,d,x in L)+'</ul>' for g,L in SIMB)+'<div class="acoes"><a class="botao" href="../simulador/">Abrir o simulador</a></div></div>',(),'../')
 pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde vêm as bitolas, os disjuntores e os preços, e o que você precisa conferir.','''<div class="meio sec texto"><h1>Como funciona</h1>
 <h2>Cabo e disjuntor</h2>
 <p>O site soma a carga do circuito, acha a corrente e escolhe o primeiro disjuntor que aguenta. Depois procura o cabo mais fino que atende a três regras:</p>
@@ -196,5 +247,5 @@ s=open('404.html').read().replace('href="#conteudo"',f'href="{BASE}404.html#cont
 # a página Quadro virou Projeto: o endereço antigo leva ao novo
 os.makedirs('quadro',exist_ok=True);open('quadro/index.html','w').write('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Projeto | Qual Fio?</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../projeto/"><link rel="canonical" href="'+SITE+'projeto/"><p><a href="../projeto/">Ir para o projeto</a></p></html>\n')
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: {BASE}admin/\nSitemap: {SITE}sitemap.xml\n')
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['simulador/','montagens/']+[f'montagens/{a}/' for a,_,_ in MONT]+['como-funciona/'])+'</urlset>\n')
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['simulador/','simbolos/','montagens/']+[f'montagens/{a}/' for a,_,_ in MONT]+['como-funciona/'])+'</urlset>\n')
 open('manifest.webmanifest','w').write(json.dumps({'name':NOME,'short_name':NOME,'description':DES,'lang':'pt-BR','start_url':'./','display':'standalone','background_color':'#ff7a29','theme_color':'#ff7a29','icons':[{'src':f'icones/icone-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':p} for n,p in((192,'any'),(512,'any'),(512,'maskable'))]},ensure_ascii=False))

@@ -155,3 +155,5 @@ body>*:not(.kit):not([vw]){zoom:var(--z)}
 @media(min-width:760px){.prontos.dois{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}}
 #demo{cursor:default}#demo .mod{cursor:default}
 .gira.lento{animation-duration:2.6s}
+.simb{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));column-gap:36px}.simb li{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--trilho)}.simb svg{flex:none;width:68px;height:68px}.simb h3{margin:0 0 2px;font-size:19px}.simb p{margin:0;font-size:16px}
+.simb circle,.simb path{fill:none;stroke:var(--tinta);stroke-width:2.4;stroke-linejoin:round}.simb .ch{fill:var(--tinta)}.simb .pa{stroke-width:5;stroke:var(--suave)}.simb .tr{stroke-dasharray:7 5}.simb text{fill:var(--tinta);font-family:Atk,sans-serif;font-weight:700}
