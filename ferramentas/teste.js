@@ -141,4 +141,11 @@ for (const k of ['casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W', 're
 { const h = PJ.solar({ tipo: 'hibrido', kwh: 600, placa: 550, dca: 10 }), l = h.mat.map(m => m.n).join('|'); a(/NH00 gG \d+ A Siemens 3NA\d+, 250 V CC para cada bateria/.test(l) && /Base para fusível NH00/.test(l) && !/ANL|MEGA|MIDI/.test(l), l);
   a.equal(h.mat.filter(m => /Disjuntor DIN bipolar/.test(m.n)).reduce((s, m) => s + m.qtd, 0), 2);
   const m = PJ.solar({ tipo: 'micro', kwh: 900, placa: 550, dca: 10 }); a(m.mat.some(x => /tronco.*10 AWG/.test(x.n))); }
+// contas rápidas, conferidas à mão
+{ const { FC_CONTA: C } = require('../contas.js'), v = t => (C(t) || {}).v;
+  a.equal(v('quanto é 10 awg em mm2'), '5,26 mm²'); a(/6 mm²/.test(C('10 awg em mm2').p[0])); a.equal(v('12 awg'), '3,31 mm²'); a.equal(v('4/0 awg'), '107,22 mm²'.replace('107,22', (107.22).toLocaleString('pt-BR'))); a.equal(v('6 mm2 em awg'), '9 AWG');
+  a.equal(v('quanto gasta um chuveiro de 7500 w por 20 minutos'), '75 kWh em 30 dias'); a(/R\$ 75,00/.test(C('quanto gasta um chuveiro de 7500w por 20 minutos a 1 reais o kwh').p[1])); a.equal(v('quanto gasta por mês um ar de 12000 btus'), '288 kWh em 30 dias'); a.equal(v('quanto consome uma geladeira'), 'Veja a etiqueta');
+  a.equal(v('potência de 25 amperes em 220v'), '220 V, 25 A, 5.500 W'); a.equal(v('lei de ohm 220v 10 ohms'), '220 V, 22 A, 4.840 W'); a(/^380 V, 22,8 A/.test(v('quantos amperes 15000 w em 380v trifasico')));
+  a(/como fio/.test(C('o que é IP44').p[0]) && /qualquer lado/.test(C('o que é IP44').p[1]));
+  ['casa com 3 quartos', 'chuveiro 7500 w 220v', 'preciso montar um painel eletrico para restaurante', 'motorhome com ar', 'tomada ip44 para area externa com 3 pontos de luz, chuveiro 5500w, 10 tomadas e um quadro novo na casa toda'].forEach(t => a.equal(C(t), null, t)); a(FC_ACHA('ligar three way').lista[0].id === 'paralelo'); }
 console.log('tudo certo:', L.length, 'materiais no exemplo');

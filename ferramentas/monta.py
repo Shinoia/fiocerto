@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0027','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0028','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -48,7 +48,7 @@ def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
 BOT=[('luz','Iluminação'),('tom','Tomadas'),('coz','Tomadas de cozinha'),('chu','Chuveiro'),('ar','Ar-condicionado'),('forno','Forno'),('cook','Cooktop'),('maq','Máquina de lavar'),('ind','Tomada industrial (Steck)'),('mot','Motor trifásico'),('solda','Máquina de solda'),('tor','Torneira elétrica'),('bomba','Bomba ou motor'),('carro','Carregador de carro'),('out','Outro')]
 LOCAIS=['Sala','Cozinha','Banheiro','Quarto','Suíte','Corredor','Lavanderia','Área externa','Garagem','Varanda','Escritório','Loja','Oficina','Casa toda']
 op=lambda *l:''.join(f'<option value="{a}">{b}</option>' for a,b in l)
-APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','projetos.js','leitor.js','lugares.js','pdf.js','app.js')
+APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','projetos.js','leitor.js','lugares.js','contas.js','pdf.js','app.js')
 PORTA='<div id="porta" hidden{1}><p>Esta parte é para quem tem cadastro. A conta é grátis.</p><div class="acoes"><a class="botao" href="{0}conta/#criar">Criar conta grátis</a><a class="botao claro" href="{0}conta/">Já tenho conta</a></div></div>'
 pag('index.html',TIT,DES,f'''<section class="abre so"><div class="meio">
 <h1>Escreva o que você precisa ou o que está acontecendo</h1>
@@ -154,6 +154,8 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <p>O passo a passo muda conforme o que você montou: tensão, número de fases, disjuntor e cabo. As informações vêm de manuais de fabricantes e da NR-10, com o link em cada parte. Na tomada industrial, a cor, a posição do terra e a bitola do borne vêm do catálogo da Steck.</p>
 <h2>Defeitos e técnicas</h2>
 <p>A mesma caixa serve para orçamento, defeito, dúvida e montagem. Escreva, por exemplo, painel para restaurante com 20 mesas, cozinha e 5 banheiros: o site monta o projeto inteiro e marca como sugerido o que ele supôs. Depois é só escrever o que quer tirar, pôr ou trocar. O site procura as palavras no texto, no seu aparelho, e mostra causas, testes, o que fazer e o que usar. Quando não reconhece, oferece a pesquisa no Google. Circuito com risco de choque ou incêndio fica fora da lista até ser corrigido.</p>
+<h2>Contas rápidas</h2>
+<p>A caixa também faz conta: quanto um aparelho gasta por mês, volts, ampères e watts, AWG para mm² e o que quer dizer o grau IP. Exemplo: quanto gasta um chuveiro de 7500 W por 20 minutos.</p>
 <h2>Solar, motorhome e automação</h2>
 <p>As contas usam margem de segurança: placa com perda de 22%, cabo de bateria com queda de até 2%, fusível 25% acima da corrente e cabo que aguenta mais que o fusível. O sol de cada região é uma média do ano. É técnica geral: os limites do inversor, da bateria e do módulo que você comprar valem mais que a conta. Solar ligado na rede só funciona com responsável técnico e aprovação da distribuidora.</p>
 <h2>Quantidade</h2>

@@ -134,3 +134,4 @@ body>*:not(.kit):not([vw]){zoom:var(--z)}
 .exs{margin-top:16px}.exs button{font-weight:400}.usar{columns:2 260px;column-gap:28px}.usar li{break-inside:avoid}
 .itab{width:100%;border-collapse:collapse}.itab th,.itab td{text-align:left;padding:3px 6px 3px 0;border-bottom:1px solid #bbb;vertical-align:top}.itab th:nth-child(n+2),.itab td:nth-child(n+2){text-align:right;white-space:nowrap}
 .lim{color:var(--suave);font-size:15px}
+.valor{font-family:inherit;font-size:1.7rem;font-weight:700;line-height:1.2;margin:4px 0 12px;overflow-wrap:anywhere}

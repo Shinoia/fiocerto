@@ -238,7 +238,7 @@ var P=[
   ['Emenda ou borne aberto','Uma tomada morta e as seguintes também.','Abra a última que funciona e a primeira que não. O defeito está entre as duas.'],
   ['Falta geral','O vizinho também está sem luz.','Avise a distribuidora.']],
  u:['wago','desc'],n:['Rearmar várias vezes seguidas.']},
-{id:'paralelo',r:['(paralelo|three.?way|tres? vias|dois interruptores|intermediario).*(nao|errad\\w*|so (funciona|acende|liga)|problema)','(paralelo|three.?way).*(como|lig\\w*)','como.*(paralelo|dois lugares|intermediario)'],t:'Interruptor paralelo ou intermediário',
+{id:'paralelo',r:['(paralelo|three.?way|tres? vias|dois interruptores|intermediario).*(nao|errad\\w*|so (funciona|acende|liga)|problema)','(paralelo|three.?way).*(como|lig\\w*)','como.*(paralelo|dois lugares|intermediario)','three.?way','(lig|instal|mont)\\w*.*paralelo','interruptor paralelo'],t:'Interruptor paralelo ou intermediário',
  c:[['Comum trocado','Só acende com um dos interruptores numa posição.','Fase no comum do primeiro, retorno no comum do segundo, dois fios ligando os outros bornes entre si.'],
   ['Interruptor simples no lugar do paralelo','A peça tem dois bornes, e não três.','Troque por paralelo nos dois pontos.'],
   ['Três pontos sem intermediário','Precisa comandar de três lugares ou mais.','Ponha um intermediário entre os dois paralelos, um para cada ponto a mais.']],
