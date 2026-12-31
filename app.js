@@ -57,7 +57,7 @@ function circuitos(abre){
 /* ---------- lista e preços ---------- */
 /* item extra antigo ganha a pesquisa certa */
 D.o.extra.forEach(function(x){if(!x.q)for(var k in FC_USO)if(FC_USO[k][0]===x.n)x.q=FC_USOQ[k][0]});
-function poeExtra(n,q,qt){var a=D.o.extra.filter(function(x){return x.n===n})[0];if(a)return false;if(D.o.extra.length>=60)return false;var x={n:n,qtd:qt||1};if(q)x.q=q;D.o.extra.push(x);return true}
+function poeExtra(n,q,qt){var a=D.o.extra.filter(function(x){return x.n===n})[0];if(a)return false;if(D.o.extra.length>=120)return false;var x={n:n,qtd:qt||1};if(q)x.q=q;D.o.extra.push(x);return true}
 function lista(){
  var g='',h='',ab={},G={};[].forEach.call(document.querySelectorAll('#lista>details[open]'),function(d){ab[d.getAttribute('data-g')]=1});
  R.lista.forEach(function(m){var x=G[m.g]=G[m.g]||{n:0,s:0,f:0},u=preco(m);x.n++;x.s+=u*qtd(m);if(!u&&qtd(m)>0)x.f++});
@@ -94,7 +94,7 @@ function guias(){var ab={},trava=function(g){return'<p class="alerta">O passo a 
 function conta(){var s=0,f=0;R.lista.forEach(function(m){var u=preco(m);if(u)s+=u*qtd(m);else if(qtd(m)>0)f++});var ma=s*(D.marg/100);return{mat:s,falta:f,marg:ma,total:s+ma+D.mao}}
 function soma(){var c=conta();$('smat').textContent=rs(c.mat);$('smar').textContent=rs(c.marg);$('smao').textContent=rs(D.mao);$('stot').textContent=rs(c.total);$('lmar').hidden=$('smar').hidden=!D.marg;
  $('sfal').textContent=c.falta?(c.falta===1?'Falta o preço de 1 material.':'Faltam os preços de '+c.falta+' materiais.'):'';$('icli').textContent=(D.cli?'Cliente: '+D.cli+'. ':'')+'Data: '+new Date().toLocaleDateString('pt-BR')}
-function calcula(){var c=D.o.circ.length;R=FC.materiais(c?D.o:Object.assign({},D.o,{quadro:false,padrao:false}));if(!c)R.lista=R.lista.filter(function(m){return m.x!=null});var v=!c&&!D.o.extra.length;$('vazio').hidden=!v;$('cheio').hidden=v}
+function calcula(){var c=D.o.circ.length;R=FC.materiais(c?D.o:Object.assign({},D.o,{quadro:false,padrao:false}));if(!c)R.lista=R.lista.filter(function(m){return m.x!=null});var v=!c&&(!D.o.extra.length||aqui('trilhos')||aqui('guia'));$('vazio').hidden=!v;$('cheio').hidden=v}
 function tudo(abre){calcula();desenha();circuitos(abre);lista();guias();ajustaCaixa();$('ex').hidden=!D.ex;salvaLocal()}
 function parte(){calcula();desenha();D.o.circ.forEach(function(c,i){var s=document.querySelector('#c'+i+' summary');if(s)s.innerHTML=linhaCirc(i)});lista();guias();avisoCaixa();salvaLocal()}
 /* ---------- caixa de luz ---------- */
@@ -155,7 +155,7 @@ function procura(fila){
    if(!j.ok){aviso=j.desligado?'A pesquisa automática ainda está sendo ligada. Você já pode digitar os preços ou abrir cada material no Google.':j.erro;fila=[];return fim()}
    l.forEach(function(m){var p=j.precos[m.id];if(p&&p.medio){var a=D.p[m.id];D.p[m.id]=a&&a.manual!=null?Object.assign({},p,{manual:a.manual}):p}else{if(!D.p[m.id])D.p[m.id]={semPreco:true};
      /* não achou o nome inteiro: tenta de novo com menos palavras */
-     if(m.x!=null&&!m.de2)fila.push({id:m.id,q:m.q.split(/\s+/).slice(0,3).join(' '),tem:[],nao:m.nao,x:m.x,de2:1})}});
+     if(m.x!=null&&!m.f&&!m.de2)fila.push({id:m.id,q:m.q.split(/\s+/).slice(0,3).join(' '),tem:[],nao:m.nao,x:m.x,de2:1})}});
    if(j.aviso)aviso=j.aviso;feito+=l.length;$('pbar').style.width=Math.min(100,feito/n*100)+'%';lista();salvaLocal();vai()})
  })();
  function fim(){buscando=false;b.disabled=false;$('prog').hidden=true;$('pbar').style.width=0;var c=conta();$('mbusca').textContent=c.falta?(aviso?aviso+' ':'')+'O Google não trouxe preço de '+c.falta+(c.falta===1?' material':' materiais')+'. Digite em: '+semPreco().slice(0,3).join(', ')+(c.falta>3?' e mais '+(c.falta-3):'')+'.':aviso||'Pesquisa pronta. Todos os materiais têm preço.';soma()}
@@ -173,15 +173,17 @@ function aplica(L,junta){var m=$('mler'),o=junta?D.o:Object.assign(FC.exemplo(),
   (L.extra||[]).slice(0,20).forEach(function(x){if(x.nome)o.extra.push({n:String(x.nome).slice(0,80),qtd:x.qtd>0?x.qtd:1})});
   D.o=o;D.ex=false;if(!junta){D.q={};D.id=''}tudo();var n=o.circ.length-antes;m.textContent='Montei '+n+(n===1?' circuito':' circuitos')+'. '+(n&&n<5?curta(antes)+'. ':'')+'Confira cada um abaixo.'+(L.sobra&&L.sobra.length?' Não entendi: '+L.sobra.slice(0,4).join('; ')+'.':'')+(L.duvida?' '+L.duvida:'')}
 /* tudo é lido no aparelho, sem inteligência artificial e sem limite */
-function responde(){var t=$('texto').value,m=$('mler'),A=FC_ACHA(t),L=FC.lerTexto(t),tem=L.circuitos.length||L.extra.length,s=$('resposta'),F=A.proibido||A.defeito?[]:FC_FICHA(t).filter(function(f){return f.g||L.circuitos.length<2}),eng=F.some(function(f){return f.g}),h;
+function responde(){var t=$('texto').value,m=$('mler'),A=FC_ACHA(t),L=FC.lerTexto(t),tem=L.circuitos.length||L.extra.length,s=$('resposta'),F=A.proibido||A.defeito?[]:FC_FICHA(t).filter(function(f){return f.g||L.circuitos.length<2}),PJ=A.proibido||A.defeito?null:FC_PROJ.acha(t),eng,h;
+ if(PJ){F=[];if(PJ[0]==='motorhome'||L.circuitos.length<2)L.circuitos=[],L.extra=[],tem=0}
+ eng=F.some(function(f){return f.g});
  if(eng){F=F.filter(function(f){return f.g});A.lista=[];L.circuitos=L.circuitos.filter(function(c){return/^(luz|tom|coz|chu|ar|forno|cook)$/.test(c.tipo)});if(L.circuitos.length<2)L.circuitos=[];tem=L.circuitos.length||L.extra.length}
- h=A.lista.length+F.length>0;
+ h=A.lista.length+F.length>0||!!PJ;
  if(!A.proibido&&tem&&!h&&!D.o.circ.length){aplica(L);ses('fc_msg',m.textContent);aqui('rlista')?location.replace(RAIZ+'circuitos/'):ir('circuitos/');return}
  if(!aqui('rlista')){ses('fc_txt',t);ir('resposta/');return}
  m.textContent='';espera=null;$('rbot').hidden=true;$('rlista').innerHTML=$('rmais').innerHTML='';s.hidden=true;
  if(A.proibido){s.hidden=false;$('rlista').innerHTML='<li><p class="alerta" style="padding:14px 0;margin:0">'+e(A.proibido)+'</p></li>'}
  else{
-  if(h){s.hidden=false;$('rlista').innerHTML=F.map(function(f,i){return ficha(f,i===0)}).concat(A.lista.map(function(p,i){return carta(p,!F.length&&i===0)})).join('');$('rmais').innerHTML=google(t);m.textContent='Achei '+(A.lista.length+F.length===1?'uma resposta':A.lista.length+F.length+' respostas')+' abaixo.'}
+  if(h){s.hidden=false;$('rlista').innerHTML=(PJ?'<li><div class="corpo" style="padding-top:14px"><p><b>'+e(PJ[1])+'</b></p><p>Escolha as opções e veja a conta, o material com preço e a montagem passo a passo.</p><a class="botao" href="../montagens/'+PJ[0]+'/">Montar agora</a></div></li>':'')+F.map(function(f,i){return ficha(f,i===0)}).concat(A.lista.map(function(p,i){return carta(p,!PJ&&!F.length&&i===0)})).join('');$('rmais').innerHTML=google(t);m.textContent=PJ&&!A.lista.length?'':'Achei '+(A.lista.length+F.length===1?'uma resposta':A.lista.length+F.length+' respostas')+' abaixo.'}
   if(tem&&!(A.defeito&&L.circuitos.every(function(c){return/^(luz|tom|coz|bomba)$/.test(c.tipo)}))){espera=L;s.hidden=false;$('rbot').hidden=false;$('rjunta').hidden=!D.o.circ.length;if(!h){$('rlista').innerHTML='<li><p style="padding:14px 0;margin:0">Entendi: '+e(L.circuitos.map(function(c){return c.nome}).join(', '))+'. Junto ao orçamento que está aberto ou começo outro?</p></li>'}}
   if(!h&&!tem){s.hidden=false;$('rlista').innerHTML='<li><p style="padding:14px 0;margin:0">Ainda não sei responder isso com segurança. Diga o aparelho, a tensão e o que acontece, ou pesquise no Google.</p></li>';$('rmais').innerHTML=google(t)}}}
 $('fler').addEventListener('submit',function(ev){ev.preventDefault();responde()});
@@ -194,7 +196,7 @@ $('zap').addEventListener('click',function(ev){if(!pronto()){ev.preventDefault()
 function le(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(x){return null}}
 function pdf(){var c=conta(),mg=1+D.marg/100,ag=le('fc_neg')||{},cl=(ag.clientes||[]).filter(function(x){return x.nome===D.cli})[0]||{nome:D.cli},emp=le('fc_emp');
  return(emp?Promise.resolve(emp):FCW.pede({acao:'empresa'}).then(function(j){if(j.ok&&j.empresa)try{localStorage.setItem('fc_emp',JSON.stringify(j.empresa))}catch(x){}return j.empresa||null})).then(function(E){
-  return FC_PDF({emp:E,cli:cl,data:new Date().toLocaleDateString('pt-BR'),servico:D.serv||D.o.circ.map(function(c){return c.nome+(c.local?' ('+c.local+')':'')}).join(', '),so:D.so,mat:rs(c.mat+c.marg),mao:rs(D.mao),total:rs(c.total),falta:c.falta,
+  return FC_PDF({emp:E,cli:cl,data:new Date().toLocaleDateString('pt-BR'),servico:D.serv||(D.o.proj||[]).concat(D.o.circ.map(function(c){return c.nome+(c.local?' ('+c.local+')':'')})).join(', '),so:D.so,mat:rs(c.mat+c.marg),mao:rs(D.mao),total:rs(c.total),falta:c.falta,
    itens:R.lista.filter(function(m){return qtd(m)>0}).map(function(m){var u=preco(m)*mg;return[m.n,String(qtd(m)).replace('.',',')+' '+m.u,u?rs(u):'',u?rs(u*qtd(m)):'']})})})}
 function nomePdf(){return('Orcamento '+(D.cli||'instalacao')).normalize('NFD').replace(/[^\w ]/g,'').trim().replace(/ +/g,'-')+'.pdf'}
 function fazPdf(b,usa){if(!pronto())return;var m=$('msai');b.disabled=true;m.textContent='Montando o PDF…';pdf().then(function(d){m.textContent='PDF pronto.';return usa(d)}).catch(function(x){if(!x||x.name!=='AbortError')m.textContent='Não consegui montar o PDF. Confira a internet e tente de novo.'}).then(function(){b.disabled=false})}

@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0017','0008';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0018','0008';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -48,7 +48,7 @@ def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
 BOT=[('luz','Iluminação'),('tom','Tomadas'),('coz','Tomadas de cozinha'),('chu','Chuveiro'),('ar','Ar-condicionado'),('forno','Forno'),('cook','Cooktop'),('maq','Máquina de lavar'),('ind','Tomada industrial (Steck)'),('mot','Motor trifásico'),('solda','Máquina de solda'),('tor','Torneira elétrica'),('bomba','Bomba ou motor'),('carro','Carregador de carro'),('out','Outro')]
 LOCAIS=['Sala','Cozinha','Banheiro','Quarto','Suíte','Corredor','Lavanderia','Área externa','Garagem','Varanda','Escritório','Loja','Oficina','Casa toda']
 op=lambda *l:''.join(f'<option value="{a}">{b}</option>' for a,b in l)
-APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','leitor.js','pdf.js','app.js')
+APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','projetos.js','leitor.js','pdf.js','app.js')
 PORTA='<div id="porta" hidden><p>Esta parte é para quem tem cadastro. A conta é grátis.</p><div class="acoes"><a class="botao" href="{0}conta/#criar">Criar conta grátis</a><a class="botao claro" href="{0}conta/">Já tenho conta</a></div></div>'
 pag('index.html',TIT,DES,f'''<section class="abre so"><div class="meio">
 <h1>Escreva o que você precisa ou o que está acontecendo</h1>
@@ -57,6 +57,7 @@ pag('index.html',TIT,DES,f'''<section class="abre so"><div class="meio">
 <div class="acoes"><button class="botao" id="ler">Resolver</button><button type="button" class="botao claro" id="voz" hidden>Falar</button></div>
 <p class="msg" id="mler" role="status"></p></form>
 <p class="cont" id="cont" hidden></p>
+<p class="prontas"><a href="montagens/">Montagens prontas: solar, motorhome e automação</a></p>
 </div></section>''',APP)
 # cada etapa do orçamento é uma página
 ETAPAS=[('circuitos','Circuitos'),('quadro','Quadro'),('entrada','Entrada'),('ligar','Como ligar'),('material','Material'),('total','Total')]
@@ -135,6 +136,9 @@ area('empresa','Meu logo e meus dados','O que aparece no topo do seu orçamento 
 <details class="mais" style="margin:0"><summary>Mais dados, se quiser</summary><div class="form"><div><label for="m_email">E-mail</label><input id="m_email" type="email" maxlength="80"></div><div><label for="m_endereco">Endereço</label><input id="m_endereco" maxlength="120"></div><div><label for="m_cnpj">CNPJ</label><input id="m_cnpj" maxlength="20" inputmode="numeric"></div><div><label for="m_registro">Registro profissional (CREA ou CFT)</label><input id="m_registro" maxlength="40"></div><div><label for="m_validade">Dias de validade do orçamento</label><input id="m_validade" type="number" min="1" max="365"></div><div><label for="m_condicoes">Condições de pagamento e garantia</label><textarea id="m_condicoes" rows="4" maxlength="500"></textarea></div></div></details>
 <button class="botao">Guardar</button><p class="msg" id="memp" role="status"></p></form>''','negocio.js')
 pag('admin/index.html','Administração do Qual Fio','Acesso restrito.','<div class="meio sec"><h1>Administração</h1><div id="painel"><p>Abrindo…</p></div></div>',('admin/admin.js',),'../',False)
+MONT=[('solar','Energia solar residencial','Ligada na rede, com microinversor ou com bateria.'),('motorhome','Elétrica de motorhome','Do fim de semana ao completo, com solar, motor e tomada externa.'),('automacao','Automação residencial e comercial','Wi-Fi, Zigbee ou cabeada no quadro.')]
+pag('montagens/index.html','Montagens prontas | '+NOME,'Solar residencial, motorhome e automação: conta, material com preço e passo a passo.','<div class="meio sec"><h1>Montagens prontas</h1><p>Escolha uma e responda poucas perguntas.</p><ul class="prontos">'+''.join(f'<li><a href="{a}/"><b>{b}</b><span>{c}</span></a></li>' for a,b,c in MONT)+'</ul></div>',(),'../')
+for a,b,c in MONT: pag(f'montagens/{a}/index.html',b+' | '+NOME,c+' Conta, material com preço e montagem passo a passo.',f'<div class="meio sec"><p class="volta"><a href="../">Montagens prontas</a></p><h1>{b}</h1>{PORTA.format("../../")}<div id="so_conta"><form id="fmon" class="campos" data-tipo="{a}"></form><div id="rmon" class="guia" aria-live="polite"></div></div></div>',('calculo.js','problemas.js','projetos.js','montagens.js'),'../../')
 pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde vêm as bitolas, os disjuntores e os preços, e o que você precisa conferir.','''<div class="meio sec texto"><h1>Como funciona</h1>
 <h2>Cabo e disjuntor</h2>
 <p>O site soma a carga do circuito, acha a corrente e escolhe o primeiro disjuntor que aguenta. Depois procura o cabo mais fino que atende a três regras:</p>
@@ -146,6 +150,8 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <p>O passo a passo muda conforme o que você montou: tensão, número de fases, disjuntor e cabo. As informações vêm de manuais de fabricantes e da NR-10, com o link em cada parte. Na tomada industrial, a cor, a posição do terra e a bitola do borne vêm do catálogo da Steck.</p>
 <h2>Defeitos e técnicas</h2>
 <p>A mesma caixa serve para orçamento, defeito, dúvida e montagem. O site procura as palavras no texto, no seu aparelho, e mostra causas, testes, o que fazer e o que usar. Quando não reconhece, oferece a pesquisa no Google. Circuito com risco de choque ou incêndio fica fora da lista até ser corrigido.</p>
+<h2>Solar, motorhome e automação</h2>
+<p>As contas usam margem de segurança: placa com perda de 22%, cabo de bateria com queda de até 2%, fusível 25% acima da corrente e cabo que aguenta mais que o fusível. O sol de cada região é uma média do ano. É técnica geral: os limites do inversor, da bateria e do módulo que você comprar valem mais que a conta. Solar ligado na rede só funciona com responsável técnico e aprovação da distribuidora.</p>
 <h2>Quantidade</h2>
 <p>A conta usa a distância até o primeiro ponto, mais 3 metros entre um ponto e o seguinte, mais 10% de sobra. É uma média. Se você já mediu, troque a quantidade na lista.</p>
 <h2>Preços</h2>
@@ -160,5 +166,5 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 pag('404.html','Página não encontrada no Qual Fio','Página não encontrada','<div class="meio sec"><h1>Esta página não existe</h1><p>O endereço pode ter mudado. Volte ao início e faça seu orçamento.</p><p><a class="botao" href="./">Ir para o início</a></p></div>',(),'',False,f'<base href="{BASE}">')
 s=open('404.html').read().replace('href="#conteudo"',f'href="{BASE}404.html#conteudo"');open('404.html','w').write(s)
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: {BASE}admin/\nSitemap: {SITE}sitemap.xml\n')
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['como-funciona/'])+'</urlset>\n')
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['montagens/']+[f'montagens/{a}/' for a,_,_ in MONT]+['como-funciona/'])+'</urlset>\n')
 open('manifest.webmanifest','w').write(json.dumps({'name':NOME,'short_name':NOME,'description':DES,'lang':'pt-BR','start_url':'./','display':'standalone','background_color':'#ff7a29','theme_color':'#ff7a29','icons':[{'src':f'icones/icone-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':p} for n,p in((192,'any'),(512,'any'),(512,'maskable'))]},ensure_ascii=False))
