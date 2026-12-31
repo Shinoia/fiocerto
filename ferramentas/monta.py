@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0024','0008';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0025','0008';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -68,7 +68,7 @@ def etapa(i,h1,desc,corpo,vazio=True):
 <div class="meio sec"><h1>{h1}</h1>{PORTA.format('../')}<div id="so_conta">
 {V}
 {corpo}
-<div class="passo nimp">{f'<a class="botao claro" href="../{a[0]}/">Voltar: {a[1]}</a>' if a else ''}{f'<a class="botao" href="../{d[0]}/">Próximo: {d[1]}</a>' if d else ''}</div></div></div></div>''',APP,'../')
+<div class="passo nimp">{f'<a class="botao claro" href="../{a[0]}/">Voltar: {a[1]}</a>' if a else ''}{f'<a class="botao" href="../{d[0]}/">Próximo: {d[1]}</a>' if d else ''}</div>{'<p class="nimp"><button type="button" class="liga" id="cancela">Cancelar este orçamento</button></p>' if vazio else ''}</div></div></div>''',APP,'../')
 pag('resposta/index.html','Resposta | '+NOME,'Causa, teste, passo a passo e o que usar no serviço elétrico que você descreveu.','''<div class="meio sec" id="resposta"><h1>Resposta</h1>
 <p class="perg" id="perg"></p><p class="msg" id="mler" role="status"></p>
 <ol class="circ guia" id="rlista"></ol>

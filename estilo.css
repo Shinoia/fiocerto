@@ -33,7 +33,7 @@ textarea{resize:vertical}textarea::placeholder,input::placeholder{color:var(--su
 .dica{font-size:15px;color:var(--suave)}.abre .dica{color:inherit}
 /* início: só a caixa */
 .abre.so{padding:26px 0 40px;min-height:calc(100vh - 230px);min-height:calc(100svh - 230px)}.abre.so .meio{display:block;max-width:760px}.abre.so h1{margin-bottom:22px}
-.cont{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;margin:24px 0 0;padding-top:12px;border-top:2px solid currentColor}.cont a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.cont{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;margin:24px 0 0;padding-top:12px;border-top:2px solid currentColor}.cont .liga{color:inherit}.cont a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 /* etapas do orçamento */
 .etapas{background:var(--fundo);border-bottom:1px solid var(--linha)}.etapas ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;padding-top:4px;padding-bottom:4px}
 .etapas a{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--tinta);text-decoration:none;text-align:center;border-bottom:4px solid transparent}.etapas a[aria-current]{font-weight:700;border-color:var(--faixa)}.k-contraste .etapas a[aria-current]{border-color:var(--azul)}

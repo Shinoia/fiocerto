@@ -230,7 +230,16 @@ campos();tudo();completa();
 if(aqui('ncli'))$('ncli').innerHTML=((le('fc_neg')||{}).clientes||[]).map(function(c){return'<option value="'+e(c.nome)+'">'}).join('');
 if(aqui('rlista')){$('texto').value=ses('fc_txt');if($('texto').value){$('perg').textContent=$('texto').value;responde()}else $('rlista').innerHTML='<li><p style="padding:14px 0;margin:0">Escreva na página inicial o que você precisa.</p></li>'}
 if((aqui('circ')||aqui('plist'))&&FCW.eu){$('mler').textContent=ses('fc_msg');ses('fc_msg','');$('novo').open=!D.o.circ.length}
-if(aqui('cont')&&D.o.circ.length){var tt=conta().total;$('cont').innerHTML='<a href="projeto/">Continuar meu orçamento</a><span>'+D.o.circ.length+(D.o.circ.length===1?' circuito':' circuitos')+(tt?', '+rs(tt):'')+'</span>';$('cont').hidden=false}
+/* início: continuar ou cancelar o orçamento aberto. Cancelar pode ser desfeito até sair do site */
+function aberto(){return D.o.circ.length||(D.o.extra||[]).length}
+function cancela(){ses('fc_desf',JSON.stringify(D));D=zero();ses('fc_msg','');ses('fc_cli','');salvaLocal()}
+function continua(){if(!aqui('cont'))return;var c=$('cont'),d=ses('fc_desf'),n=D.o.circ.length,x=(D.o.extra||[]).length,tt;
+ if(aberto()){tt=conta().total;c.innerHTML='<a href="'+(n?'projeto/':'material/')+'">Continuar meu orçamento</a><span>'+(n?n+(n===1?' circuito':' circuitos'):x+(x===1?' material':' materiais'))+(tt?', '+rs(tt):'')+'</span><button type="button" class="liga" id="cancela">Cancelar orçamento</button>'}
+ else if(d){var g=null;try{g=JSON.parse(d)}catch(z){}c.innerHTML='<span role="status">Orçamento cancelado.'+(g&&g.id?' A cópia guardada na sua conta continua lá.':'')+'</span><button type="button" class="liga" id="desfaz">Desfazer</button>'}
+ c.hidden=!(aberto()||d)}
+document.addEventListener('click',function(ev){var k=ev.target.id;if(k==='cancela'){cancela();if(aqui('cont')){tudo();continua();$('desfaz').focus()}else ir('')}
+ else if(k==='desfaz'){try{D=JSON.parse(ses('fc_desf'))}catch(x){return}ses('fc_desf','');campos();tudo();continua();$('cancela').focus()}});
+if(aberto())ses('fc_desf','');continua();
 /* veio de outra página direto para um circuito */
 if(/^#[cg][q\d]+$/.test(location.hash)&&aqui(location.hash.slice(1))){var al=$(location.hash.slice(1)),dt=al.tagName==='DETAILS'?al:al.querySelector('details');dt.open=true;setTimeout(function(){dt.scrollIntoView({block:'start'});dt.querySelector('summary').focus({preventScroll:true})},60)}
 if(window.FC_API)FCW.pede({acao:'aviso'}).then(function(j){if(j.ok&&j.aviso){$('aviso').textContent=j.aviso;$('aviso').hidden=false}});
