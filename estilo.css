@@ -50,6 +50,10 @@ textarea{resize:vertical}textarea::placeholder,input::placeholder{color:var(--su
 .prontos{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--tinta)}.prontos a{display:block;padding:16px 0;border-bottom:1px solid var(--linha);color:var(--tinta);text-decoration:none}.prontos b{display:block;font:700 24px/1.1 Bar,sans-serif;text-decoration:underline;text-decoration-color:var(--faixa);text-decoration-thickness:3px;text-underline-offset:5px}.prontos span{display:block;margin-top:8px;color:var(--suave)}
 #fmon{margin:18px 0 0}#fmon .largo{grid-column:1/-1}#fmon fieldset{border:0;margin:0;padding:0}#fmon legend{font-weight:700;padding:0}.marca2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
 #rmon h2{margin:34px 0 10px}.cad{list-style:none;margin:0!important;padding:0!important;display:flex;flex-wrap:wrap;gap:8px 0}.cad li{margin:0!important;display:flex;align-items:center}.cad li>span{border:2px solid var(--tinta);border-radius:5px;padding:7px 10px;background:var(--branco);font-size:16px}.cad li:not(:last-child):after{content:"→";padding:0 8px;font-weight:700}
+/* projeto */
+.ptit{font:600 22px/1.2 Bar,sans-serif;margin:0 0 6px}#fmuda{margin:26px 0 0}#fmuda .acoes{margin:10px 0}
+.pl{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0}.pl b{font-size:18px}.pl .conta{display:block;grid-column:auto;font-size:15px;color:var(--suave)}.pl .conta.alerta{color:var(--alerta)}.sug{font-size:14px;color:var(--suave);border:1px solid var(--linha);border-radius:4px;padding:0 6px;white-space:nowrap}
+.pav{margin:18px 0 0;padding-left:1.2em;font-weight:700}.pav li{margin:0 0 8px}.inst{padding-left:1.4em}.inst li{margin:0 0 10px;max-width:66ch}h1~h2,#cheio h2{margin-top:34px}
 /* o quadro: trilhos DIN com os disjuntores da instalação */
 .quadro{background:var(--caixa);color:#16191d;border:3px solid #16191d;border-radius:10px;padding:12px 12px 14px;--col:12}
 .quadro header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font:600 17px Bar,sans-serif;margin-bottom:8px}

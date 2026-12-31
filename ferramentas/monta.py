@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0018','0008';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0019','0008';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -31,7 +31,7 @@ def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="topo"><div class="meio"><a class="marca" href="{raiz or './'}"><img src="{raiz}logo.svg" alt="" width="44" height="44">{NOME}</a><nav aria-label="Principal"><a href="{raiz}circuitos/">Orçamento</a><a href="{raiz}conta/" id="lconta">Entrar</a></nav></div></header>
+<header class="topo"><div class="meio"><a class="marca" href="{raiz or './'}"><img src="{raiz}logo.svg" alt="" width="44" height="44">{NOME}</a><nav aria-label="Principal"><a href="{raiz}projeto/">Projeto</a><a href="{raiz}conta/" id="lconta">Entrar</a></nav></div></header>
 <main id="conteudo">
 {corpo}
 </main>
@@ -48,19 +48,18 @@ def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
 BOT=[('luz','Iluminação'),('tom','Tomadas'),('coz','Tomadas de cozinha'),('chu','Chuveiro'),('ar','Ar-condicionado'),('forno','Forno'),('cook','Cooktop'),('maq','Máquina de lavar'),('ind','Tomada industrial (Steck)'),('mot','Motor trifásico'),('solda','Máquina de solda'),('tor','Torneira elétrica'),('bomba','Bomba ou motor'),('carro','Carregador de carro'),('out','Outro')]
 LOCAIS=['Sala','Cozinha','Banheiro','Quarto','Suíte','Corredor','Lavanderia','Área externa','Garagem','Varanda','Escritório','Loja','Oficina','Casa toda']
 op=lambda *l:''.join(f'<option value="{a}">{b}</option>' for a,b in l)
-APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','projetos.js','leitor.js','pdf.js','app.js')
+APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','projetos.js','leitor.js','lugares.js','pdf.js','app.js')
 PORTA='<div id="porta" hidden><p>Esta parte é para quem tem cadastro. A conta é grátis.</p><div class="acoes"><a class="botao" href="{0}conta/#criar">Criar conta grátis</a><a class="botao claro" href="{0}conta/">Já tenho conta</a></div></div>'
 pag('index.html',TIT,DES,f'''<section class="abre so"><div class="meio">
 <h1>Escreva o que você precisa ou o que está acontecendo</h1>
 <p id="aviso" role="status" hidden></p>
-<form id="fler"><label for="texto">Orçamento, defeito, dúvida ou montagem</label><textarea id="texto" rows="5" maxlength="1500" required placeholder="Exemplo: meu chuveiro desarma no frio"></textarea>
+<form id="fler"><label for="texto">Orçamento, defeito, dúvida ou montagem</label><textarea id="texto" rows="5" maxlength="1500" required placeholder="Exemplo: painel elétrico para restaurante com 20 mesas, cozinha, 5 banheiros e ar-condicionado central"></textarea>
 <div class="acoes"><button class="botao" id="ler">Resolver</button><button type="button" class="botao claro" id="voz" hidden>Falar</button></div>
 <p class="msg" id="mler" role="status"></p></form>
 <p class="cont" id="cont" hidden></p>
-<p class="prontas"><a href="montagens/">Montagens prontas: solar, motorhome e automação</a></p>
 </div></section>''',APP)
 # cada etapa do orçamento é uma página
-ETAPAS=[('circuitos','Circuitos'),('quadro','Quadro'),('entrada','Entrada'),('ligar','Como ligar'),('material','Material'),('total','Total')]
+ETAPAS=[('projeto','Projeto'),('circuitos','Circuitos'),('entrada','Entrada'),('ligar','Como ligar'),('material','Material'),('total','Total')]
 def etapa(i,h1,desc,corpo,vazio=True):
     pid=ETAPAS[i][0];a=ETAPAS[i-1] if i else None;d=ETAPAS[i+1] if i<5 else None
     nav=''.join(f'<li><a href="../{k}/"{" aria-current=\'page\'" if k==pid else ""}>{n}</a></li>' for k,n in ETAPAS)
@@ -76,11 +75,16 @@ pag('resposta/index.html','Resposta | '+NOME,'Causa, teste, passo a passo e o qu
 <div class="acoes" id="rbot" hidden><button type="button" class="botao" id="rjunta" data-monta="junta">Juntar ao orçamento aberto</button><button type="button" class="botao claro" data-monta="novo">Montar orçamento</button></div>
 <div class="acoes" id="rmais"></div>
 <p><a href="../">Perguntar outra coisa</a></p></div>''',APP,'../','og')
-etapa(0,'Circuitos','Monte os circuitos da instalação e veja disjuntor e cabo de cada um, pela NBR 5410.',f'''<p class="msg" id="mler" role="status"></p>
+etapa(0,'Projeto','O painel completo, o que entra nele e o modo de instalação.',f'''<p class="ptit" id="ptit"></p><p id="psup" class="dica"></p><p class="msg" id="mler" role="status"></p>
+<div class="quadro"><header><span id="qtit"></span><span id="qres"></span></header><div class="trilhos" id="trilhos"></div><ol class="legenda" id="legenda" aria-label="Legenda do quadro"></ol><p class="dica" id="qobs" style="margin:10px 0 0"></p></div>
+<form id="fmuda"><label for="muda">Mudar o projeto</label><textarea id="muda" rows="2" maxlength="600" placeholder="Exemplo: tira a fritadeira e põe mais 2 ar-condicionado de 12000 BTU"></textarea><div class="acoes"><button class="botao">Mudar</button><button type="button" class="botao claro" id="pvolta" hidden>Desfazer</button></div><p class="msg" id="mmuda" role="status"></p></form>
+<h2>O que entra no painel</h2><ol class="circ" id="plist"></ol>
+<ul class="pav" id="pav"></ul>
+<h2>Modo de instalação</h2><ol class="inst" id="pinst"></ol><p><a href="../ligar/">Ver o que vai em cada borne, circuito por circuito</a></p>''')
+etapa(1,'Circuitos','Monte os circuitos da instalação e veja disjuntor e cabo de cada um, pela NBR 5410.',f'''<p class="msg" id="mler" role="status"></p>
 <p id="ex">Isto é um exemplo de casa pequena. <button type="button" class="liga" id="limpa">Começar do zero</button></p>
 <ol class="circ" id="circ"></ol><datalist id="locais">{''.join(f'<option value="{l}">' for l in LOCAIS)}</datalist>
 <details class="mais" id="novo"><summary>Acrescentar circuito</summary><div class="novos">{''.join(f'<button type="button" data-novo="{a}">{b}</button>' for a,b in BOT)}</div></details>''',False)
-etapa(1,'Quadro de disjuntores','Veja o desenho do quadro, com o cômodo escrito em cada disjuntor.','''<div class="quadro"><header><span id="qtit"></span><span id="qres"></span></header><div class="trilhos" id="trilhos"></div><ol class="legenda" id="legenda" aria-label="Legenda do quadro"></ol><p class="dica" id="qobs" style="margin:10px 0 0"></p></div>''')
 etapa(2,'Caixa de luz e entrada','Escolha a distribuidora e veja disjuntor geral, cabo e eletroduto da entrada.',f'''<div class="campos">
 <div><label for="k_dis">Distribuidora de energia</label><select id="k_dis"><option value="">Não escolhida</option><optgroup label="Norma conferida">{DISOP}</optgroup><optgroup label="Norma ainda não conferida">{SEMOP}</optgroup></select></div>
 <div><label for="k_rede">Tensão entre fase e neutro</label><select id="k_rede">{op(('127','127 V'),('220','220 V'))}</select></div>
@@ -137,8 +141,8 @@ area('empresa','Meu logo e meus dados','O que aparece no topo do seu orçamento 
 <button class="botao">Guardar</button><p class="msg" id="memp" role="status"></p></form>''','negocio.js')
 pag('admin/index.html','Administração do Qual Fio','Acesso restrito.','<div class="meio sec"><h1>Administração</h1><div id="painel"><p>Abrindo…</p></div></div>',('admin/admin.js',),'../',False)
 MONT=[('solar','Energia solar residencial','Ligada na rede, com microinversor ou com bateria.'),('motorhome','Elétrica de motorhome','Do fim de semana ao completo, com solar, motor e tomada externa.'),('automacao','Automação residencial e comercial','Wi-Fi, Zigbee ou cabeada no quadro.')]
-pag('montagens/index.html','Montagens prontas | '+NOME,'Solar residencial, motorhome e automação: conta, material com preço e passo a passo.','<div class="meio sec"><h1>Montagens prontas</h1><p>Escolha uma e responda poucas perguntas.</p><ul class="prontos">'+''.join(f'<li><a href="{a}/"><b>{b}</b><span>{c}</span></a></li>' for a,b,c in MONT)+'</ul></div>',(),'../')
-for a,b,c in MONT: pag(f'montagens/{a}/index.html',b+' | '+NOME,c+' Conta, material com preço e montagem passo a passo.',f'<div class="meio sec"><p class="volta"><a href="../">Montagens prontas</a></p><h1>{b}</h1>{PORTA.format("../../")}<div id="so_conta"><form id="fmon" class="campos" data-tipo="{a}"></form><div id="rmon" class="guia" aria-live="polite"></div></div></div>',('calculo.js','problemas.js','projetos.js','montagens.js'),'../../')
+pag('montagens/index.html','Montagens prontas | '+NOME,'Solar residencial, motorhome e automação: conta, material com preço e passo a passo.','<div class="meio sec"><h1>Montagens prontas</h1><p>Abra uma ou escreva do seu jeito na <a href="../">página inicial</a>.</p><ul class="prontos">'+''.join(f'<li><a href="{a}/"><b>{b}</b><span>{c}</span></a></li>' for a,b,c in MONT)+'</ul></div>',(),'../')
+for a,b,c in MONT: pag(f'montagens/{a}/index.html',b+' | '+NOME,c+' Conta, material com preço e montagem passo a passo.',f'<div class="meio sec"><h1>{b}</h1>{PORTA.format("../../")}<div id="so_conta"><p class="perg" id="perg"></p><form id="fmuda"><label for="muda">Mudar o projeto</label><textarea id="muda" rows="2" maxlength="600"></textarea><div class="acoes"><button class="botao">Mudar</button></div><p class="msg" id="mmuda" role="status"></p></form><div id="rmon" class="guia" aria-live="polite"></div><details class="mais"><summary>Ajustar os números da conta</summary><form id="fmon" class="campos" data-tipo="{a}"></form></details></div></div>',('distribuidoras.js','montagem.js','calculo.js','problemas.js','projetos.js','leitor.js','lugares.js','montagens.js'),'../../')
 pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde vêm as bitolas, os disjuntores e os preços, e o que você precisa conferir.','''<div class="meio sec texto"><h1>Como funciona</h1>
 <h2>Cabo e disjuntor</h2>
 <p>O site soma a carga do circuito, acha a corrente e escolhe o primeiro disjuntor que aguenta. Depois procura o cabo mais fino que atende a três regras:</p>
@@ -149,7 +153,7 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <h2>Como ligar</h2>
 <p>O passo a passo muda conforme o que você montou: tensão, número de fases, disjuntor e cabo. As informações vêm de manuais de fabricantes e da NR-10, com o link em cada parte. Na tomada industrial, a cor, a posição do terra e a bitola do borne vêm do catálogo da Steck.</p>
 <h2>Defeitos e técnicas</h2>
-<p>A mesma caixa serve para orçamento, defeito, dúvida e montagem. O site procura as palavras no texto, no seu aparelho, e mostra causas, testes, o que fazer e o que usar. Quando não reconhece, oferece a pesquisa no Google. Circuito com risco de choque ou incêndio fica fora da lista até ser corrigido.</p>
+<p>A mesma caixa serve para orçamento, defeito, dúvida e montagem. Escreva, por exemplo, painel para restaurante com 20 mesas, cozinha e 5 banheiros: o site monta o projeto inteiro e marca como sugerido o que ele supôs. Depois é só escrever o que quer tirar, pôr ou trocar. O site procura as palavras no texto, no seu aparelho, e mostra causas, testes, o que fazer e o que usar. Quando não reconhece, oferece a pesquisa no Google. Circuito com risco de choque ou incêndio fica fora da lista até ser corrigido.</p>
 <h2>Solar, motorhome e automação</h2>
 <p>As contas usam margem de segurança: placa com perda de 22%, cabo de bateria com queda de até 2%, fusível 25% acima da corrente e cabo que aguenta mais que o fusível. O sol de cada região é uma média do ano. É técnica geral: os limites do inversor, da bateria e do módulo que você comprar valem mais que a conta. Solar ligado na rede só funciona com responsável técnico e aprovação da distribuidora.</p>
 <h2>Quantidade</h2>
@@ -165,6 +169,8 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <form id="fcont" class="form"><div><label for="cnome">Nome</label><input id="cnome" autocomplete="name" maxlength="80" required></div><div><label for="cmail">E-mail</label><input id="cmail" type="email" autocomplete="email" maxlength="80" required></div><div><label for="cmsg">Mensagem</label><textarea id="cmsg" rows="5" maxlength="2000" required></textarea></div><div class="pote" aria-hidden="true"><label for="csite">Não preencha</label><input id="csite" tabindex="-1" autocomplete="off"></div><button class="botao">Enviar</button><p class="msg" id="mcont" role="status"></p></form></div>''',(),'../')
 pag('404.html','Página não encontrada no Qual Fio','Página não encontrada','<div class="meio sec"><h1>Esta página não existe</h1><p>O endereço pode ter mudado. Volte ao início e faça seu orçamento.</p><p><a class="botao" href="./">Ir para o início</a></p></div>',(),'',False,f'<base href="{BASE}">')
 s=open('404.html').read().replace('href="#conteudo"',f'href="{BASE}404.html#conteudo"');open('404.html','w').write(s)
+# a página Quadro virou Projeto: o endereço antigo leva ao novo
+os.makedirs('quadro',exist_ok=True);open('quadro/index.html','w').write('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Projeto | Qual Fio?</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../projeto/"><link rel="canonical" href="'+SITE+'projeto/"><p><a href="../projeto/">Ir para o projeto</a></p></html>\n')
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: {BASE}admin/\nSitemap: {SITE}sitemap.xml\n')
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['montagens/']+[f'montagens/{a}/' for a,_,_ in MONT]+['como-funciona/'])+'</urlset>\n')
 open('manifest.webmanifest','w').write(json.dumps({'name':NOME,'short_name':NOME,'description':DES,'lang':'pt-BR','start_url':'./','display':'standalone','background_color':'#ff7a29','theme_color':'#ff7a29','icons':[{'src':f'icones/icone-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':p} for n,p in((192,'any'),(512,'any'),(512,'maskable'))]},ensure_ascii=False))
