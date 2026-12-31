@@ -135,5 +135,5 @@ function materiais(o){
  return{circ:cs,geral:ge,quadro:q,lista:lista}}
 function exemplo(){var o={rede:'127',fases:2,geral:0,quadro:true,qext:false,dr:'ger',ramal:10,padrao:false,duto:'emb',lamp:false,extra:[],circ:[]},p=function(t,x){var c=novo(t);for(var k in x)c[k]=x[k];o.circ.push(c)};
  p('luz',{qtd:8,inter:6,local:'Casa toda'});p('tom',{nome:'Tomadas da sala e quartos',local:'Sala e quartos',qtd:10,dist:14});p('coz',{qtd:4,dist:9});p('chu',{dist:12});p('ar',{nome:'Ar-condicionado',local:'Quarto',dist:15});return o}
-G.FC={BIT:BIT,DJ:DJ,TIPOS:TIPOS,novo:novo,circuito:circuito,materiais:materiais,exemplo:exemplo,nb:nb,LOCAIS:LOCAIS,tri:tri,CURTO:CURTO,etiqueta:etiqueta};
+G.FC={BIT:BIT,DJ:DJ,TIPOS:TIPOS,novo:novo,circuito:circuito,materiais:materiais,exemplo:exemplo,nb:nb,LOCAIS:LOCAIS,tri:tri,CURTO:CURTO,etiqueta:etiqueta};G.FC_IZ={b:BIT,i2:IZ2,i3:IZ3};
 })(typeof window==='undefined'?module.exports:window);
