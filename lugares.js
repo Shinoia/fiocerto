@@ -41,8 +41,9 @@ function lugar(texto){
  var t=sem(texto),i,P=null;for(i=0;i<LUG.length&&!P;i++)if(new RegExp('\\b(?:'+LUG[i][2]+')').test(t.trim()+(LUG[i][0]==='escritorio'?'':' ')))P=LUG[i];if(!P)return null;
  var tip=P[0],obra=/\b(quadros?|paineis|painel|eletrica|instalacao|instalar|projeto|montar|monte|monta|montagem|fiacao|orcamento|reform[a-z]*|abrir|ligar tudo|quanto sai)\b/.test(t),
   pontos=new RegExp('\\b('+NS+') (?:pontos?|tomadas?|lampadas?|luminarias?|luz)').test(t),
-  conta=new RegExp('\\b('+NS+') (?:[a-z]+ )?(mesas?|banheiros?|quartos?|suites?|cadeiras?|funcionarios?|pessoas|computador|salas?|lugares|alunos|leitos|balcoes|vitrines|docas|elevadores|esteiras|vagas|consultorios?|estacoes|m2|metros quadrados|checkouts?|caixas?)').test(t);
- if(pontos||!(tip==='casa'?conta||(obra&&/\b(quadros?|paineis|painel|eletrica|instalacao|projeto|fiacao|ligar tudo)\b/.test(t)):obra||conta||/ com /.test(t)&&pegaEq(t).c.length))return null;
+  conta=new RegExp('\\b('+NS+') (?:[a-z]+ )?(mesas?|banheiros?|quartos?|suites?|cadeiras?|funcionarios?|pessoas|computador|salas?|lugares|alunos|leitos|balcoes|vitrines|docas|elevadores|esteiras|vagas|consultorios?|estacoes|m2|metros quadrados|checkouts?|caixas?)').test(t),
+  comodos=Object.keys(CRE).filter(function(k){return new RegExp('\\b(?:'+CRE[k]+')\\b').test(t)}).length;
+ if(pontos||!(tip==='casa'?conta||(comodos>2&&!/chuveiro|motor|disjuntor|queim|choque|desarm/.test(t))||(obra&&/\b(quadros?|paineis|painel|eletrica|instalacao|projeto|fiacao|ligar tudo)\b/.test(t)):obra||conta||/ com /.test(t)&&pegaEq(t).c.length))return null;
  if(tip==='casa'&&!conta&&/chuveiro|motor|bomba|steck|solda/.test(t)&&!(obra&&/\b(sitio|chacara|fazenda)\b/.test(t)))return null;
  var com=tip!=='casa',a=[],sup=[],tem=[],av=[],m2=Number((/\b(\d{2,5}(?:\.\d+)?) ?(?:m2|metros? quadrados?)\b/.exec(t)||[])[1])||0,E=pegaEq(t),T=E.t,arc=/ar.?condicionado central|ar central|climatizacao central|vrf|chiller|\bsplitao\b/.test(T),L;
  T=T.replace(/ar.?condicionado central|ar central|climatizacao central|vrf|chiller|splitao/g,' ');
@@ -82,7 +83,7 @@ function lugar(texto){
  if(a.length>60)av.push('Passou de 60 circuitos. Ficaram os 60 primeiros: divida a obra em blocos.');
  if(/energia solar|placas? solar|painel solar/.test(t))av.push('Para a parte solar, escreva na página inicial: energia solar com o consumo da conta de luz.');
  var sig=com||a.some(function(c){return c.tipo==='mot'||c.tipo==='trf'});
- return{nome:'Projeto elétrico: '+P[1].toLowerCase()+(tem.length?', '+tem.join(', '):''),uso:com?'com':'casa',m2:m2,circuitos:a.slice(0,60),extra:com?[{nome:'Bloco autônomo de iluminação de emergência',qtd:Math.max(3,Math.ceil(m2/40)+(coz?1:0))}]:[],fases:L.fases||(sig?3:a.length>9?3:2),rede:/220 ?\/ ?380|\b380\b/.test(t)?'220':L.rede||'',geral:L.geral,ramal:L.ramal,padrao:L.padrao,dr:com?'ind':'',sup:sup,avisos:av,sobra:[],duvida:''}}
+ return{nome:'Projeto elétrico: '+P[1].toLowerCase()+(tem.length?', '+tem.join(', '):''),rede:/\b(casa|sobrado|apartamento|apto|kitnet|loja|bar|restaurante|sala|cidade|rede(?: eletrica)?|tensao)(?: (?:aqui|onde a rede eletrica|e|de|em|toda|com))* 220 ?(?:v|volts?)?\b(?! ?w)/.test(sem(texto))&&!/\b1(10|27)\b/.test(sem(texto))?'220':'',uso:com?'com':'casa',m2:m2,circuitos:a.slice(0,60),extra:com?[{nome:'Bloco autônomo de iluminação de emergência',qtd:Math.max(3,Math.ceil(m2/40)+(coz?1:0))}]:[],fases:L.fases||(sig?3:a.length>9?3:2),rede:/220 ?\/ ?380|\b380\b/.test(t)?'220':L.rede||'',geral:L.geral,ramal:L.ramal,padrao:L.padrao,dr:com?'ind':'',sup:sup,avisos:av,sobra:[],duvida:''}}
 /* ---------- mudar por escrito ---------- */
 var PARA=/^(os?|as?|um|uma|uns|umas|de|do|da|dos|das|no|na|nos|nas|em|que|e|com|para|pra|por|mais|circuitos?|todos?|todas?|projeto|ai|la|la|meu|minha|favor|tem|\d+)$/;
 function raizes(t){return sem(t).replace(/[.,;:\/-]/g,' ').split(' ').filter(function(w){return w.length>1&&!PARA.test(w)&&!NUM[w]}).map(function(w){return w.length>4?w.replace(/(oes|aos|ns|es|s|a|o)$/,'').slice(0,8):w})}

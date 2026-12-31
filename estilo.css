@@ -135,3 +135,16 @@ body>*:not(.kit):not([vw]){zoom:var(--z)}
 .itab{width:100%;border-collapse:collapse}.itab th,.itab td{text-align:left;padding:3px 6px 3px 0;border-bottom:1px solid #bbb;vertical-align:top}.itab th:nth-child(n+2),.itab td:nth-child(n+2){text-align:right;white-space:nowrap}
 .lim{color:var(--suave);font-size:15px}
 .valor{font-family:inherit;font-size:1.7rem;font-weight:700;line-height:1.2;margin:4px 0 12px;overflow-wrap:anywhere}
+
+/* simulador */
+.stela{display:grid;gap:14px;margin:16px 0}.stela figure{margin:0;border:2px solid var(--tinta);border-radius:6px;background:var(--branco);padding:10px 6px}.stela figcaption{font:700 18px Bar,Atk,sans-serif;padding:0 8px 4px;color:var(--tinta);margin:0}.stela svg{display:block;width:100%;max-width:460px;margin:0 auto}
+@media(min-width:760px){.stela.duas{grid-template-columns:1fr 1fr;align-items:start}}
+.stela .f{fill:none;stroke-width:3;stroke-linecap:round;stroke:var(--trilho)}.stela .lam{stroke-width:4}.stela .lam.sem{stroke:var(--tinta)}
+.stela .f.l1,.simleg .l1{stroke:var(--vermelho)}.stela .f.l2,.simleg .l2{stroke:#b26a00}.stela .f.l3,.simleg .l3{stroke:#7a3fb0}.stela .f.nn,.simleg .nn{stroke:var(--azul)}
+.stela .no{fill:var(--tinta)}.stela .p{fill:none;stroke:var(--tinta);stroke-width:2}.stela .cheio{fill:var(--branco)}.stela .b{fill:var(--branco);stroke:var(--tinta);stroke-width:2}
+.stela text{font:12px Atk,sans-serif;fill:var(--tinta)}.stela .nome{font-weight:700;font-size:15px}.stela .bn{font-size:11px}
+.stela .lamp,.stela .bob{fill:var(--branco);stroke:var(--tinta);stroke-width:2}.stela .lamp.on,.stela .bob.on{fill:#ffd23f}.stela .bob.on+text{fill:#16191d}
+.stela .seta{fill:none;stroke:var(--verde);stroke-width:4}.stela .ponta{fill:var(--verde)}.gira{animation:gira 1.2s linear infinite}.gira.esq{animation-direction:reverse}.gira.esq path{transform:scaleX(-1);transform-box:view-box;transform-origin:inherit}
+@keyframes gira{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.gira{animation:none}}
+#sbot [aria-pressed=true]{background:var(--tinta);color:var(--papel)}#sdiz{font-size:19px;min-height:4.6em}
+.simleg{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0;margin:0 0 14px;font-size:15px}.simleg svg{width:26px;height:8px;margin-right:6px;vertical-align:middle}.simleg path{stroke-width:5}

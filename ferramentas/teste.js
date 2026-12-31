@@ -129,6 +129,7 @@ a(!/Fritadeira|Letreiro/.test(nm(pj('quadro para lanchonete com 6 mesas sem frit
 ['casa com 3 quartos, sala, cozinha, 2 banheiros e ar nos quartos', 'quadro elétrico para barbearia com 3 cadeiras', 'elétrica de padaria com 100 m2 e câmara fria', 'pousada com 6 quartos', 'pousada com 18 quartos', 'oficina com solda e elevador automotivo', 'escritório com 10 computadores', 'montar painel de loja de 200 m2', 'clínica com 4 salas', 'escola com 8 salas', 'igreja de 300 m2 com ar central', 'academia de 400 m2 com ar central', 'mercado de 500 m2 com 6 caixas', 'apartamento de 2 quartos com chuveiro de 7500 w'].forEach(pj);
 for (const k of ['casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W', 'refletor da loja queimou', 'qual fio pro chuveiro', 'dr desarmando', 'motor trifásico de 5 cv']) a(!FC_LUGAR(k), k);
 // mudança pedida com o nome do lugar, solar por ramais e híbrido
+{ const l = pj && FC_LUGAR('casa 220v com cozinha, sala, suíte, quarto e banheiro'); a(l && l.circuitos.filter(c => c.tipo === 'chu').length === 2, 'casa por cômodos'); a.equal(l.rede, '220'); a.equal(FC_LUGAR('casa em rede 127/220 com 2 quartos').rede, ''); a.equal(FC_LUGAR('casa com 2 quartos e chuveiro 220v').rede, ''); a(!FC_LUGAR('minha casa tem cozinha, sala e quarto e o disjuntor desarma')); }
 { const nomes = x => FC_LUGAR(x).circuitos.map(c => c.nome).join('|');
   a(!/Fritadeira/.test(nomes('sem fritadeira, coloca letreiro na fachada no lugar, no restaurante de 10 mesas')));
   a(/Câmera/.test(nomes('troca servidor e rede por câmeras e mantém o resto do escritório')));
@@ -153,4 +154,18 @@ for (const k of ['casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W', 're
    ['diferença entre ip65 e ip67', 'IP65 e IP67'], ['quantos ampères o cabo de 6mm aguenta', '41 A'], ['fio 2,5 suporta quantos amperes', '24 A'], ['5kva 220v quantos amperes', '22,7 A'], ['2 cv quantos watts', '1.471 W'], ['quantos amperes puxa um chuveiro de 5500w em 220', '220 V, 25 A, 5.500 W'], ['quantos watts um disjuntor de 32 aguenta em 220v', '220 V, 32 A, 7.040 W']].forEach(([p, r]) => a.equal(v(p), r, p));
   a(/R\$ 35,63/.test(C('quanto vem de luz um chuveiro 7500w 10 min por dia com kwh a 0,95').p[1]));
   ['quanto gasta de material para ligar um chuveiro de 5500w', 'motor de 5cv 220v trifasico', 'ligar motor de 3 cv', 'instalar bomba de 1 cv', 'trocar disjuntor de 32 do chuveiro 220v', 'casa com 3 quartos', 'chuveiro 7500 w 220v', 'preciso montar um painel eletrico para restaurante', 'motorhome com ar', 'tomada ip44 para area externa com 3 pontos de luz, chuveiro 5500w, 10 tomadas e um quadro novo na casa toda'].forEach(t => a.equal(C(t), null, t)); a(FC_ACHA('ligar three way').lista[0].id === 'paralelo'); }
+// simulador: a energia só passa por onde deve
+{ const { FC_SIM: S } = require('../simulador.js'), R = (k, s, on) => S.resolve(S.C[k], s, on);
+  for (const k in S.C) for (const e of S.C[k].E) for (const n of (e[0] === 'w' ? e.slice(1) : e.slice(1, 3))) a(S.C[k].N[n], k + ' sem o ponto ' + n);
+  for (const x of [0, 1]) { a.equal(!!R('simples', { a: x }).on.H1, !!x); for (const y of [0, 1]) { a.equal(!!R('paralelo', { a: x, b: y }).on.H1, x === y); for (const m of [0, 1]) a.equal(!!R('intermediario', { a: x, b: y, m }).on.H1, (x ^ y ^ m) === 0); } }
+  // partida direta: pulso, selo, desliga, térmico, falta de disjuntor
+  let r = R('direta', { disj: 1 }); a(!r.on.K1 && !r.giro); r = R('direta', { disj: 1, S1: 1 }); a(r.on.K1); r = R('direta', { disj: 1 }, r.on); a(r.on.K1 && r.giro === 1 && !r.curto, 'selo');
+  a(!R('direta', { disj: 1, S0: 1 }, { K1: true }).on.K1); a(!R('direta', { disj: 1, falha: 1 }, { K1: true }).on.K1); a(!R('direta', {}, { K1: true }).giro); a(!R('direta', { disj: 1, S0: 1, S1: 1 }).on.K1);
+  // reversão: gira para os dois lados e a trava não deixa entrar o outro
+  r = R('reversao', { disj: 1 }, R('reversao', { disj: 1, S1: 1 }).on); a(r.on.K1 && !r.on.K2 && r.giro === 1); r = R('reversao', { disj: 1, S2: 1 }, r.on); a(r.on.K1 && !r.on.K2 && !r.curto, 'trava');
+  r = R('reversao', { disj: 1, S0: 1 }, r.on); a(!r.on.K1); r = R('reversao', { disj: 1 }, R('reversao', { disj: 1, S2: 1 }).on); a(r.on.K2 && !r.on.K1 && r.giro === -1 && !r.curto); a(R('reversao', { disj: 1 }, { K1: true, K2: true }).curto !== undefined);
+  // estrela-triângulo: parte em estrela, muda para triângulo, mesmo sentido, K2 e K3 nunca juntos
+  r = R('estrela', { disj: 1, S1: 1 }); r = R('estrela', { disj: 1 }, r.on); a(r.on.K1 && r.on.K3 && r.on.KT && !r.on.K2 && r.motor === 'estrela' && r.giro === 1 && !r.curto, 'estrela ' + JSON.stringify(r.on));
+  r = R('estrela', { disj: 1, kt: 1 }, r.on); a(r.on.K1 && r.on.K2 && !r.on.K3 && r.motor === 'triangulo' && r.giro === 1 && !r.curto, 'triângulo ' + JSON.stringify([r.on, r.motor, r.pot.U2, r.pot.V2, r.pot.W2])); r = R('estrela', { disj: 1, kt: 1, S0: 1 }, r.on); a(!Object.keys(r.on).length);
+  a.equal(S.acha('simular partida estrela triângulo'), 'estrela'); a.equal(S.acha('simulador de comandos elétricos'), 'direta'); a.equal(S.acha('simular interruptor paralelo'), 'paralelo'); }
 console.log('tudo certo:', L.length, 'materiais no exemplo');
