@@ -34,7 +34,7 @@ var P=[
 {id:'dr',r:['\\b[ia]?drs?\\b.*'+C,C+'.*\\bi?dr\\b','diferencial.*'+C,'\\bi?dr\\b.*(problema|defeito|nao arma|toda hora)'],t:'DR desarmando',
  c:[['Fuga em um aparelho','Tire tudo das tomadas e rearme. Ligue um aparelho por vez: o que derruba é o culpado.','Conserte ou troque o aparelho. Resistência de chuveiro e máquina com umidade são comuns.'],
   ['Fuga em um circuito','Desligue todos os disjuntores, rearme o DR e ligue um circuito por vez.','No circuito que derruba, procure emenda molhada, cabo ferido e caixa com água. Refaça o trecho.'],
-  ['Neutro encostado no terra ou misturado','Com tudo desligado, solte do barramento o neutro que sai do DR e tente rearmar. Se agora ficar, o problema está no neutro.','Separe neutro e terra e leve cada neutro para o barramento do DR do seu circuito.'],
+  ['Neutro encostado no terra ou misturado','Com a chave geral desligada e tudo fora da tomada, solte o neutro do circuito e meça continuidade entre ele e o terra. Não pode haver. Prenda o neutro antes de religar.','Separe neutro e terra e leve cada neutro para o barramento do DR do seu circuito.'],
   ['DR com defeito','Sem nenhum fio na saída, ele não arma ou não desarma no botão de teste.','Troque por outro de mesma corrente, 30 mA e mesmo número de polos.']],
  u:['meg','wago','auto'],n:['Fazer ponte para tirar o DR.','Trocar por disjuntor comum.'],f:['dr']},
 {id:'chudj',r:['(chuveiro|ducha|torneira eletrica).*'+C,D+'.*(chuveiro|ducha)','(chuveiro|ducha).*'+D+'.*(quente|cai|desarm)'],t:'Chuveiro ou torneira elétrica desarmando',
