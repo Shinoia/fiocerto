@@ -1,0 +1,5331 @@
+{
+"E": [
+{
+"ma": "LG",
+"ti": "Ar-condicionado split inverter",
+"mo": "LG Libero/Hero split inverter ASNW/ASNQ 9.000-24.000 BTU/h",
+"c": "CH01",
+"s": "Sensor de temperatura da evaporadora aberto ou em curto-circuito.",
+"k": [
+"Mau contato do sensor.",
+"Sensor aberto ou em curto.",
+"Placa da evaporadora."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro: 208 a 230 V AC.",
+"q": "Se CH01 voltar após reset de 5 minutos.",
+"u": false
+},
+{
+"ma": "LG",
+"ti": "Ar-condicionado split inverter",
+"mo": "LG Libero/Hero split inverter ASNW/ASNQ 9.000-24.000 BTU/h",
+"c": "CH02",
+"s": "Sensor de temperatura do tubo de entrada da evaporadora aberto ou em curto.",
+"k": [
+"Mau contato do sensor.",
+"Sensor aberto ou em curto.",
+"Placa da evaporadora."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro: 208 a 230 V AC.",
+"q": "Se CH02 voltar após reset de 5 minutos.",
+"u": false
+},
+{
+"ma": "LG",
+"ti": "Ar-condicionado split inverter",
+"mo": "LG Libero/Hero split inverter ASNW/ASNQ 9.000-24.000 BTU/h",
+"c": "CH05",
+"s": "Falha de comunicação entre evaporadora e condensadora por mais de 3 minutos.",
+"k": [
+"Alimentação instável.",
+"Cabo de comunicação solto ou rompido.",
+"Placa de uma unidade."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Ver se condensadora recebe energia (sem abrir)."
+],
+"e": "O eletricista mede a alimentação no quadro: 208 a 230 V AC. Cabo interno: só assistência técnica.",
+"q": "Se voltar após reset, ou logo após instalação ou mudança.",
+"u": false
+},
+{
+"ma": "LG",
+"ti": "Ar-condicionado split inverter",
+"mo": "LG Libero/Hero split inverter ASNW/ASNQ 9.000-24.000 BTU/h",
+"c": "CH06",
+"s": "Sensor de temperatura do tubo de saída da evaporadora aberto ou em curto.",
+"k": [
+"Mau contato do sensor.",
+"Sensor aberto ou em curto.",
+"Placa da evaporadora."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro: 208 a 230 V AC.",
+"q": "Se CH06 voltar após reset de 5 minutos.",
+"u": false
+},
+{
+"ma": "LG",
+"ti": "Ar-condicionado split inverter",
+"mo": "LG Libero/Hero split inverter ASNW/ASNQ 9.000-24.000 BTU/h",
+"c": "CH10",
+"s": "Motor do ventilador da evaporadora travado ou não gira após partir.",
+"k": [
+"Objeto ou sujeira travando turbina.",
+"Conector ou motor.",
+"Placa que alimenta motor."
+],
+"v": [
+"Desligar.",
+"Limpar filtro.",
+"Ver obstrução visível sem abrir.",
+"Reset 5 minutos uma vez."
+],
+"e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro: 208 a 230 V AC.",
+"q": "Se voltar, fizer ruído ou turbina não girar.",
+"u": false
+},
+{
+"ma": "Gree",
+"ti": "Ar-condicionado split inverter",
+"mo": "Gree Eco Garden Inverter",
+"c": "E1",
+"s": "Proteção por alta pressão do refrigerante; o aparelho para, para se proteger.",
+"k": [
+"Condensadora obstruída ou suja, pouca troca de calor.",
+"Calor externo fora da faixa.",
+"Excesso ou obstrução no circuito."
+],
+"v": [
+"Desligar.",
+"Tirar obstrução visível da condensadora sem abrir.",
+"Limpar filtro.",
+"Religar uma vez."
+],
+"e": "Só a assistência técnica mexe em gás ou placa. O eletricista só mede a alimentação no quadro: etiqueta 220 V, faixa 198 a 242 V.",
+"q": "Se E1 voltar; não insistir religando.",
+"u": false
+},
+{
+"ma": "Gree",
+"ti": "Ar-condicionado split inverter",
+"mo": "Gree Eco Garden Inverter",
+"c": "E2",
+"s": "Proteção anticongelamento da unidade interna.",
+"k": [
+"Filtro sujo ou fluxo de ar bloqueado.",
+"Evaporadora congelada.",
+"Vazamento de refrigerante."
+],
+"v": [
+"Desligar e esperar gelo derreter.",
+"Limpar filtro.",
+"Liberar entrada ou saída de ar.",
+"Religar uma vez."
+],
+"e": "Só a assistência técnica mexe em gás ou placa. O eletricista só mede a alimentação no quadro: etiqueta 220 V, faixa 198 a 242 V.",
+"q": "Se voltar, houver gelo de novo ou não gelar.",
+"u": false
+},
+{
+"ma": "Gree",
+"ti": "Ar-condicionado split inverter",
+"mo": "Gree Eco Garden Inverter",
+"c": "E4",
+"s": "Proteção por alta temperatura de descarga do compressor.",
+"k": [
+"Pouca troca de calor ou obstrução.",
+"Temperatura fora do especificado.",
+"Pouco refrigerante ou obstrução do sistema."
+],
+"v": [
+"Desligar.",
+"Liberar ventilação visível da condensadora sem abrir.",
+"Limpar filtro.",
+"Religar uma vez."
+],
+"e": "Só a assistência técnica mexe em gás ou placa. O eletricista só mede a alimentação no quadro: etiqueta 220 V, faixa 198 a 242 V.",
+"q": "Se E4 voltar; não insistir religando.",
+"u": false
+},
+{
+"ma": "Gree",
+"ti": "Ar-condicionado split inverter",
+"mo": "Gree Eco Garden Inverter",
+"c": "E5",
+"s": "Tensão elétrica baixa ou alta, ou temperatura ambiente alta ou baixa demais.",
+"k": [
+"Tensão da rede fora da faixa.",
+"Temperatura programada errada.",
+"Ambiente fora da faixa."
+],
+"v": [
+"Conferir temperatura no controle.",
+"Ver disjuntor.",
+"Desligar, esperar rede estabilizar, religar uma vez."
+],
+"e": "O eletricista mede a alimentação no quadro: etiqueta 220 V, faixa 198 a 242 V.",
+"q": "Se voltar com tensão normal no quadro.",
+"u": false
+},
+{
+"ma": "Gree",
+"ti": "Ar-condicionado split inverter",
+"mo": "Gree Eco Garden Inverter",
+"c": "E6",
+"s": "Falha de comunicação entre evaporadora e condensadora.",
+"k": [
+"Cabo mal conectado, rompido ou invertido.",
+"Interferência externa.",
+"Placa de controle danificada."
+],
+"v": [
+"Ver disjuntor ligado.",
+"Desligar, esperar, religar uma vez.",
+"Anotar se foi após instalação."
+],
+"e": "Só a assistência técnica mexe em gás ou placa. O eletricista só mede a alimentação no quadro: etiqueta 220 V, faixa 198 a 242 V.",
+"q": "Se E6 voltar após religar uma vez.",
+"u": false
+},
+{
+"ma": "Springer Midea",
+"ti": "Ar-condicionado split inverter",
+"mo": "Midea All Easy split hi-wall inverter",
+"c": "EH 00",
+"s": "Erro do processador ou memória EEPROM da unidade interna.",
+"k": [
+"Falha temporária de energia.",
+"Memória EEPROM.",
+"Placa da unidade interna."
+],
+"v": [
+"Desligar energia 2 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"q": "Se EH 00 voltar após reset de 2 minutos.",
+"u": false
+},
+{
+"ma": "Springer Midea",
+"ti": "Ar-condicionado split inverter",
+"mo": "Midea All Easy split hi-wall inverter",
+"c": "EL 01",
+"s": "Falha de comunicação entre unidade interna e externa.",
+"k": [
+"Energia instável.",
+"Cabo ou conexão entre unidades.",
+"Placa de uma unidade."
+],
+"v": [
+"Desligar energia 2 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"q": "Se voltar, ou logo após instalação ou mudança.",
+"u": false
+},
+{
+"ma": "Springer Midea",
+"ti": "Ar-condicionado split inverter",
+"mo": "Midea All Easy split hi-wall inverter",
+"c": "EH 02",
+"s": "Erro de sinal de tensão detectado pela placa interna.",
+"k": [
+"Rede instável.",
+"Ligação ou alimentação.",
+"Placa da unidade interna."
+],
+"v": [
+"Desligar energia 2 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"q": "Se EH 02 voltar após reset de 2 minutos.",
+"u": false
+},
+{
+"ma": "Springer Midea",
+"ti": "Ar-condicionado split inverter",
+"mo": "Midea All Easy split hi-wall inverter",
+"c": "EH 03",
+"s": "Ventilador da evaporadora com velocidade fora de controle.",
+"k": [
+"Filtro ou sujeira ou obstrução.",
+"Motor do ventilador.",
+"Placa da unidade interna."
+],
+"v": [
+"Desligar 2 minutos.",
+"Limpar filtro.",
+"Ver obstrução visível sem abrir.",
+"Religar uma vez."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"q": "Se voltar, fizer ruído ou não ventilar.",
+"u": false
+},
+{
+"ma": "Springer Midea",
+"ti": "Ar-condicionado split inverter",
+"mo": "Midea All Easy split hi-wall inverter",
+"c": "EH 60",
+"s": "Sensor de temperatura ambiente T1 aberto ou em curto-circuito.",
+"k": [
+"Mau contato do sensor.",
+"Sensor T1 aberto ou em curto.",
+"Placa da unidade interna."
+],
+"v": [
+"Desligar energia 2 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"q": "Se EH 60 voltar após reset de 2 minutos.",
+"u": false
+},
+{
+"ma": "Samsung",
+"ti": "Ar-condicionado split inverter",
+"mo": "Samsung WindFree cassete 1 via AJ***TN1DKH",
+"c": "E101",
+"s": "Sem comunicação entre unidade interna e externa por 2 minutos.",
+"k": [
+"Alimentação ou cabo entre unidades.",
+"Ligação invertida ou solta.",
+"Placa de uma unidade."
+],
+"v": [
+"Desligar no controle ou disjuntor.",
+"Esperar, religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"q": "Se E101 voltar, ou logo após instalação.",
+"u": false
+},
+{
+"ma": "Samsung",
+"ti": "Ar-condicionado split inverter",
+"mo": "Samsung WindFree cassete 1 via AJ***TN1DKH",
+"c": "E121",
+"s": "Erro do sensor de temperatura interna, aberto ou em curto.",
+"k": [
+"Mau contato do sensor.",
+"Sensor aberto ou em curto.",
+"Placa da unidade interna."
+],
+"v": [
+"Desligar no controle ou disjuntor.",
+"Esperar, religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"q": "Se E121 voltar após religar uma vez.",
+"u": false
+},
+{
+"ma": "Samsung",
+"ti": "Ar-condicionado split inverter",
+"mo": "Samsung WindFree cassete 1 via AJ***TN1DKH",
+"c": "E154",
+"s": "Erro do ventilador da unidade interna.",
+"k": [
+"Obstrução ou sujeira visível.",
+"Motor do ventilador.",
+"Placa da unidade interna."
+],
+"v": [
+"Desligar.",
+"Limpar filtro.",
+"Ver obstrução visível sem abrir.",
+"Religar uma vez."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"q": "Se voltar, fizer ruído ou não ventilar.",
+"u": false
+},
+{
+"ma": "Samsung",
+"ti": "Ar-condicionado split inverter",
+"mo": "Samsung WindFree cassete 1 via AJ***TN1DKH",
+"c": "E162",
+"s": "Erro de memória EEPROM da unidade interna.",
+"k": [
+"Falha temporária de energia.",
+"Memória ou configuração.",
+"Placa da unidade interna."
+],
+"v": [
+"Desligar no controle ou disjuntor.",
+"Esperar, religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"q": "Se E162 voltar após religar uma vez.",
+"u": false
+},
+{
+"ma": "Samsung",
+"ti": "Ar-condicionado split inverter",
+"mo": "Samsung WindFree cassete 1 via AJ***TN1DKH",
+"c": "E554",
+"s": "Detecção de vazamento de refrigerante (segunda detecção).",
+"k": [
+"Pouco refrigerante.",
+"Vazamento no circuito.",
+"Sensor ou placa detectando errado."
+],
+"v": [
+"Desligar aparelho.",
+"Ventilar ambiente.",
+"Não religar.",
+"Chame um profissional."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"q": "Chamar assistência sempre; não usar com E554.",
+"u": false
+},
+{
+"ma": "Carrier",
+"ti": "Ar-condicionado split inverter",
+"mo": "Carrier X-Power Inverter 42LV/38LV",
+"c": "E1",
+"s": "Falha de comunicação entre unidade interna e externa.",
+"k": [
+"Alimentação instável.",
+"Cabo de interligação solto ou rompido.",
+"Placa de uma unidade."
+],
+"v": [
+"Desligar energia 1 minuto.",
+"Religar no controle uma vez.",
+"Anotar se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 198 a 242 V AC.",
+"q": "Se E1 voltar após reset de 1 minuto.",
+"u": false
+},
+{
+"ma": "Carrier",
+"ti": "Ar-condicionado split inverter",
+"mo": "Carrier X-Power Inverter 42LV/38LV",
+"c": "E3",
+"s": "Velocidade do ventilador da evaporadora fora de controle.",
+"k": [
+"Filtro sujo ou obstrução visível.",
+"Motor do ventilador.",
+"Placa da evaporadora."
+],
+"v": [
+"Desligar.",
+"Limpar filtro.",
+"Ver obstrução visível sem abrir.",
+"Religar uma vez."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 198 a 242 V AC.",
+"q": "Se voltar, fizer ruído ou não ventilar.",
+"u": false
+},
+{
+"ma": "Carrier",
+"ti": "Ar-condicionado split inverter",
+"mo": "Carrier X-Power Inverter 42LV/38LV",
+"c": "E5",
+"s": "Sensor da condensadora ou do ambiente externo aberto ou em curto.",
+"k": [
+"Mau contato do sensor.",
+"Sensor aberto ou em curto.",
+"Placa externa."
+],
+"v": [
+"Desligar energia 1 minuto.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 198 a 242 V AC.",
+"q": "Se E5 voltar após reset de 1 minuto.",
+"u": false
+},
+{
+"ma": "Carrier",
+"ti": "Ar-condicionado split inverter",
+"mo": "Carrier X-Power Inverter 42LV/38LV",
+"c": "E6",
+"s": "Sensor da evaporadora ou do ambiente interno aberto ou em curto.",
+"k": [
+"Mau contato do sensor.",
+"Sensor aberto ou em curto.",
+"Placa interna."
+],
+"v": [
+"Desligar energia 1 minuto.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 198 a 242 V AC.",
+"q": "Se E6 voltar após reset de 1 minuto.",
+"u": false
+},
+{
+"ma": "Carrier",
+"ti": "Ar-condicionado split inverter",
+"mo": "Carrier X-Power Inverter 42LV/38LV",
+"c": "P1",
+"s": "Proteção contra sobretensão ou tensão muito baixa.",
+"k": [
+"Rede fora da faixa.",
+"Queda ou pico de energia.",
+"Placa externa."
+],
+"v": [
+"Ver disjuntor.",
+"Desligar e esperar rede estabilizar.",
+"Religar uma vez."
+],
+"e": "O eletricista mede a alimentação no quadro: 198 a 242 V AC; fora disso, não religar.",
+"q": "Se voltar com tensão normal no quadro.",
+"u": false
+},
+{
+"ma": "Elgin",
+"ti": "Ar-condicionado split inverter",
+"mo": "Elgin Eco Inverter II/III HJFC/HJQC R-32",
+"c": "E1",
+"s": "Falha no sensor de temperatura do ambiente interno.",
+"k": [
+"Mau contato do sensor.",
+"Sensor defeituoso.",
+"Placa interna."
+],
+"v": [
+"Desligar no disjuntor.",
+"Esperar, religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 220 V, tolerância ±10%.",
+"q": "Se E1 voltar após religar uma vez.",
+"u": false
+},
+{
+"ma": "Elgin",
+"ti": "Ar-condicionado split inverter",
+"mo": "Elgin Eco Inverter II/III HJFC/HJQC R-32",
+"c": "E3",
+"s": "Falha no sensor de temperatura do evaporador.",
+"k": [
+"Mau contato do sensor.",
+"Sensor defeituoso.",
+"Placa interna."
+],
+"v": [
+"Desligar no disjuntor.",
+"Limpar filtro.",
+"Religar uma vez.",
+"Anotar se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 220 V, tolerância ±10%.",
+"q": "Se E3 voltar após religar uma vez.",
+"u": false
+},
+{
+"ma": "Elgin",
+"ti": "Ar-condicionado split inverter",
+"mo": "Elgin Eco Inverter II/III HJFC/HJQC R-32",
+"c": "E4/Fb",
+"s": "Falha no retorno do motor PG da unidade interna.",
+"k": [
+"Obstrução ou sujeira visível.",
+"Motor do ventilador interno.",
+"Placa interna."
+],
+"v": [
+"Desligar.",
+"Limpar filtro.",
+"Ver obstrução visível sem abrir.",
+"Religar uma vez."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 220 V, tolerância ±10%.",
+"q": "Se voltar, fizer ruído ou não ventilar.",
+"u": false
+},
+{
+"ma": "Elgin",
+"ti": "Ar-condicionado split inverter",
+"mo": "Elgin Eco Inverter II/III HJFC/HJQC R-32",
+"c": "E5 (5E)",
+"s": "Falha de comunicação entre unidade interna e externa.",
+"k": [
+"Alimentação instável.",
+"Cabo de interligação.",
+"Placa de uma unidade."
+],
+"v": [
+"Ver disjuntor ligado.",
+"Desligar, esperar, religar uma vez.",
+"Anotar se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 220 V, tolerância ±10%.",
+"q": "Se voltar, ou logo após instalação ou mudança.",
+"u": false
+},
+{
+"ma": "Elgin",
+"ti": "Ar-condicionado split inverter",
+"mo": "Elgin Eco Inverter II/III HJFC/HJQC R-32",
+"c": "P3",
+"s": "Proteção de baixa pressão: vazamento ou pouco fluido refrigerante.",
+"k": [
+"Pouco fluido refrigerante.",
+"Vazamento no circuito.",
+"Obstrução do sistema."
+],
+"v": [
+"Desligar aparelho.",
+"Ventilar ambiente.",
+"Não religar.",
+"Chame um profissional."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 220 V, tolerância ±10%.",
+"q": "Chamar assistência sempre; não usar com P3.",
+"u": false
+},
+{
+"ma": "Philco",
+"ti": "Ar-condicionado split inverter",
+"mo": "Philco PAC9000/12000/18000/24000 IFM9/IQFM9",
+"c": "E8",
+"s": "Unidade externa não conectada.",
+"k": [
+"Condensadora sem alimentação.",
+"Cabo de interligação.",
+"Placa de uma unidade."
+],
+"v": [
+"Ver disjuntor ligado.",
+"Desligar energia 5 minutos.",
+"Religar uma vez.",
+"Anotar se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
+"q": "Se E8 voltar após reset de 5 minutos.",
+"u": false
+},
+{
+"ma": "Philco",
+"ti": "Ar-condicionado split inverter",
+"mo": "Philco PAC9000/12000/18000/24000 IFM9/IQFM9",
+"c": "F6",
+"s": "Unidade interna não recebe sinal da unidade externa.",
+"k": [
+"Alimentação instável.",
+"Cabo de interligação.",
+"Placa de uma unidade."
+],
+"v": [
+"Desligar energia 5 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
+"q": "Se F6 voltar após reset de 5 minutos.",
+"u": false
+},
+{
+"ma": "Philco",
+"ti": "Ar-condicionado split inverter",
+"mo": "Philco PAC9000/12000/18000/24000 IFM9/IQFM9",
+"c": "F1",
+"s": "Falha no sensor de temperatura da unidade interna.",
+"k": [
+"Mau contato do sensor.",
+"Sensor defeituoso.",
+"Placa interna."
+],
+"v": [
+"Desligar energia 5 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
+"q": "Se F1 voltar após reset de 5 minutos.",
+"u": false
+},
+{
+"ma": "Philco",
+"ti": "Ar-condicionado split inverter",
+"mo": "Philco PAC9000/12000/18000/24000 IFM9/IQFM9",
+"c": "F3",
+"s": "Falha no sensor de temperatura do evaporador interno.",
+"k": [
+"Mau contato do sensor.",
+"Sensor defeituoso.",
+"Placa interna."
+],
+"v": [
+"Desligar energia 5 minutos.",
+"Limpar filtro.",
+"Religar uma vez.",
+"Anotar se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
+"q": "Se F3 voltar após reset de 5 minutos.",
+"u": false
+},
+{
+"ma": "Philco",
+"ti": "Ar-condicionado split inverter",
+"mo": "Philco PAC9000/12000/18000/24000 IFM9/IQFM9",
+"c": "P7",
+"s": "Proteção contra sobretensão ou subtensão AC.",
+"k": [
+"Rede fora da faixa.",
+"Queda ou pico de energia.",
+"Placa externa."
+],
+"v": [
+"Ver disjuntor.",
+"Desligar e esperar rede estabilizar.",
+"Religar uma vez."
+],
+"e": "O eletricista mede a alimentação no quadro conforme etiqueta 220 V; fora da faixa, não religar.",
+"q": "Se voltar com tensão normal no quadro.",
+"u": false
+},
+{
+"ma": "Electrolux",
+"ti": "Ar-condicionado split inverter",
+"mo": "Electrolux BI/BE 09/12/18/22 F/R Inverter",
+"c": "E2",
+"s": "Proteção anticongelamento da unidade interna.",
+"k": [
+"Filtro sujo ou fluxo de ar bloqueado.",
+"Evaporadora congelada.",
+"Pouco refrigerante."
+],
+"v": [
+"Desligar e esperar gelo derreter.",
+"Limpar filtro.",
+"Liberar ar.",
+"Religar uma vez."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
+"q": "Se voltar, houver gelo de novo ou não gelar.",
+"u": false
+},
+{
+"ma": "Electrolux",
+"ti": "Ar-condicionado split inverter",
+"mo": "Electrolux BI/BE 09/12/18/22 F/R Inverter",
+"c": "E6",
+"s": "Falha de comunicação entre unidade interna e externa.",
+"k": [
+"Alimentação instável.",
+"Cabo de interligação.",
+"Placa de uma unidade."
+],
+"v": [
+"Ver disjuntor ligado.",
+"Desligar, esperar, religar uma vez.",
+"Anotar se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
+"q": "Se voltar, ou logo após instalação ou mudança.",
+"u": false
+},
+{
+"ma": "Electrolux",
+"ti": "Ar-condicionado split inverter",
+"mo": "Electrolux BI/BE 09/12/18/22 F/R Inverter",
+"c": "F1",
+"s": "Sensor de temperatura ambiente interno aberto ou em curto.",
+"k": [
+"Mau contato do sensor.",
+"Sensor aberto ou em curto.",
+"Placa interna."
+],
+"v": [
+"Desligar no disjuntor.",
+"Esperar, religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
+"q": "Se F1 voltar após religar uma vez.",
+"u": false
+},
+{
+"ma": "Electrolux",
+"ti": "Ar-condicionado split inverter",
+"mo": "Electrolux BI/BE 09/12/18/22 F/R Inverter",
+"c": "F2",
+"s": "Sensor do tubo da unidade interna aberto ou em curto.",
+"k": [
+"Mau contato do sensor.",
+"Sensor aberto ou em curto.",
+"Placa interna."
+],
+"v": [
+"Desligar no disjuntor.",
+"Limpar filtro.",
+"Religar uma vez.",
+"Anotar se voltar."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
+"q": "Se F2 voltar após religar uma vez.",
+"u": false
+},
+{
+"ma": "Electrolux",
+"ti": "Ar-condicionado split inverter",
+"mo": "Electrolux BI/BE 09/12/18/22 F/R Inverter",
+"c": "H6",
+"s": "Falha de detecção do ventilador da unidade interna.",
+"k": [
+"Obstrução ou sujeira visível.",
+"Motor do ventilador interno.",
+"Placa interna."
+],
+"v": [
+"Desligar.",
+"Limpar filtro.",
+"Ver obstrução visível sem abrir.",
+"Religar uma vez."
+],
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
+"q": "Se voltar, fizer ruído ou não ventilar.",
+"u": false
+},
+{
+"ma": "Growatt",
+"ti": "Inversor solar",
+"mo": "Growatt MIN 2500/3000/3600/4200/4600/5000/6000TL-X",
+"c": "Error 300",
+"s": "Tensão da rede CA fora da faixa permitida; inversor não injeta.",
+"k": [
+"Rede alta ou baixa na rua.",
+"Disjuntor CA externo desligado ou frouxo.",
+"Neutro ou terra com problema."
+],
+"v": [
+"Ver se há energia na casa.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar rede normalizar, sem abrir."
+],
+"e": "O eletricista mede no quadro: tensão conforme etiqueta (220/240 V) e 60 Hz; fora da faixa, não religar.",
+"q": "Se repetir com rede normal no quadro, ou várias vezes ao dia.",
+"u": false
+},
+{
+"ma": "Growatt",
+"ti": "Inversor solar",
+"mo": "Growatt MIN 2500/3000/3600/4200/4600/5000/6000TL-X",
+"c": "Error 203",
+"s": "Isolamento baixo entre placas ou string CC e terra (PV ISO low).",
+"k": [
+"Umidade ou conector molhado.",
+"Cabo CC danificado encostando.",
+"Placa ou aterramento com defeito."
+],
+"v": [
+"Não tocar cabos ou conectores.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em isolamento ou string. O eletricista só mede a rede no quadro: etiqueta 220/240 V, 60 Hz.",
+"q": "Chamar assistência sempre; não religar com Error 203.",
+"u": false
+},
+{
+"ma": "Growatt",
+"ti": "Inversor solar",
+"mo": "Growatt MIN 2500/3000/3600/4200/4600/5000/6000TL-X",
+"c": "Error 201",
+"s": "Corrente de fuga residual alta detectada pelo inversor.",
+"k": [
+"Umidade em placas ou conectores.",
+"Isolamento danificado.",
+"Falha interna de medição ou proteção."
+],
+"v": [
+"Não tocar cabos ou conectores.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em fuga ou isolamento. O eletricista só mede a rede no quadro: etiqueta 220/240 V, 60 Hz.",
+"q": "Chamar assistência sempre; não insistir religando.",
+"u": false
+},
+{
+"ma": "Growatt",
+"ti": "Inversor solar",
+"mo": "Growatt MIN 2500/3000/3600/4200/4600/5000/6000TL-X",
+"c": "Error 408",
+"s": "Temperatura interna do inversor acima do limite (sobretemperatura).",
+"k": [
+"Sol direto ou ambiente quente.",
+"Ventilação bloqueada, poeira nas aletas.",
+"Falha interna ou sensor."
+],
+"v": [
+"Não tocar carcaça quente.",
+"Tirar objeto que bloqueia ventilação externa.",
+"Esperar esfriar e anotar se voltar."
+],
+"e": "O eletricista confere só ventilação externa e rede no quadro: etiqueta 220/240 V, 60 Hz. Interno: só assistência técnica.",
+"q": "Se voltar com ambiente abaixo de 60 °C e ventilação livre.",
+"u": false
+},
+{
+"ma": "Growatt",
+"ti": "Inversor solar",
+"mo": "Growatt MIN 2500/3000/3600/4200/4600/5000/6000TL-X",
+"c": "Warning 401",
+"s": "Comunicação anormal entre inversor e medidor (meter); geração pode continuar sem medição correta.",
+"k": [
+"Medidor desligado.",
+"Cabo de comunicação externo solto.",
+"Configuração ou medidor incompatível."
+],
+"v": [
+"Ver se medidor externo está ligado.",
+"Conferir conector externo sem abrir.",
+"Anotar horário e avisar instalador."
+],
+"e": "O eletricista confere só alimentação do medidor externo e rede no quadro: etiqueta 220/240 V. Comunicação interna: só assistência técnica.",
+"q": "Se persistir, ou se limite de exportação for obrigatório.",
+"u": true
+},
+{
+"ma": "Deye",
+"ti": "Inversor solar",
+"mo": "Deye SUN-1.5K-G, SUN-2K-G e SUN-3K-G",
+"c": "F35",
+"s": "Inversor não enxerga rede CA (sem rede ou utilidade).",
+"k": [
+"Falta de energia da concessionária.",
+"Disjuntor CA externo desligado.",
+"Conector CA externo ou conexão com problema."
+],
+"v": [
+"Ver se há energia na casa.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar rede voltar, sem abrir."
+],
+"e": "O eletricista mede no quadro: 220/230 V conforme etiqueta, 60 Hz; sem tensão, aguarde a distribuidora.",
+"q": "Se houver rede normal no quadro e F35 continuar.",
+"u": false
+},
+{
+"ma": "Deye",
+"ti": "Inversor solar",
+"mo": "Deye SUN-1.5K-G, SUN-2K-G e SUN-3K-G",
+"c": "F24",
+"s": "Impedância de isolamento CC baixa: falha de isolamento do lado das placas.",
+"k": [
+"Umidade ou conector molhado.",
+"Cabo CC danificado ou curto para terra.",
+"Placa ou aterramento com defeito."
+],
+"v": [
+"Não tocar cabos ou conectores.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em isolamento ou string. O eletricista só mede a rede no quadro: 220/230 V, 60 Hz.",
+"q": "Chamar assistência sempre; não religar com F24.",
+"u": false
+},
+{
+"ma": "Deye",
+"ti": "Inversor solar",
+"mo": "Deye SUN-1.5K-G, SUN-2K-G e SUN-3K-G",
+"c": "F16",
+"s": "Fuga de corrente CA alta no GFCI/RCD: média acima de 300 mA.",
+"k": [
+"Umidade ou isolamento danificado.",
+"Fuga real para terra.",
+"Sensor ou circuito interno de fuga."
+],
+"v": [
+"Não tocar cabos ou conectores.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em fuga ou isolamento. O eletricista só mede a rede no quadro: 220/230 V, 60 Hz.",
+"q": "Chamar assistência sempre; não insistir religando.",
+"u": false
+},
+{
+"ma": "Deye",
+"ti": "Inversor solar",
+"mo": "Deye SUN-1.5K-G, SUN-2K-G e SUN-3K-G",
+"c": "F64",
+"s": "Dissipador dos IGBT quente demais: temperatura alta no estágio de potência.",
+"k": [
+"Sol direto ou ambiente quente.",
+"Ventilação bloqueada, poeira no dissipador.",
+"Sensor, firmware ou falha interna."
+],
+"v": [
+"Não tocar carcaça quente.",
+"Tirar objeto que bloqueia ventilação externa.",
+"Esperar esfriar e anotar se voltar."
+],
+"e": "O eletricista confere só ventilação externa e rede no quadro: 220/230 V, 60 Hz. Interno: só assistência técnica.",
+"q": "Se voltar com ventilação livre e ambiente não quente.",
+"u": false
+},
+{
+"ma": "Deye",
+"ti": "Inversor solar",
+"mo": "Deye SUN-1.5K-G, SUN-2K-G e SUN-3K-G",
+"c": "F55",
+"s": "Tensão do barramento CC alta demais, ligada à tensão das placas ou string.",
+"k": [
+"Placas demais em série na string.",
+"Manhã fria elevando tensão.",
+"Medição ou circuito interno."
+],
+"v": [
+"Não mexer na string.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em string ou MPPT. Máximo do modelo 550 V CC no manual, sem medir string energizada.",
+"q": "Chamar assistência sempre; não religar com F55.",
+"u": false
+},
+{
+"ma": "WEG",
+"ti": "Inversor solar",
+"mo": "WEG SIW200G M030/M050/M060 W0",
+"c": "Grid Lost Fault",
+"s": "Rede CA perdida: inversor sem rede para injetar.",
+"k": [
+"Falta de energia da concessionária.",
+"Disjuntor CA externo desligado.",
+"Conexão CA externa com problema."
+],
+"v": [
+"Ver se há energia na casa.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar rede voltar, sem abrir."
+],
+"e": "O eletricista mede no quadro: 220/230/240 V conforme etiqueta, 60 Hz; sem tensão, aguarde a distribuidora.",
+"q": "Se houver rede normal no quadro e alarme continuar.",
+"u": false
+},
+{
+"ma": "WEG",
+"ti": "Inversor solar",
+"mo": "WEG SIW200G M030/M050/M060 W0",
+"c": "Isolation Fault",
+"s": "Isolamento baixo entre cabos CC das placas e terra; manual pede impedância maior que 1 MΩ.",
+"k": [
+"Umidade ou conector molhado.",
+"Cabo CC danificado encostando.",
+"Placa ou aterramento com defeito."
+],
+"v": [
+"Não tocar cabos ou conectores.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em isolamento ou string (esperado >1 MΩ). O eletricista só mede a rede no quadro conforme etiqueta.",
+"q": "Chamar assistência sempre; não religar com Isolation Fault.",
+"u": false
+},
+{
+"ma": "WEG",
+"ti": "Inversor solar",
+"mo": "WEG SIW200G M030/M050/M060 W0",
+"c": "Ground Fault",
+"s": "Falha de terra: tensão neutro-PE anormal ou circuito CA com problema de aterramento.",
+"k": [
+"Neutro ou terra trocado ou solto no quadro.",
+"Aterramento deficiente.",
+"Fuga real para terra."
+],
+"v": [
+"Não abrir inversor nem quadro sem eletricista.",
+"Desligar disjuntor CA externo se der para fazer com segurança.",
+"Anotar código e chamar."
+],
+"e": "O eletricista mede no quadro tensão fase-neutro conforme etiqueta e neutro-PE próximo de 0 V. Fuga: só assistência técnica.",
+"q": "Chamar assistência se persistir ou neutro-PE estiver alto.",
+"u": false
+},
+{
+"ma": "WEG",
+"ti": "Inversor solar",
+"mo": "WEG SIW200G M030/M050/M060 W0",
+"c": "Over Temp",
+"s": "Temperatura do inversor acima do limite; manual manda conferir temperatura ambiente.",
+"k": [
+"Sol direto ou ambiente quente.",
+"Ventilação bloqueada, poeira nas aletas.",
+"Falha interna ou sensor."
+],
+"v": [
+"Não tocar carcaça quente.",
+"Tirar objeto que bloqueia ventilação externa.",
+"Esperar esfriar e anotar se voltar."
+],
+"e": "O eletricista confere só ventilação externa e rede no quadro conforme etiqueta. Interno: só assistência técnica.",
+"q": "Se voltar com ventilação livre e ambiente dentro do limite.",
+"u": false
+},
+{
+"ma": "WEG",
+"ti": "Inversor solar",
+"mo": "WEG SIW200G M030/M050/M060 W0",
+"c": "PV OVP",
+"s": "Sobretensão das placas: tensão de circuito aberto da string alta demais.",
+"k": [
+"Placas demais em série na string.",
+"Manhã fria elevando tensão.",
+"Medição ou circuito interno."
+],
+"v": [
+"Não mexer na string.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em string ou MPPT. Manual cita conferir se passa de 550 Vcc, sem medir string energizada.",
+"q": "Chamar assistência sempre; não religar com PV OVP.",
+"u": false
+},
+{
+"ma": "Fronius",
+"ti": "Inversor solar",
+"mo": "Fronius Primo 3.0-1 a 8.2-1",
+"c": "102",
+"s": "Tensão CA da rede muito alta; inversor pausa e retoma quando rede normalizar.",
+"k": [
+"Rede alta na rua, comum com muita geração.",
+"Cabo CA longo ou fino elevando tensão.",
+"Conexão externa frouxa."
+],
+"v": [
+"Anotar código e horário.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar, sem abrir nem mexer em cabos."
+],
+"e": "O eletricista mede no quadro: nominal 220/230/240 V conforme etiqueta, 60 Hz; alta repetida: avise a distribuidora ou o instalador.",
+"q": "Se repetir com frequência ou ficar permanente.",
+"u": false
+},
+{
+"ma": "Fronius",
+"ti": "Inversor solar",
+"mo": "Fronius Primo 3.0-1 a 8.2-1",
+"c": "112",
+"s": "Erro na unidade de monitoramento de corrente residual (fuga/DR interno).",
+"k": [
+"Fuga real para terra.",
+"Umidade ou isolamento danificado.",
+"Sensor interno de corrente residual."
+],
+"v": [
+"Não tocar cabos ou conectores.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em fuga ou isolamento. O eletricista só mede a rede no quadro conforme etiqueta 220/230/240 V.",
+"q": "Chamar assistência sempre se persistir; não insistir religando.",
+"u": false
+},
+{
+"ma": "Fronius",
+"ti": "Inversor solar",
+"mo": "Fronius Primo 3.0-1 a 8.2-1",
+"c": "303",
+"s": "Temperatura excessiva na parte de potência; pausa momentânea até esfriar.",
+"k": [
+"Sol direto ou ambiente quente.",
+"Entradas de ar/dissipador com poeira.",
+"Ventilação interna com defeito."
+],
+"v": [
+"Não tocar carcaça quente.",
+"Tirar objeto que bloqueia ventilação externa.",
+"Esperar esfriar e anotar se voltar."
+],
+"e": "O eletricista confere só ventilação externa e rede no quadro conforme etiqueta; ambiente permitido até 55 °C no manual.",
+"q": "Se ficar permanente ou voltar com ventilação livre.",
+"u": false
+},
+{
+"ma": "Fronius",
+"ti": "Inversor solar",
+"mo": "Fronius Primo 3.0-1 a 8.2-1",
+"c": "401",
+"s": "Sem comunicação com módulo ou estágio de potência interno; inversor tenta reconectar sozinho.",
+"k": [
+"Falha temporária interna.",
+"Placa de potência ou controle.",
+"Firmware ou conexão interna."
+],
+"v": [
+"Anotar código e horário.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar tentativa automática, sem abrir."
+],
+"e": "Só a assistência técnica mexe na parte interna ou comunicação. O eletricista só mede a rede no quadro conforme etiqueta 220/230/240 V, 60 Hz.",
+"q": "Se ficar permanente no display.",
+"u": false
+},
+{
+"ma": "Fronius",
+"ti": "Inversor solar",
+"mo": "Fronius Primo 3.0-1 a 8.2-1",
+"c": "447",
+"s": "Erro de isolamento do lado CC/placas; manual prevê alerta ou desligamento com Riso abaixo de 1 MΩ.",
+"k": [
+"Umidade ou conector molhado.",
+"Cabo CC danificado encostando.",
+"Placa ou aterramento com defeito."
+],
+"v": [
+"Não tocar cabos ou conectores.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em isolamento ou string (limite 1 MΩ). O eletricista só mede a rede no quadro conforme etiqueta.",
+"q": "Chamar assistência sempre se persistir; não religar com 447.",
+"u": false
+},
+{
+"ma": "Consul",
+"ti": "Ar-condicionado split inverter",
+"mo": "Consul Bem Estar Inverter CBF/CBJ/CBG/CBM 09/12/18/22CB",
+"c": "E4",
+"s": "Ventilador interno abaixo de 200 rpm; E4 aparece no painel.",
+"k": [
+"Objeto travando turbina.",
+"Conector ou motor interno.",
+"Placa da evaporadora."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Limpar filtro.",
+"Ver obstrução visível sem abrir.",
+"Religar uma vez."
+],
+"e": "Só a assistência técnica mexe em motor ou placa. O eletricista só mede a alimentação no quadro: 220 V AC.",
+"q": "Se E4 voltar, fizer ruído ou turbina não girar.",
+"u": false
+},
+{
+"ma": "Consul",
+"ti": "Ar-condicionado split inverter",
+"mo": "Consul Bem Estar Inverter CBF/CBJ/CBG/CBM 09/12/18/22CB",
+"c": "5",
+"s": "Proteção IPM acionada, ligada a ventilação insuficiente da condensadora.",
+"k": [
+"Condensadora sem distância ou obstruída.",
+"Condensador sujo.",
+"Ventilador externo travado.",
+"Placa externa."
+],
+"v": [
+"Desligar.",
+"Retirar obstrução externa visível.",
+"Reset 5 minutos uma vez.",
+"Anotar se voltar."
+],
+"e": "Só a assistência técnica mexe em IPM ou placa. O eletricista só mede a alimentação no quadro: 220 V AC.",
+"q": "Se código 5 voltar após liberar ventilação e reset.",
+"u": false
+},
+{
+"ma": "Consul",
+"ti": "Ar-condicionado split inverter",
+"mo": "Consul Bem Estar Inverter CBF/CBJ/CBG/CBM 09/12/18/22CB",
+"c": "6",
+"s": "Proteção: tensão AC de entrada fora da especificação, baixa ou alta.",
+"k": [
+"Rede baixa ou alta.",
+"Cabo de alimentação defeituoso.",
+"Cabo entre unidades defeituoso."
+],
+"v": [
+"Desligar no disjuntor.",
+"Ver se outros aparelhos falham.",
+"Não religar repetido.",
+"Anotar horário."
+],
+"e": "O eletricista mede a tensão no quadro e queda sob carga; alvo 220 V AC da etiqueta. Placa: só assistência técnica.",
+"q": "Se tensão estiver normal e código 6 voltar.",
+"u": false
+},
+{
+"ma": "Consul",
+"ti": "Ar-condicionado split inverter",
+"mo": "Consul Bem Estar Inverter CBF/CBJ/CBG/CBM 09/12/18/22CB",
+"c": "7",
+"s": "Falha de comunicação entre unidade interna e externa.",
+"k": [
+"Fios invertidos ou soltos entre unidades.",
+"Cabo rompido.",
+"Placa interna ou externa."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Ver se condensadora liga, sem abrir."
+],
+"e": "O eletricista mede a alimentação no quadro: 220 V AC. Sinal entre placas: só assistência técnica. Não energize a placa.",
+"q": "Se código 7 voltar após reset de 5 minutos.",
+"u": false
+},
+{
+"ma": "Fujitsu",
+"ti": "Ar-condicionado split inverter",
+"mo": "Fujitsu ASYG07KPCE/ASYG09KPCE/ASYG12KPCE",
+"c": "11",
+"s": "Erro de comunicação serial entre unidades; LEDs piscam 1 e 1 vez.",
+"k": [
+"Cabo de interligação solto ou rompido.",
+"Alimentação instável.",
+"Placa de uma unidade."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Anotar piscadas ou código se voltar."
+],
+"e": "O eletricista mede a alimentação no quadro conforme etiqueta 230 V, faixa 198-264 V. Comunicação: só assistência técnica.",
+"q": "Se 11 voltar após reset, ou após instalação ou mudança.",
+"u": false
+},
+{
+"ma": "Fujitsu",
+"ti": "Ar-condicionado split inverter",
+"mo": "Fujitsu ASYG07KPCE/ASYG09KPCE/ASYG12KPCE",
+"c": "41",
+"s": "Erro do sensor de temperatura ambiente da evaporadora; LEDs piscam 4 e 1 vez.",
+"k": [
+"Sensor aberto ou em curto.",
+"Mau contato do sensor.",
+"Placa da evaporadora."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
+"q": "Se 41 voltar após reset de 5 minutos.",
+"u": false
+},
+{
+"ma": "Fujitsu",
+"ti": "Ar-condicionado split inverter",
+"mo": "Fujitsu ASYG07KPCE/ASYG09KPCE/ASYG12KPCE",
+"c": "51",
+"s": "Erro do motor do ventilador da evaporadora; LEDs piscam 5 e 1 vez.",
+"k": [
+"Turbina travada por sujeira ou objeto.",
+"Motor ou conector.",
+"Placa que alimenta motor."
+],
+"v": [
+"Desligar.",
+"Limpar filtro.",
+"Ver obstrução visível sem abrir.",
+"Reset uma vez."
+],
+"e": "Só a assistência técnica mexe em motor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
+"q": "Se 51 voltar, fizer ruído ou turbina não girar.",
+"u": false
+},
+{
+"ma": "Fujitsu",
+"ti": "Ar-condicionado split inverter",
+"mo": "Fujitsu ASYG07KPCE/ASYG09KPCE/ASYG12KPCE",
+"c": "63",
+"s": "Erro do inversor da condensadora; LEDs piscam 6 e 3 vezes.",
+"k": [
+"Placa inversora.",
+"Alimentação fora da faixa.",
+"Compressor ou ventilação da condensadora."
+],
+"v": [
+"Desligar disjuntor.",
+"Liberar obstrução externa visível.",
+"Religar uma vez só."
+],
+"e": "Só a assistência técnica mexe em inversor ou placa. O eletricista só mede a rede no quadro: faixa 198-264 V do manual.",
+"q": "Se 63 voltar após reset, chamar assistência Fujitsu.",
+"u": false
+},
+{
+"ma": "Daikin",
+"ti": "Ar-condicionado split inverter",
+"mo": "Daikin split inverter classes 09/12/18/24",
+"c": "U4",
+"s": "Erro do sinal de transmissão entre unidade interna e externa.",
+"k": [
+"Tensão fora da especificação.",
+"Erro ou rompimento fiação fio nº3.",
+"Placa interna ou externa."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "O eletricista mede a alimentação no quadro conforme etiqueta. Sinal ou placas: só assistência técnica. Não energize a placa.",
+"q": "Se U4 voltar após reset, ou logo após instalação.",
+"u": false
+},
+{
+"ma": "Daikin",
+"ti": "Ar-condicionado split inverter",
+"mo": "Daikin split inverter classes 09/12/18/24",
+"c": "A6",
+"s": "Anormalidade do motor do ventilador interno CC ou relacionada.",
+"k": [
+"Queda de tensão.",
+"Motor enrolamento rompido ou curto.",
+"Capacitor ou placa interna."
+],
+"v": [
+"Desligar.",
+"Limpar filtro.",
+"Ver obstrução visível sem abrir.",
+"Reset uma vez."
+],
+"e": "Só a assistência técnica mexe em motor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
+"q": "Se A6 voltar, fizer ruído ou turbina não girar.",
+"u": false
+},
+{
+"ma": "Daikin",
+"ti": "Ar-condicionado split inverter",
+"mo": "Daikin split inverter classes 09/12/18/24",
+"c": "C9",
+"s": "Anormalidade do termistor de temperatura ambiente ou relacionada.",
+"k": [
+"Conector desconectado.",
+"Termistor defeituoso.",
+"Placa da unidade interna."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em termistor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
+"q": "Se C9 voltar após reset de 5 minutos.",
+"u": false
+},
+{
+"ma": "Daikin",
+"ti": "Ar-condicionado split inverter",
+"mo": "Daikin split inverter classes 09/12/18/24",
+"c": "E6",
+"s": "Bloqueio do compressor; só exibido quando sistema desliga.",
+"k": [
+"Compressor travado.",
+"Alimentação baixa.",
+"Placa externa ou compressor com defeito."
+],
+"v": [
+"Não religar repetido.",
+"Desligar disjuntor.",
+"Anotar código e horário.",
+"Liberar ventilação externa."
+],
+"e": "Só a assistência técnica mexe em compressor, placa ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta.",
+"q": "Chamar assistência Daikin se E6 aparecer; não insistir.",
+"u": false
+},
+{
+"ma": "TCL",
+"ti": "Ar-condicionado split inverter",
+"mo": "TCL TAC-10CSD/TAC-13CSD/TAC-18CSD/TAC-25CSD",
+"c": "E1",
+"s": "Falha do sensor de temperatura interna (ambiente).",
+"k": [
+"Sensor aberto ou em curto.",
+"Mau contato.",
+"Placa da evaporadora."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
+"q": "Se E1 voltar após reset de 5 minutos.",
+"u": false
+},
+{
+"ma": "TCL",
+"ti": "Ar-condicionado split inverter",
+"mo": "TCL TAC-10CSD/TAC-13CSD/TAC-18CSD/TAC-25CSD",
+"c": "E2",
+"s": "Falha do sensor de temperatura do tubo ou serpentina interna.",
+"k": [
+"Sensor aberto ou em curto.",
+"Sensor solto da serpentina.",
+"Placa da evaporadora."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Limpar filtro.",
+"Religar uma vez."
+],
+"e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
+"q": "Se E2 voltar após reset e filtro limpo.",
+"u": false
+},
+{
+"ma": "TCL",
+"ti": "Ar-condicionado split inverter",
+"mo": "TCL TAC-10CSD/TAC-13CSD/TAC-18CSD/TAC-25CSD",
+"c": "E5",
+"s": "Mau funcionamento do motor do ventilador da unidade interna.",
+"k": [
+"Turbina travada.",
+"Motor ou conector.",
+"Placa que alimenta motor."
+],
+"v": [
+"Desligar.",
+"Limpar filtro.",
+"Ver obstrução visível sem abrir.",
+"Reset uma vez."
+],
+"e": "Só a assistência técnica mexe em motor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
+"q": "Se E5 voltar, fizer ruído ou turbina não girar.",
+"u": false
+},
+{
+"ma": "TCL",
+"ti": "Ar-condicionado split inverter",
+"mo": "TCL TAC-10CSD/TAC-13CSD/TAC-18CSD/TAC-25CSD",
+"c": "E4",
+"s": "Vazamento ou falha do sistema de refrigeração.",
+"k": [
+"Falta de refrigerante.",
+"Sensor ou proteção do sistema.",
+"Compressor ou placa externa."
+],
+"v": [
+"Desligar aparelho.",
+"Não abrir tubulação ou gás.",
+"Anotar código.",
+"Não religar repetido."
+],
+"e": "Só a assistência técnica mexe em gás, compressor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
+"q": "Chamar assistência TCL se E4 aparecer.",
+"u": false
+},
+{
+"ma": "Agratto",
+"ti": "Ar-condicionado split inverter",
+"mo": "Agratto Eco Inverter EICS/EICST 9/12/18/24/30FR4",
+"c": "E0",
+"s": "Falha na comunicação entre unidade interna e externa (interna e externa).",
+"k": [
+"Cabo interligação solto ou invertido.",
+"Alimentação instável.",
+"Placa interna ou externa."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Ver se condensadora liga, sem abrir."
+],
+"e": "O eletricista mede a alimentação no quadro: 220 V AC. Comunicação ou placas: só assistência técnica.",
+"q": "Se E0 voltar após reset de 5 minutos.",
+"u": false
+},
+{
+"ma": "Agratto",
+"ti": "Ar-condicionado split inverter",
+"mo": "Agratto Eco Inverter EICS/EICST 9/12/18/24/30FR4",
+"c": "E1",
+"s": "Falha no sensor de temperatura ambiente da unidade interna.",
+"k": [
+"Sensor aberto ou em curto.",
+"Mau contato.",
+"Placa da evaporadora."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro: 220 V AC.",
+"q": "Se E1 voltar após reset de 5 minutos.",
+"u": false
+},
+{
+"ma": "Agratto",
+"ti": "Ar-condicionado split inverter",
+"mo": "Agratto Eco Inverter EICS/EICST 9/12/18/24/30FR4",
+"c": "E6",
+"s": "Motor ventilador da unidade interna com funcionamento anormal.",
+"k": [
+"Turbina travada.",
+"Motor ou conector.",
+"Placa que alimenta motor."
+],
+"v": [
+"Desligar.",
+"Limpar filtro.",
+"Ver obstrução visível sem abrir.",
+"Reset uma vez."
+],
+"e": "Só a assistência técnica mexe em motor ou placa. O eletricista só mede a alimentação no quadro: 220 V AC.",
+"q": "Se E6 voltar, fizer ruído ou turbina não girar.",
+"u": false
+},
+{
+"ma": "Agratto",
+"ti": "Ar-condicionado split inverter",
+"mo": "Agratto Eco Inverter EICS/EICST 9/12/18/24/30FR4",
+"c": "P1",
+"s": "Proteção contra sobretensão ou subtensão da alimentação.",
+"k": [
+"Rede alta ou baixa.",
+"Circuito com queda sob carga.",
+"Placa externa detectando tensão errada."
+],
+"v": [
+"Desligar no disjuntor.",
+"Ver se outros aparelhos falham.",
+"Não religar repetido."
+],
+"e": "O eletricista mede a tensão no quadro e sob carga; alvo 220 V AC. Placa: só assistência técnica.",
+"q": "Se tensão estiver normal e P1 voltar.",
+"u": false
+},
+{
+"ma": "Intelbras",
+"ti": "Inversor solar",
+"mo": "Intelbras EGT 1600/2000/3000 LITE",
+"c": "Sem conexão CA",
+"s": "Nenhuma rede elétrica conectada ou falha de energia da rede; inversor não injeta.",
+"k": [
+"Falta de energia da concessionária.",
+"Disjuntor CA externo desligado.",
+"Fiação CA externa com problema."
+],
+"v": [
+"Ver se há energia na casa.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar rede voltar, sem abrir."
+],
+"e": "O eletricista mede no quadro: 220/240 V CA conforme etiqueta, 60 Hz; sem tensão, aguarde a distribuidora.",
+"q": "Se houver rede normal no quadro e a mensagem continuar.",
+"u": false
+},
+{
+"ma": "Intelbras",
+"ti": "Inversor solar",
+"mo": "Intelbras EGT 1600/2000/3000 LITE",
+"c": "Prob. Tensão CA",
+"s": "Tensão da rede elétrica fora da faixa tolerável de operação do inversor.",
+"k": [
+"Rede alta ou baixa na rua.",
+"Circuito CA com queda sob carga.",
+"Conexão externa frouxa."
+],
+"v": [
+"Anotar mensagem e horário.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar, sem abrir nem mexer em cabos."
+],
+"e": "O eletricista mede no quadro: 220/240 V CA conforme etiqueta, 60 Hz; fora da faixa, avise a distribuidora ou o instalador.",
+"q": "Se repetir com tensão normal no quadro, ou várias vezes ao dia.",
+"u": false
+},
+{
+"ma": "Intelbras",
+"ti": "Inversor solar",
+"mo": "Intelbras EGT 1600/2000/3000 LITE",
+"c": "Isol. FV baixa",
+"s": "Problema de isolamento do lado das placas ou string CC em relação à terra.",
+"k": [
+"Umidade ou conector molhado.",
+"Cabo CC danificado encostando.",
+"Placa, aterramento ou disjuntor CC molhado."
+],
+"v": [
+"Não tocar cabos ou conectores.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em isolamento ou string. O eletricista só mede a rede no quadro: 220/240 V, 60 Hz.",
+"q": "Chamar assistência sempre; não religar com Isol. FV baixa.",
+"u": false
+},
+{
+"ma": "Intelbras",
+"ti": "Inversor solar",
+"mo": "Intelbras EGT 1600/2000/3000 LITE",
+"c": "Tensão FV alta",
+"s": "Tensão de entrada CC das placas acima do valor máximo permitido do inversor.",
+"k": [
+"Placas demais em série na string.",
+"Manhã fria elevando tensão.",
+"Medição ou circuito interno."
+],
+"v": [
+"Não mexer na string.",
+"Desligar chave CC externa se der para fazer com segurança, como manda o manual.",
+"Chame um profissional."
+],
+"e": "Só profissional habilitado mexe em string ou MPPT. Máximo 450 V CC (1600/2000) ou 550 V CC (3000), sem medir string energizada.",
+"q": "Chamar assistência sempre; não religar com Tensão FV alta.",
+"u": false
+},
+{
+"ma": "Sungrow",
+"ti": "Inversor solar",
+"mo": "Sungrow SG3.0/3.3/4.0/4.6/5.0/6.0RS-L",
+"c": "10",
+"s": "Falta de energia da rede (Grid Power Outage); inversor não injeta.",
+"k": [
+"Falta de energia da concessionária.",
+"Disjuntor CA externo desligado.",
+"Cabo CA externo solto ou no terminal errado."
+],
+"v": [
+"Ver se há energia na casa.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar rede voltar, sem abrir."
+],
+"e": "O eletricista mede no quadro tensão e frequência conforme etiqueta; sem tensão, aguarde a distribuidora.",
+"q": "Se houver rede normal no quadro e o código 10 continuar.",
+"u": false
+},
+{
+"ma": "Sungrow",
+"ti": "Inversor solar",
+"mo": "Sungrow SG3.0/3.3/4.0/4.6/5.0/6.0RS-L",
+"c": "12",
+"s": "Corrente de fuga excessiva detectada (Excess Leakage Current).",
+"k": [
+"Umidade em placas ou conectores.",
+"Isolamento de cabo CA e CC danificado.",
+"Fuga real para terra."
+],
+"v": [
+"Não tocar cabos ou conectores.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em fuga ou isolamento. O eletricista só mede a rede no quadro conforme etiqueta.",
+"q": "Chamar assistência sempre se persistir; não insistir religando.",
+"u": false
+},
+{
+"ma": "Sungrow",
+"ti": "Inversor solar",
+"mo": "Sungrow SG3.0/3.3/4.0/4.6/5.0/6.0RS-L",
+"c": "37",
+"s": "Temperatura ambiente excessivamente alta no local do inversor.",
+"k": [
+"Sol direto ou ambiente quente.",
+"Ventilação bloqueada, poeira.",
+"Ventilador interno ou sensor com defeito."
+],
+"v": [
+"Não tocar carcaça quente.",
+"Tirar objeto que bloqueia ventilação externa.",
+"Esperar esfriar e anotar se voltar."
+],
+"e": "O eletricista confere só ventilação externa e rede no quadro conforme etiqueta. Interno: só assistência técnica.",
+"q": "Se voltar com ventilação livre e ambiente não quente.",
+"u": false
+},
+{
+"ma": "Sungrow",
+"ti": "Inversor solar",
+"mo": "Sungrow SG3.0/3.3/4.0/4.6/5.0/6.0RS-L",
+"c": "39",
+"s": "Resistência de isolamento do sistema baixa (Low System Insulation Resistance).",
+"k": [
+"Umidade ou conector molhado.",
+"Cabo CC danificado ou curto para terra.",
+"Placa ou aterramento com defeito."
+],
+"v": [
+"Não tocar cabos ou conectores.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em isolamento ou string. O eletricista só mede a rede no quadro conforme etiqueta.",
+"q": "Chamar assistência sempre; não religar com código 39.",
+"u": false
+},
+{
+"ma": "Solis",
+"ti": "Inversor solar",
+"mo": "Solis S6-GR1P2.5/3/3.6/4/4.6/5/6K-S",
+"c": "1010 (Grid Over Voltage)",
+"s": "Tensão da rede CA acima do limite; DATA 0001 a 0005 indica o nível atingido.",
+"k": [
+"Rede alta na rua, comum com muita geração.",
+"Cabo CA longo ou fino elevando tensão.",
+"Conexão externa frouxa."
+],
+"v": [
+"Anotar código, DATA e horário.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar, sem abrir nem mexer em cabos."
+],
+"e": "O eletricista mede no quadro: 220/230 V conforme etiqueta; alta repetida: avise a distribuidora ou o instalador.",
+"q": "Se repetir com frequência, ficar permanente ou tensão normal no quadro.",
+"u": false
+},
+{
+"ma": "Solis",
+"ti": "Inversor solar",
+"mo": "Solis S6-GR1P2.5/3/3.6/4/4.6/5/6K-S",
+"c": "1015 (NO-Grid)",
+"s": "Sem tensão de rede no inversor; ele não enxerga a rede CA.",
+"k": [
+"Falta de energia da concessionária.",
+"Disjuntor CA externo desligado.",
+"Conexão CA externa com problema."
+],
+"v": [
+"Ver se há energia na casa.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar rede voltar, sem abrir."
+],
+"e": "O eletricista mede no quadro: 220/230 V conforme etiqueta; sem tensão, aguarde a distribuidora.",
+"q": "Se houver rede normal no quadro e NO-Grid continuar.",
+"u": false
+},
+{
+"ma": "Solis",
+"ti": "Inversor solar",
+"mo": "Solis S6-GR1P2.5/3/3.6/4/4.6/5/6K-S",
+"c": "1020 (OV-DC)",
+"s": "Sobretensão CC: tensão de circuito aberto das placas acima do máximo do inversor.",
+"k": [
+"Placas demais em série na string.",
+"Manhã fria elevando tensão.",
+"Medição ou circuito interno."
+],
+"v": [
+"Não mexer na string.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em string ou MPPT. Máximo do modelo 550 V CC no manual, sem medir string energizada.",
+"q": "Chamar assistência sempre; não religar com OV-DC.",
+"u": false
+},
+{
+"ma": "Solis",
+"ti": "Inversor solar",
+"mo": "Solis S6-GR1P2.5/3/3.6/4/4.6/5/6K-S",
+"c": "1033 (PV Isolation Protection)",
+"s": "Proteção de isolamento das placas atuou; possível falha de isolamento ou terra no lado CC.",
+"k": [
+"Umidade ou conector molhado.",
+"Cabo CC danificado encostando.",
+"Placa ou aterramento com defeito."
+],
+"v": [
+"Não tocar cabos ou conectores.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em isolamento ou string. O eletricista só mede a rede no quadro: 220/230 V conforme etiqueta.",
+"q": "Chamar assistência sempre; não religar com código 1033.",
+"u": false
+},
+{
+"ma": "Huawei",
+"ti": "Inversor solar",
+"mo": "Huawei SUN2000-3/4/5/6/8/10KTL-M0",
+"c": "2032",
+"s": "Perda de rede: rede interrompida, cabo CA desconectado ou disjuntor CA desligado.",
+"k": [
+"Falta de energia da concessionária.",
+"Disjuntor CA externo desligado.",
+"Conexão CA externa com problema."
+],
+"v": [
+"Ver se há energia na casa.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar rede voltar, sem abrir."
+],
+"e": "O eletricista mede no quadro tensão CA conforme etiqueta; sem tensão, aguarde a distribuidora.",
+"q": "Se houver rede normal no quadro e 2032 continuar.",
+"u": false
+},
+{
+"ma": "Huawei",
+"ti": "Inversor solar",
+"mo": "Huawei SUN2000-3/4/5/6/8/10KTL-M0",
+"c": "2034",
+"s": "Sobretensão da rede: tensão CA acima do limite superior do inversor.",
+"k": [
+"Rede alta na rua, comum com muita geração.",
+"Cabo CA longo ou fino elevando tensão.",
+"Conexão externa frouxa."
+],
+"v": [
+"Anotar código e horário.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar, sem abrir nem mexer em cabos."
+],
+"e": "O eletricista mede no quadro tensão CA conforme etiqueta; alta repetida: avise a distribuidora ou o instalador.",
+"q": "Se repetir com frequência ou ficar permanente.",
+"u": false
+},
+{
+"ma": "Huawei",
+"ti": "Inversor solar",
+"mo": "Huawei SUN2000-3/4/5/6/8/10KTL-M0",
+"c": "2062",
+"s": "Baixa resistência de isolamento: placas em curto para terra ou isolamento fraco com umidade.",
+"k": [
+"Umidade ou conector molhado.",
+"Cabo CC danificado encostando.",
+"Placa ou aterramento com defeito."
+],
+"v": [
+"Não tocar cabos ou conectores.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"A placa de sol gera energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em isolamento ou string. O eletricista só mede a rede no quadro conforme etiqueta.",
+"q": "Chamar assistência sempre; não religar com 2062.",
+"u": false
+},
+{
+"ma": "Huawei",
+"ti": "Inversor solar",
+"mo": "Huawei SUN2000-3/4/5/6/8/10KTL-M0",
+"c": "2064",
+"s": "Falha de dispositivo: falha irrecuperável em circuito interno do inversor.",
+"k": [
+"Falha interna de placa ou circuito.",
+"Surto ou dano interno.",
+"Firmware ou comunicação interna."
+],
+"v": [
+"Anotar código e horário.",
+"Desligar os disjuntores externos, esperar 5 minutos, religar uma vez.",
+"Sem abrir."
+],
+"e": "Só a assistência técnica mexe na parte interna. O eletricista só mede a rede no quadro conforme etiqueta.",
+"q": "Se 2064 voltar após religar uma vez, chamar assistência ou instalador.",
+"u": false
+},
+{
+"ma": "Hoymiles",
+"ti": "Microinversor solar",
+"mo": "Hoymiles HM-1200 e HM-1500",
+"c": "121",
+"s": "Proteção por sobretemperatura do microinversor.",
+"k": [
+"Sol direto ou ambiente quente sob a placa.",
+"Ventilação insuficiente ao redor.",
+"Falha interna ou sensor."
+],
+"v": [
+"Não subir no telhado nem tocar no microinversor.",
+"Anotar código ou horário no aplicativo.",
+"Avisar instalador se repetir."
+],
+"e": "O eletricista confere só rede no quadro conforme etiqueta (nominal 230 V). Microinversor no telhado: só assistência técnica.",
+"q": "Se repetir com ventilação boa e ambiente não quente.",
+"u": false
+},
+{
+"ma": "Hoymiles",
+"ti": "Microinversor solar",
+"mo": "Hoymiles HM-1200 e HM-1500",
+"c": "141",
+"s": "Sobretensão da rede CA (Grid overvoltage); microinversor pausa a injeção.",
+"k": [
+"Rede alta na rua, comum com muita geração.",
+"Cabo CA longo ou fino elevando tensão.",
+"Conexão externa frouxa."
+],
+"v": [
+"Anotar código e horário no aplicativo.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar, sem subir no telhado."
+],
+"e": "O eletricista mede no quadro: nominal 230 V conforme etiqueta; alta repetida: avise a distribuidora ou o instalador.",
+"q": "Se repetir com frequência ou ficar permanente.",
+"u": false
+},
+{
+"ma": "Hoymiles",
+"ti": "Microinversor solar",
+"mo": "Hoymiles HM-1200 e HM-1500",
+"c": "148",
+"s": "Desconexão da rede (Grid disconnection): conferir chave CA e fiação CA.",
+"k": [
+"Falta de energia da concessionária.",
+"Disjuntor CA externo desligado.",
+"Fiação CA externa com problema."
+],
+"v": [
+"Ver se há energia na casa.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar rede voltar, sem subir no telhado."
+],
+"e": "O eletricista mede no quadro: nominal 230 V conforme etiqueta; sem tensão, aguarde a distribuidora.",
+"q": "Se houver rede normal no quadro e 148 continuar.",
+"u": false
+},
+{
+"ma": "Hoymiles",
+"ti": "Microinversor solar",
+"mo": "Hoymiles HM-1200 e HM-1500",
+"c": "205",
+"s": "Sobretensão nas portas de entrada 1 e 2 (placas ligadas a essas portas).",
+"k": [
+"Placa incompatível ou tensão de circuito aberto alta.",
+"Ligação CC errada nas portas.",
+"Medição ou circuito interno."
+],
+"v": [
+"Não subir no telhado nem tocar conectores.",
+"Anotar código ou horário.",
+"Chame o instalador."
+],
+"e": "Só profissional habilitado mexe em placas ou portas CC. Máximo de entrada 60 V CC no manual, sem medir no telhado.",
+"q": "Chamar assistência sempre; não insistir com código 205.",
+"u": false
+}
+],
+"C": [
+{
+"n": "Cabo flexível 750 V",
+"onde": "Instalação fixa interna: iluminação, tomadas e circuitos em eletroduto.",
+"grav": "Fabricante, seção mm², 450/750 V, NBR NM 247-3, metragem, lote; gravação legível ao longo do cabo.",
+"selo": "Sim. Portaria Inmetro 131/2022, certificação compulsória; selo e OCP na embalagem ou rolo.",
+"tipo": "1,5 mm² iluminação; 2,5 mm² tomadas; 4-16 mm² conforme projeto, carga, distância e disjuntor.",
+"falso": "Sem gravação ou selo, PVC grosso com cobre fino, rolo leve, preço muito abaixo, filamento prateado ao raspar.",
+"teste": [
+"Peso só cobre/100m: 1,5 = 1,3kg; 2,5 = 2,2; 4 = 3,6; 6 = 5,3; 10 = 8,9; 16 = 14,2. Rolo completo pesa mais. Raspar: prateado = alumínio cobreado."
+],
+"erro": "Comprar pela grossura externa ou só pelo preço, sem conferir seção, selo e peso.",
+"se": "Cabo esquenta antes do disjuntor, derrete isolação, queda de tensão, curto e incêndio.",
+"busca": "cabo flexível 450/750V NBR NM 247-3 cobre seção mm² rolo 100m certificado",
+"foge": "desbitolado, alumínio cobreado, CCA, sem Inmetro, bitola comercial, 300V para circuito fixo"
+},
+{
+"n": "Disjuntor DIN (minidisjuntor termomagnético)",
+"onde": "Quadro DIN 35 mm, um por circuito, protegendo cabo contra sobrecarga e curto.",
+"grav": "Curva + corrente (ex. C20), tensão, polos, capacidade kA em retângulo, NBR NM 60898, fabricante ou lote.",
+"selo": "Sim. Portaria Inmetro 129/2022, compulsório até 63 A, 415 V, 10 kA; selo na peça ou embalagem.",
+"tipo": "Curva B resistivo ou iluminação; C uso geral ou motor pequeno; D pico alto conforme projeto. Corrente igual ou menor que a do cabo e igual ou maior que a da carga.",
+"falso": "Sem kA gravado, sem curva, selo borrado, alavanca frouxa, corrente maior que cabo, 3 kA onde curto previsto é maior.",
+"teste": [
+"Comparar gravado com projeto: curva, A, polos, kA. Não testar curto em casa. Troca no quadro: chame um profissional."
+],
+"erro": "Aumentar A porque desarma, sem aumentar cabo; confundir curva C com marca; ignorar kA.",
+"se": "Cabo esquenta sem desarme, ou disjuntor não interrompe curto e pode falhar ou queimar.",
+"busca": "disjuntor DIN curva C 20A 6kA NBR NM 60898 certificado Inmetro",
+"foge": "disjuntor sem curva, sem kA, universal, reforçado, maior para não desarmar"
+},
+{
+"n": "Tomada 10 A e 20 A (2P+T NBR 14136)",
+"onde": "Ponto fixo de parede; 10 A uso geral, 20 A aparelho acima de 10 A com circuito preparado.",
+"grav": "2P+T, 10 A ou 20 A, 250 V, fabricante, NBR 14136/NM 60884, selo Inmetro no módulo ou embalagem.",
+"selo": "Sim. Portaria Inmetro 90/2022, plugues ou tomadas até 250 V/20 A, certificação compulsória.",
+"tipo": "10 A: pino 4,0 mm, até 1.270 W/127 V ou 2.200 W/220 V. 20 A: pino 4,8 mm, até 2.540 W/127 V ou 4.400 W/220 V, aceita plugue 10 A.",
+"falso": "Sem selo ou corrente gravada, contato frouxo, plástico fino, terra anulado, tomada 20 A vendida para cabo 1,5 mm² sem conferir circuito.",
+"teste": [
+"Medir furo ou pino: 4,0 mm = 10 A; 4,8 mm = 20 A. Plugue deve entrar firme, sem folga nem aquecimento."
+],
+"erro": "Trocar só módulo 10 A por 20 A sem conferir cabo ou disjuntor; usar adaptador para plugue 20 A em tomada 10 A.",
+"se": "Aquecimento, derretimento, mau contato, incêndio; circuito continua limitado pelo cabo.",
+"busca": "tomada 2P+T 20A 250V NBR 14136 certificada Inmetro módulo",
+"foge": "tomada universal sem selo, adaptador 20A para 10A, sem terra, 32A residencial"
+},
+{
+"n": "Cabo PP (flexível 300/500 V, com cobertura)",
+"onde": "Ligação móvel: aparelho, ferramenta, máquina portátil e extensão montada; não é fiação fixa embutida.",
+"grav": "Fabricante, vias x seção (ex. 3x2,5 mm²), 300/500 V, NBR NM 247-5, classe 5, metragem ou lote.",
+"selo": "Sim. Portaria Inmetro 131/2022: cabos flexíveis PVC até 450/750 V (NBR NM 247-5); selo na embalagem ou rolo.",
+"tipo": "2 vias sem terra; 3 vias fase + neutro + terra; 4 vias trifásico + terra. Seção pela corrente e comprimento, não só pelo aparelho.",
+"falso": "Sem gravação ou selo, capa grossa com cobre fino, rolo leve, 2 vias vendido para aparelho com terra, preço muito abaixo.",
+"teste": [
+"Peso bruto/100 m (registro Inmetro): 2x1,5 = 8,6 kg; 2x2,5 = 12,3; 3x1,5 = 11,4; 3x2,5 = 15,5. Muito abaixo: desconfie."
+],
+"erro": "Usar PP embutido na parede ou enterrado, ou seção fina em extensão longa enrolada.",
+"se": "Aquecimento, queda de tensão, capa danificada sem perceber, curto e incêndio.",
+"busca": "cabo PP flexível 300/500V NBR NM 247-5 cobre 3 vias seção mm² certificado",
+"foge": "cabo paralelo para extensão, PP 2 vias com terra, sem Inmetro, desbitolado, CCA"
+},
+{
+"n": "Cabo 0,6/1 kV (potência, com cobertura)",
+"onde": "Instalação fixa de distribuição: entrada, alimentador, quadro a quadro, eletrocalha e enterrado conforme projeto.",
+"grav": "Fabricante, seção mm², 0,6/1 kV, norma NBR 7288 (PVC/PE) ou 13248 (baixa fumaça), classe, metragem.",
+"selo": "Sim. Portaria Inmetro 131/2022: cabos de potência PVC/PE para 1 kV inclusive e baixa fumaça até 1 kV.",
+"tipo": "Unipolar ou multipolar; PVC 70 °C uso geral; XLPE/EPR 90 °C ou baixa fumaça quando projeto ou ambiente pedir.",
+"falso": "Só '1 kV' no anúncio sem norma, sem selo, capa grossa cobre fino, alumínio vendido como cobre, rolo leve.",
+"teste": [
+"Peso cobre só/100 m: 10 mm²=8,9 kg; 16 = 14,2; 25 = 22,2. Cabo completo pesa mais; raspar filamento: prateado = alumínio cobreado."
+],
+"erro": "Comprar 750 V para enterrado ou alimentador, ou 1 kV fino achando que tensão maior dá mais corrente.",
+"se": "Isolação agredida por umidade ou solo, aquecimento por seção errada, falha do alimentador inteiro.",
+"busca": "cabo potência 0,6/1kV NBR 7288 cobre seção mm² certificado; baixa fumaça NBR 13248",
+"foge": "cabo 750V enterrado direto, 1kV sem norma, alumínio como cobre, desbitolado"
+},
+{
+"n": "Disjuntor caixa moldada (MCCB)",
+"onde": "Geral de quadro e alimentador de maior corrente, comercial ou industrial; proteção sobrecarga e curto.",
+"grav": "In (A), polos, Ue (V), Icu e Ics (kA) na tensão de uso, IEC 60947-2, ajuste térmico ou magnético se houver.",
+"selo": "Em parte: Portaria 129/2022 só até 63 A, 415 V, 10 kA doméstico. Acima disso não achamos selo obrigatório; exigir ensaio IEC 60947-2.",
+"tipo": "In conforme cabo ou carga; Icu igual ou maior que curto previsto no ponto; fixo ou ajustável conforme projeto e seletividade.",
+"falso": "Só '100 A' sem Icu/Ics, Icu de outra tensão, sem norma, ajuste lacrado ou quebrado, terminais frouxos ou queimados.",
+"teste": [
+"Conferir gravado x projeto: In, polos, Ue, Icu/Ics.",
+"Não testar curto.",
+"Instalação ou ajuste: chame um profissional."
+],
+"erro": "Comprar pelo In e ignorar Icu; aumentar In porque desarma sem conferir cabo.",
+"se": "Não interrompe curto: arco, explosão do quadro, cabo derrete antes do disparo.",
+"busca": "disjuntor caixa moldada IEC 60947-2 In polos Ue Icu Ics kA ajustável",
+"foge": "disjuntor caixa moldada sem Icu, só amperagem, universal, maior para não desarmar"
+},
+{
+"n": "IDR (interruptor diferencial, sem sobrecorrente)",
+"onde": "Quadro, protegendo grupo de circuitos contra fuga; DR é nome geral, DDR junta disjuntor, IDR não.",
+"grav": "IDR, In (A), IΔn 30/300 mA, tipo AC/A/F/B, polos, tensão, NBR NM 61008, botão teste T.",
+"selo": "Não achamos portaria que obrigue o selo; exigir certificado NBR NM 61008 do modelo exato.",
+"tipo": "30 mA pessoas; In igual ou maior que o do disjuntor que o protege; 2 polos F+N/F+F, 4 polos trifásico+N; tipo pela carga ou manual.",
+"falso": "Vendido como 'disjuntor DR' sem curva/In de disjuntor, sem tipo/IΔn, sem botão T, sem norma.",
+"teste": [
+"Com circuito ligado, apertar T: deve desarmar.",
+"Se não desarmar, chame um profissional.",
+"Não criar fuga para testar."
+],
+"erro": "Instalar IDR sozinho achando que protege sobrecarga ou curto; confundir 40 A com 30 mA.",
+"se": "Sobrecarga ou curto sem disparo pelo IDR: cabo e IDR queimam; fuga pode ficar sem proteção se tipo errado.",
+"busca": "IDR interruptor diferencial residual 30mA tipo A 2 polos 40A NBR NM 61008",
+"foge": "disjuntor DR sem curva, DR 300mA para banheiro, sem tipo, sem botão teste"
+},
+{
+"n": "Plugue e adaptador (benjamim/T)",
+"onde": "Plugue liga aparelho à tomada; adaptador converte formato; benjamim multiplica saídas numa tomada só.",
+"grav": "Fabricante, corrente A, tensão V, 2P ou 2P+T, NBR 14136; adaptador também com selo e limite gravado.",
+"selo": "Sim. Plugue: Portaria 90/2022 (até 250V/20A). Adaptador ou benjamim: Portaria 9/2022, excluído da 90/2022.",
+"tipo": "Pino 4,0mm = 10A; 4,8mm = 20A. 2P só dupla isolação; 2P+T quando aparelho exige terra. Adaptador nunca aumenta capacidade.",
+"falso": "Sem selo/A/V gravados, pino torto ou frouxo, terra anulado ou cortado, plástico fino, adaptador 20A para tomada 10A.",
+"teste": [
+"Medir pino: 4,0 ou 4,8mm.",
+"Encaixar sem folga.",
+"Somar W dos aparelhos e comparar com limite gravado."
+],
+"erro": "Usar benjamim ou adaptador para aparelho 20A em tomada 10A, ou somar cargas acima do limite da tomada.",
+"se": "Contato aquece, derrete, mau contato e incêndio; terra anulado deixa carcaça sem proteção.",
+"busca": "plugue 2P+T 10A 20A NBR 14136 certificado; adaptador benjamim certificado Inmetro corrente gravada",
+"foge": "adaptador universal sem selo, sem terra, 20A para 10A, benjamim reforçado sem limite, pino chato"
+},
+{
+"n": "Extensão e régua / filtro de linha",
+"onde": "Uso temporário: levar energia ao aparelho; régua multiplica saídas; filtro com DPS classe III protege surto pequeno local.",
+"grav": "Fabricante, corrente total A, tensão V, potência máxima W, seção do cabo, nº tomadas 2P+T, selo; filtro: DPS/classe/LED.",
+"selo": "Sim para extensão comum (tomada móvel ou cordão prolongador): Portaria 90/2022. Filtro de linha e extensão enrolada: Portaria 674/2024 (marcações obrigatórias).",
+"tipo": "Somar todos aparelhos até limite gravado (ex. 10A=1.270W/127V, 2.200W/220V). Régua ou filtro não é DPS do quadro nem aumenta tomada.",
+"falso": "Sem A/W/seção gravados, cabo fino para carga, sem terra, só fusível vendido como DPS, promessa contra raio, enrolada sem aviso desenrolar.",
+"teste": [
+"Somar W e comparar limite.",
+"Desenrolar toda extensão enrolada.",
+"Usar e conferir aquecimento ou folga; quente ou frouxo: parar."
+],
+"erro": "Ligar aquecedor ou micro-ondas em régua 10A, extensão em extensão, usar enrolada, achar filtro substitui DPS do quadro.",
+"se": "Cabo ou contato aquece, derrete e incendeia; surto grande passa sem DPS do quadro; queda de tensão no aparelho.",
+"busca": "extensão 2P+T corrente total seção cabo certificada; filtro linha DPS classe III LED 10A potência máxima",
+"foge": "régua sem limite, filtro só fusível, proteção raio total, extensão enrolada usar enrolada, sem terra"
+},
+{
+"n": "Eletroduto (conduíte)",
+"onde": "Protege e guia cabos embutidos, aparentes ou enterrados; permite enfiar e trocar condutores.",
+"grav": "Fabricante, DN mm, material PVC/PEAD/aço, tipo flexível ou rígido, classe ou cor, NBR 15465 (PVC) gravada ao longo do tubo.",
+"selo": "Não achamos portaria que obrigue o selo; exigir marcação NBR 15465 e ficha do fabricante do modelo.",
+"tipo": "Amarelo leve 320N parede interna; laranja reforçado 750N laje ou piso; rígido aparente ou externo; PEAD enterrado. Ocupação: 53% 1 condutor, 31% 2, 40% 3+.",
+"falso": "Sem norma/DN gravado, parede fina, amassa fácil, mangueira vendida como eletroduto, corrugado comum em laje ou externo, DN pequeno para cabos.",
+"teste": [
+"Conferir DN interno e ocupação até 40% (3+).",
+"Apertar trecho: não deve colapsar.",
+"Curva suave, sem achatar."
+],
+"erro": "Escolher DN pelo hábito, lotar tubo, usar amarelo leve em laje, corrugado aparente no sol ou chuva.",
+"se": "Tubo amassa na concretagem, cabo não enfia ou troca, isolação raspa, agrupamento aquece, curto futuro.",
+"busca": "eletroduto PVC NBR 15465 DN mm flexível corrugado reforçado rígido roscável PEAD enterrado",
+"foge": "mangueira conduíte sem norma, DN comercial sem mm, leve para laje, lotado cabe mais um"
+},
+{
+"n": "Conector de emenda (alavanca, torção, parafuso)",
+"onde": "Emenda ou derivação de condutores dentro de caixa acessível; um conector por potencial (fase, neutro ou terra).",
+"grav": "Fabricante ou modelo, faixa de seção mm², corrente A, tensão V, nº vias, material do condutor (cobre), comprimento desencape.",
+"selo": "Não achamos selo obrigatório; conector consta na Portaria 674/2024 (marcações). Exigir ficha ou certificado do modelo exato.",
+"tipo": "Escolher pela maior seção e corrente do circuito: ex. alavanca até 4mm²/32A/450V; acima, modelo para 6mm² ou outro sistema do fabricante.",
+"falso": "Sem mm²/A/V, alavanca frouxa, cobre aparente fora, seção maior forçada, alumínio em conector só cobre, emenda fora de caixa.",
+"teste": [
+"Desligar circuito.",
+"Desencapar na medida (ex. 11mm).",
+"Inserir até fundo, fechar alavanca, puxar leve: não solta."
+],
+"erro": "Comprar só pela cor/nº vias, ignorar mm² e A; desencapar curto ou longo; emendar fase + neutro no mesmo conector.",
+"se": "Mau contato aquece, derrete caixa, arco, circuito cai ou incendeia; emenda escondida ninguém acha.",
+"busca": "conector emenda alavanca mm² A V vias cobre desencape mm ficha fabricante",
+"foge": "conector universal sem mm², sem corrente, para qualquer fio, emenda no eletroduto, alumínio cobre junto"
+},
+{
+"n": "Terminal elétrico (ilhós, olhal, garfo)",
+"onde": "Ponta de cabo flexível em borne, parafuso, barramento, motor e terra.",
+"grav": "Na embalagem ou peça: tipo, seção mm² ou faixa, furo M do olhal ou garfo, material cobre estanhado, fabricante. Cor indica faixa, não substitui número.",
+"selo": "Não achamos portaria que obrigue o selo; exigir seção ou material do fabricante e norma DIN 46228 (ilhós) quando declarada.",
+"tipo": "Ilhós: cabo flexível em borne. Olhal: parafuso fixo ou terra, furo igual ao parafuso. Garfo: só onde parafuso não sai. Vermelho 0,5-1,5; azul 1,5-2,5; amarelo 4-6mm².",
+"falso": "Sem mm² na embalagem, metal fino ou flexível demais, cor fora da faixa, furo maior que parafuso, kit sem identificação por tamanho.",
+"teste": [
+"Encaixar cabo descascado sem forçar nem folgar; crimpar com alicate do tipo e puxar forte com a mão: não pode soltar nem girar."
+],
+"erro": "Comprar só pela cor, terminal maior que o cabo, garfo em terra, crimpar com alicate comum ou solda no lugar da crimpagem.",
+"se": "Mau contato esquenta, derrete isolação, cai tensão, solta no borne e pode incendiar; terra solto não protege.",
+"busca": "terminal ilhós tubular mm² DIN 46228; terminal olhal pré-isolado mm² furo M; terminal garfo forquilha mm²",
+"foge": "terminal universal sem bitola, serve qualquer fio, kit sortido sem medida, garfo para aterramento"
+},
+{
+"n": "Fita isolante PVC e fita autofusão EPR",
+"onde": "PVC: isolar ou identificar emenda e terminação até 750V. Autofusão: vedar emenda contra umidade, externa ou enterrada.",
+"grav": "Embalagem ou rolo: fabricante, largura×comprimento, espessura mm, tensão V, temperatura °C, classe A/B/C e norma; autofusão: EPR e espessura.",
+"selo": "Não achamos portaria que obrigue o selo; exigir NBR NM 60454-3-1 classe A (PVC) ou NBR 5037 declarada na embalagem.",
+"tipo": "Quadro, chuveiro e calor: PVC classe A, 0,18-0,19mm, 750V, 90-105°C. Umidade ou externo: autofusão EPR ~0,76mm esticada, coberta depois com PVC classe A.",
+"falso": "Sem espessura, classe ou temperatura, rolo muito leve ou curto, adesivo ressecado, PVC fino transparente, autofusão vendida como fita comum com cola.",
+"teste": [
+"Medir largura e conferir metros; esticar PVC: volta sem rasgar fácil. Autofusão: esticar e sobrepor em si mesma, deve fundir e não descolar."
+],
+"erro": "Usar fita fina comum em emenda de chuveiro ou quadro, autofusão sem cobertura PVC, poucas voltas, fita velha guardada no calor.",
+"se": "Adesivo solta com calor, cobre expõe, entra umidade, oxida emenda, esquenta, dá curto e choque na caixa.",
+"busca": "fita isolante classe A 19mm 0,18mm 750V 90°C NBR NM 60454; fita autofusão EPR 19mm 0,76mm",
+"foge": "fita isolante fina sem classe, fita comum para emenda enterrada, autofusão com adesivo, rolo sem metros"
+},
+{
+"n": "Haste de terra e conector de aterramento",
+"onde": "Eletrodo enterrado ligado ao barramento de terra, DPS e carcaças; conector une cabo de cobre à haste.",
+"grav": "Gravado na haste: fabricante, NBR 13571, camada em mícrons, diâmetro e comprimento. Conector: fabricante, tipo e faixa de cabo ou haste.",
+"selo": "Não achamos portaria que obrigue o selo; exigir NBR 13571 (haste) e NBR 5370 (conector) declaradas pelo fabricante.",
+"tipo": "Casa: haste aço-cobreada alta camada 254 mícrons, 5/8\" (diâmetro real 14,3mm) × 2,40m, salvo projeto ou concessionária. Conector cunha ou pressão em liga de cobre ou bronze, faixa do cabo.",
+"falso": "Sem gravação de mícrons/NBR, diâmetro bem menor que anunciado, camada descascando ou ferrugem, haste curta vendida como 2,40m, conector ferroso leve.",
+"teste": [
+"Trena: comprimento real. Paquímetro: diâmetro ~14,3mm na 5/8\". Ímã atrai: é aço cobreado, normal. Raspar ponta escondida: camada cobre visível, sem descascar em folha."
+],
+"erro": "Comprar haste fina ou curta ou camada baixa sem saber, conector fora da faixa do cabo, enterrar sem caixa ou inspeção e sem medir resistência.",
+"se": "Terra fraco não desvia falta ou surto, DPS perde função, carcaça fica energizada, DR pode não proteger como esperado, corrosão rompe ligação.",
+"busca": "haste aterramento aço cobreada alta camada 254 micra 5/8 2,40m NBR 13571; conector cunha aterramento bronze cabo mm²",
+"foge": "haste terra fina sem micra, haste 1,20m para casa sem projeto, conector universal ferro, grampo sem faixa de cabo"
+},
+{
+"n": "Lâmpada LED (bulbo, tubo, spot)",
+"onde": "Iluminação interna ou externa em soquete E27, GU10, MR16 ou tubo, conforme luminária existente.",
+"grav": "No corpo ou caixa: marca, modelo, W, lúmens lm, tensão V, Kelvin K, IRC/Ra, base, vida útil, lote e selo/ENCE.",
+"selo": "Sim. Portaria Inmetro 231/2026 (lâmpadas e luminárias LED) substitui 69/2022, com transição de 48 meses; selo e ENCE na caixa.",
+"tipo": "Comprar por lúmens: ~800lm troca 60W antiga, ~1600lm troca 100W. Descanso 2700-3000K, tarefa 4000K, IRC igual ou maior que 80. Dimer só se escrito dimerizável; externo exige IP declarado.",
+"falso": "Sem selo/ENCE, só watts sem lúmens, sem Kelvin/IRC, tensão errada para rede, promessa de equivalência confusa, caixa sem modelo ou lote.",
+"teste": [
+"Dividir lm÷W e comparar modelos; conferir base e tensão; ligar: sem cintilação visível, zumbido ou aquecimento exagerado na base em poucos minutos."
+],
+"erro": "Comprar por watts, achar 6500K ilumina mais que 3000K, base errada, lâmpada comum em dimer, bivolt presumido sem ler caixa.",
+"se": "Pouca luz ou luz azulada incômoda, cores falsas, queima no dimer, cintilação, conta maior por lm/W baixo.",
+"busca": "lâmpada LED E27 lúmens 3000K IRC 80 selo Inmetro ENCE bivolt; LED dimerizável lúmens Kelvin",
+"foge": "LED watts sem lúmens, 6500K mais forte, sem Inmetro, serve dimer sem declarar, equivalência sem lm"
+},
+{
+"n": "Sensor de presença e fotocélula (relé fotoelétrico)",
+"onde": "Sensor: corredor, escada, garagem. Fotocélula: fachada, jardim, muro, poste, acende ao escurecer.",
+"grav": "Fabricante ou modelo, tensão V, carga máxima W/A separada para LED, ângulo ou alcance, ajustes tempo ou luz, IP, esquema fios.",
+"selo": "Não precisa de selo de certificação; sensor e fotocélula constam na Portaria Inmetro 674/2024 (marcações obrigatórias).",
+"tipo": "Presença com fotocélula interna para só noite; fotocélula externa IP44+. Somar LED pelo limite LED, não pelo resistivo.",
+"falso": "Só watts resistivos sem limite LED, sem IP para externo, sem esquema, lente amarelada ou rachada, carga mínima não declarada.",
+"teste": [
+"Cobrir fotocélula com pano escuro: deve acender após segundos. Sensor: passar atravessando área e conferir tempo ajustado."
+],
+"erro": "Comprar fotocélula para corredor interno, sensor para fachada a noite toda, ou ignorar limite LED do contato.",
+"se": "Contato cola e luz não apaga, LED pisca ou fica fraco, ou luz acende ou apaga sem parar recebendo própria lâmpada.",
+"busca": "sensor presença fotocélula bivolt carga LED W IP44 ajuste tempo lux alcance; relé fotoelétrico externo IP",
+"foge": "sensor sem limite LED, fotocélula interna para fachada, sem IP, universal sem tensão, carga mínima oculta"
+},
+{
+"n": "Interruptor Wi-Fi (inteligente, touch ou tecla)",
+"onde": "Caixa 4x2 de iluminação, comando por tecla, aplicativo e voz; Wi-Fi 2,4 GHz na maioria dos modelos.",
+"grav": "Fabricante ou modelo, tensão V, carga máxima por canal W/A e para LED, com ou sem neutro, homologação Anatel, aplicativo.",
+"selo": "Sem selo do Inmetro: Portaria 28/2022 exclui interruptores eletrônicos. Exigir homologação Anatel do modelo exato.",
+"tipo": "Com neutro na caixa: modelo com neutro, mais estável. Sem neutro: modelo sem neutro + capacitor bypass na lâmpada.",
+"falso": "Sem número Anatel, sem carga LED por canal, padrão 86x86 vendido para caixa 4x2, promessa carga alta sem A/W.",
+"teste": [
+"Antes comprar: desligar disjuntor, abrir caixa e confirmar neutro. Depois testar tecla física sem internet: deve acender ou apagar."
+],
+"erro": "Comprar modelo com neutro para caixa só fase + retorno, ou usar terra como neutro. Nunca usar terra como neutro.",
+"se": "Não liga, cai do Wi-Fi, LED pisca ou fica aceso fraco, contato cola por carga acima do limite LED.",
+"busca": "interruptor Wi-Fi 4x2 com neutro sem neutro capacitor carga LED canal homologação Anatel bivolt",
+"foge": "interruptor smart sem Anatel, 86x86 para 4x2, sem carga LED, terra como neutro, só 5GHz"
+},
+{
+"n": "Contator (contator de potência)",
+"onde": "Quadro ou comando: ligar motor, bomba, iluminação pesada ou carga comandada por sensor, botoeira ou CLP.",
+"grav": "Fabricante ou modelo, Ie AC-3 e AC-1 na tensão de uso, polos, Ue, tensão bobina A1-A2 CA e CC, IEC 60947-4-1.",
+"selo": "Não achamos portaria que obrigue o selo; exigir IEC 60947-4-1 e ficha do fabricante do modelo exato.",
+"tipo": "Motor: Ie AC-3 igual ou maior que corrente placa motor. Resistivo ou aquecedor: AC-1. Liga-desliga frequente ou inversão: avaliar AC-4, maior.",
+"falso": "Só amperagem grande sem dizer AC-1/AC-3, bobina sem tensão gravada, contato auxiliar vendido como potência, carcaça trincada.",
+"teste": [
+"Conferir gravado x placa motor e comando. Sem energizar, contatos principais abertos. Ligação ou teste: chame um profissional."
+],
+"erro": "Escolher pelo AC-1 para motor, ou bobina 220V em comando 24V/127V. Contator não protege sobrecarga nem curto sozinho.",
+"se": "Contato solda ou queima, bobina queima ou não fecha, motor sem proteção sobrecarga, quadro falha na partida.",
+"busca": "contator tripolar Ie AC-3 A Ue V bobina A1 A2 CA CC IEC 60947-4-1 contatos auxiliares",
+"foge": "contator só AC-1 para motor, sem tensão bobina, relé comando para motor, amperagem sem categoria"
+},
+{
+"n": "Relé térmico de sobrecarga",
+"onde": "Junto ao contator, em série com motor: desliga comando quando corrente fica acima do ajustado por tempo.",
+"grav": "Fabricante ou modelo, faixa ajuste A, classe disparo 10/20/30, contatos 95-96 NF e 97-98 NA, reset manual ou automático.",
+"selo": "Não achamos portaria que obrigue o selo; exigir IEC 60947-4-1, sensibilidade falta fase declarada e ficha fabricante.",
+"tipo": "Faixa que inclui corrente placa motor, ajuste no In. Classe 10 uso geral; 20/30 partida longa ou alta inércia, por projeto.",
+"falso": "Faixa longe do In motor, sem classe disparo, sem contatos 95-96, ajuste quebrado ou lacrado, vendido como disjuntor curto.",
+"teste": [
+"Conferir faixa e ajuste x placa motor, reset manual preferido. Não provocar sobrecarga para testar: chame um profissional."
+],
+"erro": "Ajustar acima placa porque desarma, ou achar relé térmico protege curto-circuito. Curto exige disjuntor ou fusível coordenado.",
+"se": "Motor queima em sobrecarga ou falta fase, ou desarma toda partida se classe ou faixa errada e alguém anula proteção.",
+"busca": "relé térmico sobrecarga faixa ajuste A classe 10 contatos 95 96 97 98 falta fase IEC 60947-4-1",
+"foge": "relé térmico sem faixa, ajuste máximo sempre, substitui disjuntor, reset automático sem avaliar, sem classe"
+},
+{
+"n": "Capacitor de motor monofásico (partida e permanente)",
+"onde": "Motor monofásico: bomba, portão, ventilador, compressor, lavadora. Permanente trabalha sempre; partida só segundos.",
+"grav": "No corpo: tipo partida ou permanente, capacitância µF, tensão VAC, tolerância %, temperatura, fabricante. Conferir etiqueta motor.",
+"selo": "Não achamos portaria que obrigue o selo; exigir IEC 60252-1 (permanente) ou 60252-2 (partida) declarada.",
+"tipo": "Mesmo µF do antigo ou etiqueta motor, tensão VAC igual ou maior. Permanente filme; partida eletrolítico, nunca trocar tipos.",
+"falso": "Sem µF/VAC legível, corpo estufado, vazando ou rachado, eletrolítico vendido como permanente, promessa µF maior dá mais força.",
+"teste": [
+"Desligar, descarregar com segurança e medir capacitância: perto do impresso, tolerância comum ±5% permanente. Sem prática: profissional."
+],
+"erro": "Aumentar µF achando motor fica forte, baixar VAC, ou trocar permanente por partida. Valor muda conforme tensão motor.",
+"se": "Motor zumbe sem girar, esquenta, perde força, queima enrolamento auxiliar; partida ligado direto estoura ou vaza.",
+"busca": "capacitor permanente motor µF VAC filme IEC 60252-1; capacitor partida µF VAC IEC 60252-2",
+"foge": "capacitor µF maior mais força, eletrolítico permanente, sem VAC, capacitor polarizado eletrônico, universal qualquer motor"
+}
+],
+"D": [
+[
+"Qual DR para carregador de carro?",
+"Carregador tem detecção CC 6 mA documentada e manual permite.",
+"Tipo A ou F 30 mA indicado no manual.",
+"Detecção CC documentada trata fuga contínua; manual manda no tipo."
+],
+[
+"Qual DR para carregador de carro?",
+"Não há detecção CC 6 mA documentada.",
+"Avaliar DR tipo B 30 mA com projetista.",
+"Fuga contínua lisa pode cegar tipos AC, A e F."
+],
+[
+"Qual DR para ar inverter / lavadora inverter monofásica?",
+"Manual pede tipo F ou carga é inversor monofásico.",
+"DR tipo F 30 mA, In igual ou maior que o do disjuntor.",
+"Inversor monofásico gera fuga de frequência mista."
+],
+[
+"Qual DR para tomadas com eletrônica?",
+"Há fonte chaveada, retificador ou eletrônica.",
+"No mínimo DR tipo A 30 mA.",
+"Tipo AC pode não enxergar fuga contínua pulsante."
+],
+[
+"DR 30 mA ou 300 mA?",
+"É banheiro, cozinha, tomada externa ou área molhada.",
+"DR 30 mA no circuito.",
+"300 mA não protege pessoa contra choque."
+],
+[
+"Qual DPS para casa sem para-raios?",
+"Rede é aérea e quadro tem terra.",
+"DPS classe II no quadro, um por condutor vivo conforme esquema.",
+"Classe II é padrão residencial contra surtos induzidos."
+],
+[
+"Qual Uc do DPS?",
+"Tensão fase-neutro é 127 V.",
+"Uc 175 V; SE 220 V, Uc 275 V.",
+"Uc baixo conduz na tensão normal e queima."
+],
+[
+"Qual DPS com SPDA (para-raios)?",
+"Edificação tem SPDA ou entrada muito exposta.",
+"Classe I ou I+II na entrada, projeto profissional.",
+"Parte da corrente do raio exige ensaio 10/350 µs."
+],
+[
+"Qual curva do disjuntor DIN?",
+"Carga é motor pequeno, tomada geral ou pico de partida.",
+"Curva C; resistivo ou iluminação, avaliar B; pico alto, D só com projeto.",
+"Curva define disparo magnético: B 3-5x, C 5-10x, D 10-20x."
+],
+[
+"Tomada 10 A ou 20 A?",
+"Aparelho passa de 10 A ou plugue tem pino 4,8 mm.",
+"Tomada 20 A e conferir cabo ou disjuntor do circuito.",
+"Só trocar módulo não aumenta capacidade do circuito."
+],
+[
+"Qual cabo para extensão de obra?",
+"Extensão é móvel e aparelho tem terra.",
+"Cabo PP 3 vias, seção pela corrente e comprimento.",
+"PP tem cobertura e via de terra; paralelo não serve."
+],
+[
+"PP ou flexível 750 V na parede?",
+"Fiação é fixa embutida em eletroduto.",
+"Cabo flexível 450/750 V, não PP.",
+"PP é cordão de ligação móvel, não fiação fixa."
+],
+[
+"Qual cabo para alimentador enterrado?",
+"Trecho é enterrado ou alimentador entre quadros.",
+"Cabo 0,6/1 kV com cobertura, seção por projeto.",
+"Cobertura 1 kV aguenta instalação fixa severa melhor que 750 V."
+],
+[
+"Cabo solar 4 ou 6 mm²?",
+"Distância é longa ou corrente da string é maior.",
+"Avaliar 6 mm² no projeto; não decidir só pelo preço.",
+"Seção maior reduz queda e aquecimento no CC."
+],
+[
+"IDR ou DDR num circuito só?",
+"Quer fuga + sobrecarga + curto num aparelho por circuito.",
+"DDR (disjuntor diferencial) especificado; IDR exige disjuntor junto.",
+"IDR sozinho não dispara por sobrecarga nem curto."
+],
+[
+"Qual In do IDR?",
+"Disjuntor que protege o grupo é 40 A.",
+"IDR com In de 40 A ou maior, IΔn 30 mA para pessoas.",
+"In é carga que IDR aguenta; IΔn é fuga."
+],
+[
+"Adaptador resolve plugue 20A em tomada 10A?",
+"Aparelho é 20A (pino 4,8mm) e tomada é 10A.",
+"Não usar adaptador; instalar ponto 20A com circuito conferido.",
+"Adaptador não aumenta capacidade de tomada, cabo nem disjuntor."
+],
+[
+"Benjamim pode ligar vários aparelhos?",
+"Soma dos aparelhos passa do limite gravado ou tomada.",
+"Não ligar; criar ponto novo ou circuito dedicado.",
+"Benjamim concentra carga num contato só e aquece."
+],
+[
+"Extensão ou ponto fixo?",
+"Uso é permanente ou carga alta (aquecedor, micro-ondas).",
+"Ponto fixo dedicado; extensão só temporária dentro do limite.",
+"Extensão é temporária e limitada pela corrente total gravada."
+],
+[
+"Régua ou filtro substitui DPS do quadro?",
+"Quer proteção contra surto da instalação.",
+"DPS classe II no quadro; filtro classe III só complemento local.",
+"Filtro absorve surto pequeno; não protege a casa inteira."
+],
+[
+"Qual limite da régua 10A?",
+"Régua é 10A e aparelhos somam mais de 1.270W/127V ou 2.200W/220V.",
+"Tirar carga ou usar circuito ou ponto adequado, não régua maior na mesma tomada.",
+"Limite é do conjunto somado, não por tomada da régua."
+],
+[
+"Eletroduto amarelo ou laranja?",
+"Trecho vai em laje, piso ou concretagem.",
+"Reforçado laranja 750N; amarelo leve 320N só parede interna.",
+"Leve amassa no concreto e trava a enfiação."
+],
+[
+"Qual DN do eletroduto?",
+"São 3 ou mais condutores no trecho.",
+"DN com ocupação até 40% da seção útil interna.",
+"Lotar tubo impede enfiar ou trocar e aquece agrupamento."
+],
+[
+"Qual conector de emenda comprar?",
+"Maior fio é até 4mm² cobre e circuito até 32A.",
+"Conector alavanca 2/3/5 vias dessa faixa; acima, modelo maior do fabricante.",
+"Conector manda pela seção, corrente e material do fabricante."
+],
+[
+"Ilhós ou fio nu no borne?",
+"Cabo é flexível e entra em borne de parafuso ou mola.",
+"Terminal ilhós da seção exata do cabo, crimpado com alicate de ilhós.",
+"Fio nu espalha filamentos, afrouxa e esquenta; ilhós mantém contato firme."
+],
+[
+"Olhal ou garfo no parafuso?",
+"Ligação é fixa, terra ou parafuso pode ser retirado.",
+"Terminal olhal com furo igual ao parafuso; garfo só manutenção frequente.",
+"Olhal fechado não escapa se parafuso afrouxar; garfo pode sair."
+],
+[
+"Fita PVC ou autofusão?",
+"Emenda fica externa, enterrada ou exposta à umidade.",
+"Autofusão EPR esticada em camadas, coberta com PVC classe A.",
+"Autofusão veda água; PVC por cima protege de abrasão e sol."
+],
+[
+"Qual classe de fita PVC?",
+"Emenda é em quadro, chuveiro ou ponto que esquenta.",
+"PVC classe A 0,18-0,19mm, 750V, 90-105°C declarados.",
+"Fita fina comum amolece, adesivo solta e cobre fica exposto."
+],
+[
+"Haste de 1,20m ou 2,40m?",
+"Projeto ou concessionária não define outro eletrodo e solo permite cravar.",
+"Haste 5/8\"×2,40m alta camada 254 mícrons NBR 13571.",
+"Mais contato com solo tende a baixar resistência; medir depois."
+],
+[
+"Qual conector para haste?",
+"Cabo de cobre liga em haste diâmetro 14,3mm enterrada.",
+"Conector cunha ou pressão liga cobre ou bronze, faixa inclui o cabo.",
+"Conector ferroso ou fora da faixa corrói e afrouxa no solo."
+],
+[
+"Quantos lúmens na lâmpada?",
+"Trocando lâmpada antiga de 60W ou 100W.",
+"Cerca de 800lm para 60W e 1600lm para 100W, IRC igual ou maior que 80.",
+"Lúmen mede luz; watt mede consumo, não claridade."
+],
+[
+"3000K ou 6500K?",
+"Ambiente é quarto ou sala de descanso, ou cozinha ou trabalho.",
+"2700-3000K descanso; 4000K tarefa. 6500K não ilumina mais.",
+"Kelvin é cor da luz; quantidade de luz é lúmen."
+],
+[
+"Fonte de quantos watts?",
+"Fita tem 5m de 14,4W/m em 12V.",
+"Fonte tensão constante 12V de pelo menos 86,4W; comprar 100W.",
+"Conta: W/m×metros×1,2 de margem; fonte no limite esquenta ou desliga."
+],
+[
+"Fita 12V ou 24V?",
+"Trecho passa de 5m ou ponta fica fraca.",
+"Fita 24V com fonte 24V, mesma potência total calculada.",
+"24V usa metade da corrente, cai menos tensão no trecho."
+],
+[
+"Sensor de presença ou fotocélula?",
+"Luz deve acender só quando alguém passa.",
+"Sensor de presença, com fotocélula interna se só à noite.",
+"Sensor reage movimento; fotocélula reage escuridão a noite toda."
+],
+[
+"Quantas lâmpadas LED no sensor ou fotocélula?",
+"Soma LED passa limite LED gravado, mesmo abaixo limite resistivo.",
+"Modelo maior ou sensor acionando contator dimensionado.",
+"Pico LED gasta contato; limite resistivo não vale para LED."
+],
+[
+"Interruptor Wi-Fi com ou sem neutro?",
+"Caixa 4x2 tem neutro confirmado com disjuntor desligado.",
+"Modelo com neutro; sem neutro, modelo sem neutro + capacitor.",
+"Com neutro alimenta eletrônica direto, sem microcorrente pela lâmpada."
+],
+[
+"LED pisca com interruptor Wi-Fi sem neutro?",
+"LED pisca ou fica fraco apagado.",
+"Instalar capacitor bypass do fabricante na primeira lâmpada.",
+"Microcorrente carrega driver LED; bypass desvia essa corrente."
+],
+[
+"Qual corrente do contator para motor?",
+"Motor é gaiola, partida direta.",
+"Ie AC-3 na tensão uso igual ou maior que corrente placa motor.",
+"AC-1 é resistivo e maior; motor exige categoria AC-3."
+],
+[
+"Qual bobina do contator?",
+"Comando é 24V, 127V ou 220V, CA ou CC.",
+"Bobina A1-A2 exatamente nessa tensão e tipo.",
+"Bobina errada não fecha ou queima; potência contatos é outra escolha."
+],
+[
+"Em quanto ajustar relé térmico?",
+"Relé está caminho corrente motor, partida direta.",
+"Ajustar na corrente placa motor, faixa incluindo esse valor.",
+"Ajuste acima placa deixa motor esquentar sem desligar."
+],
+[
+"Qual classe disparo relé térmico?",
+"Partida é longa ou carga alta inércia.",
+"Avaliar classe 20/30; uso geral, classe 10.",
+"Classe define tempo disparo na partida; curta demais desarma sempre."
+],
+[
+"Capacitor maior deixa motor forte?",
+"Capacitor antigo é, por exemplo, 12 µF.",
+"Comprar 12 µF, tensão VAC igual ou maior.",
+"ΜF maior esquenta enrolamento; não aumenta potência útil motor."
+],
+[
+"Capacitor partida serve como permanente?",
+"Capacitor fica ligado enquanto motor gira.",
+"Permanente filme IEC 60252-1, nunca eletrolítico partida.",
+"Partida é segundos; ligado direto aquece, vaza ou estoura."
+]
+],
+"M": [
+[
+"Eletricista pode ser MEI? Qual ocupação?",
+"Sim: ocupação Eletricista em residências e estabelecimentos comerciais independente, para instalação e manutenção elétrica.",
+"Res. CGSN 140/2018, Anexo XI (arts. 100, I e 101)"
+],
+[
+"Qual o limite de faturamento em 2027?",
+"Receita bruta de até R$ 110.000 no ano-calendário de 2027; não é lucro, é tudo que entra da atividade.",
+"LC 238/2026, art. 2º; LC 123/2006, art. 18-A"
+],
+[
+"E em 2028, qual limite?",
+"A partir de 2028 o limite passa a R$ 140.000 por ano; em 2027 vale R$ 110.000, não antecipe.",
+"LC 238/2026, art. 1º (LC 123, art. 18-A, §1º)"
+],
+[
+"Quanto é o INSS dentro do DAS?",
+"5% do salário mínimo: 0,05 × R$ 1.743,00 = R$ 87,15 por mês, igual para comércio, serviço ou misto.",
+"LC 123/2006, art. 18-A, §3º, V, a; Decreto 13.219/2026"
+],
+[
+"DAS só serviços, jan-fev/2027?",
+"Conta: R$ 87,15 de INSS + R$ 5,00 de ISS = R$ 92,15. CBS e IBS ainda não entram.",
+"LC 123, art. 18-A, §3º, V; Res. CGSN 200/2026"
+],
+[
+"DAS só comércio ou indústria, jan-fev/2027?",
+"Conta: R$ 87,15 de INSS + R$ 1,00 de ICMS = R$ 88,15. CBS e IBS ainda não entram.",
+"LC 123, art. 18-A, §3º, V; Res. CGSN 200/2026"
+],
+[
+"DAS comércio e serviços, jan-fev/2027?",
+"Conta: R$ 87,15 + R$ 1,00 de ICMS + R$ 5,00 de ISS = R$ 93,15.",
+"LC 123, art. 18-A, §3º, V; Res. CGSN 200/2026"
+],
+[
+"DAS só serviços, de mar/2027?",
+"Conta: R$ 87,15 + R$ 5,00 ISS + R$ 0,994 CBS + R$ 0,006 IBS = R$ 93,15.",
+"LC 123, art. 18-A, §3º, V e Anexo VII; Res. CGSN 200/2026"
+],
+[
+"DAS só comércio ou indústria, de mar/2027?",
+"Conta: R$ 87,15 + R$ 1,00 ICMS + R$ 0,994 CBS + R$ 0,006 IBS = R$ 89,15.",
+"LC 123, art. 18-A, §3º, V e Anexo VII; Res. CGSN 200/2026"
+],
+[
+"DAS comércio e serviços, de mar/2027?",
+"Conta: R$ 87,15 + R$ 1,00 + R$ 5,00 + R$ 0,994 + R$ 0,006 = R$ 94,15.",
+"LC 123, art. 18-A, §3º, V e Anexo VII; Res. CGSN 200/2026"
+],
+[
+"O que a reforma muda no MEI em 2027?",
+"CBS e IBS entram no DAS em valor fixo (R$ 1,00 somados), só de março; não é percentual do faturamento.",
+"LC 214/2025 (Anexo VII da LC 123); Res. CGSN 200/2026"
+],
+[
+"Quando vence o DAS? Paga sem faturar?",
+"Vence dia 20 do mês seguinte e é devido mesmo sem faturamento no mês; janeiro paga dezembro/2026.",
+"Res. CGSN 140/2018 (DAS-MEI)"
+],
+[
+"Nota para empresa (CNPJ)?",
+"Obrigatória: serviço se emite pela NFS-e de padrão nacional, no emissor web ou aplicativo, sem custo.",
+"Res. CGSN 169/2022; LC 123, art. 26"
+],
+[
+"Nota para pessoa física em 2027?",
+"A DASN-SIMEI pode valer como documento fiscal eletrônico para consumidor final pessoa física; nota individual fica dispensada.",
+"Decreto 13.140/2026; Res. CGSN 195/2026"
+],
+[
+"Quais obrigações todo mês?",
+"1) Pagar DAS dia 20. 2) Preencher relatório mensal de receitas até dia 20. 3) Guardar notas de compra e venda.",
+"Res. CGSN 140/2018, arts. 106 e 109"
+],
+[
+"Qual obrigação anual?",
+"Entregar a DASN-SIMEI até 31 de maio, informando faturamento do ano anterior e se teve empregado.",
+"Res. CGSN 140/2018, art. 109"
+],
+[
+"Quantos empregados o MEI pode ter?",
+"Até 2 empregados em 2027, cada um com 1 salário mínimo ou o piso da categoria, o que a lei mandar.",
+"LC 238/2026 (LC 123, art. 18-C)"
+],
+[
+"Quanto custa o empregado além do salário?",
+"3% de INSS patronal + 8% de FGTS = 11% da folha. EXEMPLO mínimo: 0,11 × R$ 1.743 = R$ 191,73/mês.",
+"LC 123, art. 18-C, §1º, III (3%)"
+],
+[
+"Com empregado, o que mais entra?",
+"ESocial: admissão, folha, férias e desligamento informados; sem empregado, MEI não usa eSocial.",
+"LC 123, art. 18-C, §§1º a 4º"
+],
+[
+"Passou do limite em até 20% em 2027?",
+"Até R$ 132.000: comunica, paga diferença sobre o excesso e sai do MEI em 1º de janeiro de 2028.",
+"LC 123, art. 18-A, §7º, III, a e §10"
+],
+[
+"Passou do limite em mais de 20%?",
+"Acima de R$ 132.000: desenquadramento retroage a 1º de janeiro de 2027, recolhendo como Simples desde então.",
+"LC 123, art. 18-A, §7º, III, b"
+],
+[
+"Prazo para comunicar o excesso?",
+"Até o último dia útil do mês seguinte ao excesso; sem comunicar, a Receita desenquadra de ofício.",
+"LC 123, art. 18-A, §§7º e 8º"
+],
+[
+"Outros motivos para sair do MEI?",
+"Ter sócio, participar de outra empresa, abrir filial, ocupação não permitida ou mais de 2 empregados.",
+"LC 123, art. 18-A, §4º e art. 18-C"
+]
+],
+"Q": [
+[
+"Troca de tomada (mesma especificação)",
+"Com limite: só circuito desligado e testado; fio danificado ou dúvida, chame um profissional.",
+"Pode: executar em baixa tensão, desenergizado; não assina projeto nem laudo.",
+"Pode: executar e responder pelo serviço, na modalidade eletrotécnica.",
+"Pode: executar ou responder, se eletricista ou modalidade compatível.",
+"Nenhum (morador ou eletricista); TRT (técnico); ART (engenheiro).",
+"NR-10, itens 10.8.1 a 10.8.4; Lei 13.639/2018, arts. 16 a 19; Lei 6.496/1977, art. 1º"
+],
+[
+"Quadro de distribuição (montar, trocar, ampliar)",
+"Não pode: chame um profissional; não abra nem altere quadro energizado.",
+"Com limite: executa baixa tensão conforme projeto; não assina projeto nem laudo.",
+"Com limite: projeta e dirige até 800 kVA de demanda; emite TRT.",
+"Pode: projeta, executa e responde, se modalidade compatível; emite ART.",
+"TRT (técnico) ou ART (engenheiro) quando assina; nenhum do eletricista sem conselho.",
+"Decreto 90.922/1985, art. 4º, §2º; Res. CFT 74/2019, arts. 3º, VI e 5º; NR-10, item 10.8"
+],
+[
+"Entrada de energia / padrão da distribuidora",
+"Não pode: chame um profissional; não mexa no ramal nem no medidor.",
+"Com limite: executa o lado do consumidor; ligação e aumento de carga podem exigir responsável técnico.",
+"Com limite: projeta e dirige até 800 kVA; responde com TRT perante a distribuidora.",
+"Pode: projeta, executa e responde; ART para a distribuidora.",
+"TRT ou ART do responsável técnico, quando a distribuidora exigir; nenhum sem assinatura.",
+"ANEEL Res. 1.000/2021, art. 33; Decreto 90.922/1985, art. 4º, §2º; Res. CFT 74/2019, art. 5º"
+],
+[
+"Projeto elétrico (assinar)",
+"Não pode: não assina projeto; contrate técnico ou engenheiro.",
+"Não pode: pode desenhar croqui de execução, mas não assina projeto oficial.",
+"Com limite: assina até 800 kVA de demanda, qualquer tensão; emite TRT.",
+"Pode: assina sem limite de 800 kVA, se modalidade compatível; emite ART.",
+"TRT (técnico) ou ART (engenheiro); projeto sem um dos dois não é oficial.",
+"Decreto 90.922/1985, art. 4º, §2º; Res. CFT 74/2019, arts. 1º, V, 3º, VI e 5º; Lei 5.194/1966, art. 7º"
+],
+[
+"Laudo técnico (assinar)",
+"Não pode: não assina laudo; contrate técnico ou engenheiro.",
+"Não pode: pode medir e relatar o achado, mas não assina laudo.",
+"Com limite: emite laudo da sua modalidade até 800 kVA; emite TRT.",
+"Pode: emite laudo se modalidade compatível; emite ART.",
+"TRT (técnico) ou ART (engenheiro) junto do laudo.",
+"Res. CFT 74/2019, arts. 2º, VII, 3º, XIV e 5º; Lei 5.194/1966, art. 7º, c; Lei 13.639/2018, arts. 16 a 19"
+],
+[
+"Solar fotovoltaico (projeto, instalação, homologação)",
+"Não pode: chame um profissional; não ligue inversor nem placa por conta própria.",
+"Com limite: monta e liga baixa tensão conforme projeto; não assina projeto nem homologação.",
+"Com limite: projeta e executa até 800 kVA; TRT para a distribuidora.",
+"Pode: projeta, executa e homologa, se modalidade compatível; ART.",
+"TRT ou ART do responsável técnico para conexão na distribuidora.",
+"Res. CFT 74/2019, arts. 3º, IV, c e 5º; ANEEL Res. 1.000/2021, art. 33; Lei 6.496/1977, art. 1º"
+],
+[
+"Carregador de carro elétrico (circuito dedicado)",
+"Não pode: chame um profissional; não puxe circuito novo do quadro.",
+"Com limite: executa baixa tensão conforme manual e projeto; não assina projeto.",
+"Com limite: projeta e executa até 800 kVA; TRT se prédio ou distribuidora exigir.",
+"Pode: projeta e executa, se modalidade compatível; ART se exigida.",
+"TRT ou ART quando condomínio, prédio ou distribuidora exigir; senão, nenhum do eletricista.",
+"Res. CFT 74/2019, arts. 3º, VI e 5º; NR-10, item 10.8; Lei 5.194/1966, art. 7º"
+],
+[
+"Gerador (instalação e ligação)",
+"Não pode: chame um profissional; não ligue gerador direto na rede da casa.",
+"Com limite: liga baixa tensão com chave de transferência, conforme projeto; gás, chame um profissional.",
+"Com limite: projeta e executa até 800 kVA, inclusive grupo gerador; emite TRT.",
+"Pode: projeta e executa, se modalidade compatível; emite ART.",
+"TRT (técnico) ou ART (engenheiro) quando assina projeto ou execução.",
+"Res. CFT 74/2019, arts. 3º, III, XIII e 5º; NR-10, item 10.8; Lei 5.194/1966, art. 7º"
+],
+[
+"Para-raios / SPDA (projeto, instalação, laudo)",
+"Não pode: chame um profissional; não suba no telhado nem mexa no aterramento.",
+"Com limite: executa a instalação conforme projeto assinado; não projeta nem lauda.",
+"Com limite: projeta, instala e lauda SPDA até 800 kVA da instalação; emite TRT.",
+"Pode: projeta, instala e lauda, se modalidade compatível; emite ART.",
+"TRT (técnico) ou ART (engenheiro) no projeto e no laudo.",
+"Res. CFT 74/2019, arts. 3º, XIII, XIV e 5º; Lei 5.194/1966, art. 7º, c"
+],
+[
+"Prédio / condomínio (áreas comuns e prumadas)",
+"Não pode: chame um profissional; área comum é do condomínio, não do morador.",
+"Com limite: manutenção em baixa tensão com autorização do síndico; não assina projeto nem laudo.",
+"Com limite: projeta e dirige até 800 kVA de demanda do prédio; emite TRT.",
+"Pode: projeta, executa e lauda, se modalidade compatível; emite ART.",
+"TRT ou ART do responsável técnico; autorização escrita do síndico para executar.",
+"Res. CFT 74/2019, arts. 3º, VI e 5º; NR-10, itens 10.8.4 a 10.8.6; Lei 5.194/1966, art. 7º"
+],
+[
+"Indústria (manutenção e instalação)",
+"Não pode: chame um profissional; só pessoal autorizado da empresa intervém.",
+"Com limite: baixa tensão, com autorização formal da empresa e NR-10 válido; não assina projeto.",
+"Com limite: projeta e dirige até 800 kVA; acima disso, engenheiro; emite TRT.",
+"Pode: projeta, executa e responde, se modalidade compatível; emite ART.",
+"TRT ou ART do responsável técnico; autorização formal da empresa para quem executa.",
+"Decreto 90.922/1985, art. 4º, §2º; Res. CFT 74/2019, arts. 3º, VI, IX e 5º; NR-10, item 10.8"
+],
+[
+"Média tensão (cabine, subestação, ramal)",
+"Não pode: chame um profissional; nunca abra cabine nem chegue perto de barramento.",
+"Com limite: só em equipe autorizada, sob profissional habilitado, com curso SEP; nunca sozinho nem assina.",
+"Com limite: projeta e dirige até 800 kVA, qualquer tensão, com autorização NR-10; emite TRT.",
+"Pode: projeta e responde, se eletricista, com equipe autorizada NR-10; emite ART.",
+"TRT (técnico, até 800 kVA) ou ART (engenheiro); autorização NR-10 de cada trabalhador.",
+"Res. CFT 74/2019, arts. 3º, I, II, XI e 5º, alterado pela Res. 94/2020; NR-10, itens 10.8.4 a 10.8.8"
+]
+],
+"H": [
+[
+"Seu salário (retirada)",
+"Defina quanto quer tirar por mês, como salário; não é o que sobra no fim.",
+"4000",
+"Trabalhar sem salário e chamar o resto de lucro."
+],
+[
+"Ferramenta (compra e troca)",
+"Some preço das ferramentas e divida pelos meses de vida útil: EXEMPLO R$ 3.600 ÷ 24 meses.",
+"150",
+"Só contar ferramenta quando quebra, sem reserva."
+],
+[
+"Reposição e consumível",
+"Média mensal de broca, disco, fita, conector, pilha e material miúdo que você fornece.",
+"100",
+"Embutir consumível no material do cliente sem avisar."
+],
+[
+"Carro (sem combustível)",
+"Seguro + IPVA + manutenção + pneus do ano, dividido por 12; parte de uso do trabalho.",
+"400",
+"Contar só combustível e esquecer seguro e conserto."
+],
+[
+"Combustível e deslocamento",
+"Km médio do mês ÷ consumo do carro × preço do litro, mais pedágio e estacionamento.",
+"600",
+"Cobrar visita pelo preço do litro, sem km rodado."
+],
+[
+"Telefone e internet",
+"Plano do celular e internet usados para orçamento, nota e cliente, no mês.",
+"100",
+"Não contar porque já pagava antes de ser MEI."
+],
+[
+"DAS do MEI",
+"Valor fixo do mês: EXEMPLO serviços de mar/2027, R$ 93,15 (aba LUNA MEI).",
+"93.15",
+"Esquecer o DAS porque é pequeno."
+],
+[
+"Seguro",
+"Seguro do carro, ferramenta ou responsabilidade civil do ano, dividido por 12.",
+"80",
+"Achar que seguro é luxo e pagar prejuízo do bolso."
+],
+[
+"EPI e uniforme",
+"Luva, óculos, bota, capacete e uniforme do ano, dividido por 12.",
+"60",
+"Usar EPI vencido para economizar na hora."
+],
+[
+"Férias e 13º (reserva)",
+"EXEMPLO: (salário + 1/3) ÷ 12 = (R$ 4.000 + R$ 1.333) ÷ 12, arredondado.",
+"444",
+"Tirar férias sem reserva e voltar endividado."
+],
+[
+"Ida sem fechar negócio",
+"Visitas e orçamentos não fechados do mês: combustível e tempo, média dos últimos meses.",
+"150",
+"Cobrar só de quem fecha e absorver o resto calado."
+],
+[
+"Garantia (retorno sem cobrar)",
+"Reserve percentual do faturamento: EXEMPLO 2% de R$ 8.000 para retorno e retrabalho.",
+"160",
+"Prometer garantia sem reserva para voltar de graça."
+],
+[
+"Hora sem serviço",
+"Não entra em R$: ela reduz as horas vendáveis. Orçamento, compra e papelada comem o dia.",
+"0",
+"Dividir custo por 176 h achando que vende todas."
+]
+],
+"T": {
+"cabo": {
+"PVC 70 C|A1|condutores isolados em eletroduto em parede isolante|2": {
+"1.5": "14.5",
+"2.5": "19.5",
+"4": "26",
+"6": "34",
+"10": "46",
+"16": "61",
+"25": "80",
+"35": "99",
+"50": "119",
+"70": "151",
+"95": "182",
+"120": "210"
+},
+"PVC 70 C|A1|condutores isolados em eletroduto em parede isolante|3": {
+"1.5": "13.5",
+"2.5": "18",
+"4": "24",
+"6": "31",
+"10": "42",
+"16": "56",
+"25": "73",
+"35": "89",
+"50": "108",
+"70": "136",
+"95": "164",
+"120": "188"
+},
+"PVC 70 C|B1|condutores isolados ou cabos unipolares em eletroduto|2": {
+"1.5": "17.5",
+"2.5": "24",
+"4": "32",
+"6": "41",
+"10": "57",
+"16": "76",
+"25": "101",
+"35": "125",
+"50": "151",
+"70": "192",
+"95": "232",
+"120": "269"
+},
+"PVC 70 C|B1|condutores isolados ou cabos unipolares em eletroduto|3": {
+"1.5": "15.5",
+"2.5": "21",
+"4": "28",
+"6": "36",
+"10": "50",
+"16": "68",
+"25": "89",
+"35": "110",
+"50": "134",
+"70": "171",
+"95": "207",
+"120": "239"
+},
+"PVC 70 C|B2|cabo multipolar em eletroduto|2": {
+"1.5": "16.5",
+"2.5": "23",
+"4": "30",
+"6": "38",
+"10": "52",
+"16": "69",
+"25": "90",
+"35": "111",
+"50": "133",
+"70": "168",
+"95": "201",
+"120": "232"
+},
+"PVC 70 C|B2|cabo multipolar em eletroduto|3": {
+"1.5": "15",
+"2.5": "20",
+"4": "27",
+"6": "34",
+"10": "46",
+"16": "62",
+"25": "80",
+"35": "99",
+"50": "118",
+"70": "149",
+"95": "179",
+"120": "206"
+},
+"PVC 70 C|C|cabo unipolar ou multipolar sobre parede/teto ou bandeja nao perfurada|2": {
+"1.5": "19.5",
+"2.5": "27",
+"4": "36",
+"6": "46",
+"10": "63",
+"16": "85",
+"25": "112",
+"35": "138",
+"50": "168",
+"70": "213",
+"95": "258",
+"120": "299"
+},
+"PVC 70 C|C|cabo unipolar ou multipolar sobre parede/teto ou bandeja nao perfurada|3": {
+"1.5": "17.5",
+"2.5": "24",
+"4": "32",
+"6": "41",
+"10": "57",
+"16": "76",
+"25": "96",
+"35": "119",
+"50": "144",
+"70": "184",
+"95": "223",
+"120": "259"
+},
+"PVC 70 C|D|cabo unipolar ou multipolar enterrado (solo 20 C)|2": {
+"1.5": "22",
+"2.5": "29",
+"4": "38",
+"6": "47",
+"10": "63",
+"16": "81",
+"25": "104",
+"35": "125",
+"50": "148",
+"70": "183",
+"95": "216",
+"120": "246"
+},
+"PVC 70 C|D|cabo unipolar ou multipolar enterrado (solo 20 C)|3": {
+"1.5": "18",
+"2.5": "24",
+"4": "31",
+"6": "39",
+"10": "52",
+"16": "67",
+"25": "86",
+"35": "103",
+"50": "122",
+"70": "151",
+"95": "179",
+"120": "203"
+},
+"PVC 70 C|E|cabo multipolar ao ar livre|2": {
+"1.5": "22",
+"2.5": "30",
+"4": "40",
+"6": "51",
+"10": "70",
+"16": "94",
+"25": "119",
+"35": "148",
+"50": "180",
+"70": "232",
+"95": "282",
+"120": "328"
+},
+"PVC 70 C|E|cabo multipolar ao ar livre|3": {
+"1.5": "18.5",
+"2.5": "25",
+"4": "34",
+"6": "43",
+"10": "60",
+"16": "80",
+"25": "101",
+"35": "126",
+"50": "153",
+"70": "196",
+"95": "238",
+"120": "276"
+},
+"PVC 70 C|F|2 cabos unipolares justapostos no mesmo plano|2": {
+"1.5": "22",
+"2.5": "31",
+"4": "41",
+"6": "53",
+"10": "73",
+"16": "99",
+"25": "131",
+"35": "162",
+"50": "196",
+"70": "251",
+"95": "304",
+"120": "352"
+},
+"PVC 70 C|F|3 cabos unipolares justapostos no mesmo plano|3": {
+"1.5": "17",
+"2.5": "24",
+"4": "33",
+"6": "43",
+"10": "60",
+"16": "82",
+"25": "110",
+"35": "137",
+"50": "167",
+"70": "216",
+"95": "264",
+"120": "308"
+},
+"PVC 70 C|F|3 cabos unipolares em trifolio|3": {
+"1.5": "18",
+"2.5": "25",
+"4": "34",
+"6": "45",
+"10": "63",
+"16": "85",
+"25": "114",
+"35": "143",
+"50": "174",
+"70": "225",
+"95": "275",
+"120": "321"
+},
+"EPR/XLPE 90 C|A1|condutores isolados em eletroduto em parede isolante|2": {
+"1.5": "19",
+"2.5": "26",
+"4": "35",
+"6": "45",
+"10": "61",
+"16": "81",
+"25": "106",
+"35": "131",
+"50": "158",
+"70": "200",
+"95": "241",
+"120": "278"
+},
+"EPR/XLPE 90 C|A1|condutores isolados em eletroduto em parede isolante|3": {
+"1.5": "17",
+"2.5": "23",
+"4": "31",
+"6": "40",
+"10": "54",
+"16": "73",
+"25": "95",
+"35": "117",
+"50": "141",
+"70": "179",
+"95": "216",
+"120": "249"
+},
+"EPR/XLPE 90 C|B1|condutores isolados ou cabos unipolares em eletroduto|2": {
+"1.5": "23",
+"2.5": "31",
+"4": "42",
+"6": "54",
+"10": "75",
+"16": "100",
+"25": "133",
+"35": "164",
+"50": "198",
+"70": "253",
+"95": "306",
+"120": "354"
+},
+"EPR/XLPE 90 C|B1|condutores isolados ou cabos unipolares em eletroduto|3": {
+"1.5": "20",
+"2.5": "28",
+"4": "37",
+"6": "48",
+"10": "66",
+"16": "88",
+"25": "117",
+"35": "144",
+"50": "175",
+"70": "222",
+"95": "269",
+"120": "312"
+},
+"EPR/XLPE 90 C|B2|cabo multipolar em eletroduto|2": {
+"1.5": "22",
+"2.5": "30",
+"4": "40",
+"6": "51",
+"10": "69",
+"16": "91",
+"25": "119",
+"35": "146",
+"50": "175",
+"70": "221",
+"95": "265",
+"120": "305"
+},
+"EPR/XLPE 90 C|B2|cabo multipolar em eletroduto|3": {
+"1.5": "19.5",
+"2.5": "26",
+"4": "35",
+"6": "44",
+"10": "60",
+"16": "80",
+"25": "105",
+"35": "128",
+"50": "154",
+"70": "194",
+"95": "233",
+"120": "268"
+},
+"EPR/XLPE 90 C|C|cabo unipolar ou multipolar sobre parede/teto ou bandeja nao perfurada|2": {
+"1.5": "24",
+"2.5": "33",
+"4": "45",
+"6": "58",
+"10": "80",
+"16": "107",
+"25": "138",
+"35": "171",
+"50": "209",
+"70": "269",
+"95": "328",
+"120": "382"
+},
+"EPR/XLPE 90 C|C|cabo unipolar ou multipolar sobre parede/teto ou bandeja nao perfurada|3": {
+"1.5": "22",
+"2.5": "30",
+"4": "40",
+"6": "52",
+"10": "71",
+"16": "96",
+"25": "119",
+"35": "147",
+"50": "179",
+"70": "229",
+"95": "278",
+"120": "322"
+},
+"EPR/XLPE 90 C|D|cabo unipolar ou multipolar enterrado (solo 20 C)|2": {
+"1.5": "26",
+"2.5": "34",
+"4": "44",
+"6": "56",
+"10": "73",
+"16": "95",
+"25": "121",
+"35": "146",
+"50": "173",
+"70": "213",
+"95": "252",
+"120": "287"
+},
+"EPR/XLPE 90 C|D|cabo unipolar ou multipolar enterrado (solo 20 C)|3": {
+"1.5": "22",
+"2.5": "29",
+"4": "37",
+"6": "46",
+"10": "61",
+"16": "79",
+"25": "101",
+"35": "122",
+"50": "144",
+"70": "178",
+"95": "211",
+"120": "240"
+},
+"EPR/XLPE 90 C|E|cabo multipolar ao ar livre|2": {
+"1.5": "26",
+"2.5": "36",
+"4": "49",
+"6": "63",
+"10": "86",
+"16": "115",
+"25": "149",
+"35": "185",
+"50": "225",
+"70": "289",
+"95": "352",
+"120": "410"
+},
+"EPR/XLPE 90 C|E|cabo multipolar ao ar livre|3": {
+"1.5": "23",
+"2.5": "32",
+"4": "42",
+"6": "54",
+"10": "75",
+"16": "100",
+"25": "127",
+"35": "158",
+"50": "192",
+"70": "246",
+"95": "298",
+"120": "346"
+},
+"EPR/XLPE 90 C|F|2 cabos unipolares justapostos no mesmo plano|2": {
+"1.5": "27",
+"2.5": "37",
+"4": "50",
+"6": "65",
+"10": "90",
+"16": "121",
+"25": "161",
+"35": "200",
+"50": "242",
+"70": "310",
+"95": "377",
+"120": "437"
+},
+"EPR/XLPE 90 C|F|3 cabos unipolares justapostos no mesmo plano|3": {
+"1.5": "21",
+"2.5": "29",
+"4": "40",
+"6": "53",
+"10": "74",
+"16": "101",
+"25": "135",
+"35": "169",
+"50": "207",
+"70": "268",
+"95": "328",
+"120": "383"
+},
+"EPR/XLPE 90 C|F|3 cabos unipolares em trifolio|3": {
+"1.5": "22",
+"2.5": "30",
+"4": "42",
+"6": "55",
+"10": "77",
+"16": "105",
+"25": "141",
+"35": "176",
+"50": "216",
+"70": "279",
+"95": "342",
+"120": "400"
+}
+},
+"fator": {
+"TEMPERATURA|ar, linha nao subterranea|PVC 70 C": [
+[
+"10",
+"1.22"
+],
+[
+"15",
+"1.17"
+],
+[
+"20",
+"1.12"
+],
+[
+"25",
+"1.06"
+],
+[
+"30",
+"1"
+],
+[
+"35",
+"0.94"
+],
+[
+"40",
+"0.87"
+],
+[
+"45",
+"0.79"
+],
+[
+"50",
+"0.71"
+],
+[
+"55",
+"0.61"
+],
+[
+"60",
+"0.5"
+]
+],
+"TEMPERATURA|ar, linha nao subterranea|EPR/XLPE 90 C": [
+[
+"10",
+"1.15"
+],
+[
+"15",
+"1.12"
+],
+[
+"20",
+"1.08"
+],
+[
+"25",
+"1.04"
+],
+[
+"30",
+"1"
+],
+[
+"35",
+"0.96"
+],
+[
+"40",
+"0.91"
+],
+[
+"45",
+"0.87"
+],
+[
+"50",
+"0.82"
+],
+[
+"55",
+"0.76"
+],
+[
+"60",
+"0.71"
+],
+[
+"65",
+"0.65"
+],
+[
+"70",
+"0.58"
+],
+[
+"75",
+"0.5"
+],
+[
+"80",
+"0.41"
+]
+],
+"TEMPERATURA|solo, linha subterranea|PVC 70 C": [
+[
+"10",
+"1.1"
+],
+[
+"15",
+"1.05"
+],
+[
+"20",
+"1"
+],
+[
+"25",
+"0.95"
+],
+[
+"30",
+"0.89"
+],
+[
+"35",
+"0.84"
+],
+[
+"40",
+"0.77"
+],
+[
+"45",
+"0.71"
+],
+[
+"50",
+"0.63"
+],
+[
+"55",
+"0.55"
+],
+[
+"60",
+"0.45"
+]
+],
+"TEMPERATURA|solo, linha subterranea|EPR/XLPE 90 C": [
+[
+"10",
+"1.07"
+],
+[
+"15",
+"1.04"
+],
+[
+"20",
+"1"
+],
+[
+"25",
+"0.96"
+],
+[
+"30",
+"0.93"
+],
+[
+"35",
+"0.89"
+],
+[
+"40",
+"0.85"
+],
+[
+"45",
+"0.8"
+],
+[
+"50",
+"0.76"
+],
+[
+"55",
+"0.71"
+],
+[
+"60",
+"0.65"
+],
+[
+"65",
+"0.6"
+],
+[
+"70",
+"0.53"
+],
+[
+"75",
+"0.46"
+],
+[
+"80",
+"0.38"
+]
+],
+"AGRUPAMENTO|ref. 1 - em feixe, embutido ou conduto fechado (metodos A a F)|PVC e EPR/XLPE": [
+[
+"1",
+"1"
+],
+[
+"2",
+"0.8"
+],
+[
+"3",
+"0.7"
+],
+[
+"4",
+"0.65"
+],
+[
+"5",
+"0.6"
+],
+[
+"6",
+"0.57"
+],
+[
+"7",
+"0.54"
+],
+[
+"8",
+"0.52"
+],
+[
+"9 a 11",
+"0.5"
+],
+[
+"12 a 15",
+"0.45"
+],
+[
+"16 a 19",
+"0.41"
+],
+[
+"20 ou mais",
+"0.38"
+]
+],
+"AGRUPAMENTO|ref. 2 - camada unica sobre parede, piso, bandeja nao perfurada ou prateleira (metodo C)|PVC e EPR/XLPE": [
+[
+"1",
+"1"
+],
+[
+"2",
+"0.85"
+],
+[
+"3",
+"0.79"
+],
+[
+"4",
+"0.75"
+],
+[
+"5",
+"0.73"
+],
+[
+"6",
+"0.72"
+],
+[
+"7",
+"0.72"
+],
+[
+"8",
+"0.71"
+],
+[
+"9",
+"0.7"
+]
+],
+"AGRUPAMENTO|ref. 3 - camada unica no teto (metodo C)|PVC e EPR/XLPE": [
+[
+"1",
+"0.95"
+],
+[
+"2",
+"0.81"
+],
+[
+"3",
+"0.72"
+],
+[
+"4",
+"0.68"
+],
+[
+"5",
+"0.66"
+],
+[
+"6",
+"0.64"
+],
+[
+"7",
+"0.63"
+],
+[
+"8",
+"0.62"
+],
+[
+"9",
+"0.61"
+]
+],
+"AGRUPAMENTO|ref. 4 - camada unica em bandeja perfurada (metodos E e F)|PVC e EPR/XLPE": [
+[
+"1",
+"1"
+],
+[
+"2",
+"0.88"
+],
+[
+"3",
+"0.82"
+],
+[
+"4",
+"0.77"
+],
+[
+"5",
+"0.75"
+],
+[
+"6",
+"0.73"
+],
+[
+"7",
+"0.73"
+],
+[
+"8",
+"0.72"
+],
+[
+"9",
+"0.72"
+]
+],
+"AGRUPAMENTO|ref. 5 - camada unica sobre leito ou suporte (metodos E e F)|PVC e EPR/XLPE": [
+[
+"1",
+"1"
+],
+[
+"2",
+"0.87"
+],
+[
+"3",
+"0.82"
+],
+[
+"4",
+"0.8"
+],
+[
+"5",
+"0.8"
+],
+[
+"6",
+"0.79"
+],
+[
+"7",
+"0.79"
+],
+[
+"8",
+"0.78"
+],
+[
+"9",
+"0.78"
+]
+],
+"AGRUPAMENTO|mais de uma camada, metodos C, E e F; 2 camadas|PVC e EPR/XLPE": [
+[
+"2",
+"0.68"
+],
+[
+"3",
+"0.62"
+],
+[
+"4 ou 5",
+"0.6"
+],
+[
+"6 a 8",
+"0.58"
+],
+[
+"9 ou mais",
+"0.56"
+]
+],
+"AGRUPAMENTO|mais de uma camada, metodos C, E e F; 3 camadas|PVC e EPR/XLPE": [
+[
+"2",
+"0.62"
+],
+[
+"3",
+"0.57"
+],
+[
+"4 ou 5",
+"0.55"
+],
+[
+"6 a 8",
+"0.53"
+],
+[
+"9 ou mais",
+"0.51"
+]
+],
+"AGRUPAMENTO|mais de uma camada, metodos C, E e F; 4 ou 5 camadas|PVC e EPR/XLPE": [
+[
+"2",
+"0.6"
+],
+[
+"3",
+"0.55"
+],
+[
+"4 ou 5",
+"0.52"
+],
+[
+"6 a 8",
+"0.51"
+],
+[
+"9 ou mais",
+"0.49"
+]
+],
+"AGRUPAMENTO|mais de uma camada, metodos C, E e F; 6 a 8 camadas|PVC e EPR/XLPE": [
+[
+"2",
+"0.58"
+],
+[
+"3",
+"0.53"
+],
+[
+"4 ou 5",
+"0.51"
+],
+[
+"6 a 8",
+"0.49"
+],
+[
+"9 ou mais",
+"0.48"
+]
+],
+"AGRUPAMENTO|mais de uma camada, metodos C, E e F; 9 ou mais camadas|PVC e EPR/XLPE": [
+[
+"2",
+"0.56"
+],
+[
+"3",
+"0.51"
+],
+[
+"4 ou 5",
+"0.49"
+],
+[
+"6 a 8",
+"0.48"
+],
+[
+"9 ou mais",
+"0.46"
+]
+],
+"AGRUPAMENTO|cabos diretamente enterrados, metodo D; 2 circuitos|PVC e EPR/XLPE": [
+[
+"nula",
+"0.75"
+],
+[
+"1 diametro de cabo",
+"0.8"
+],
+[
+"0.125",
+"0.85"
+],
+[
+"0.25",
+"0.9"
+],
+[
+"0.5",
+"0.9"
+]
+],
+"AGRUPAMENTO|cabos diretamente enterrados, metodo D; 3 circuitos|PVC e EPR/XLPE": [
+[
+"nula",
+"0.65"
+],
+[
+"1 diametro de cabo",
+"0.7"
+],
+[
+"0.125",
+"0.75"
+],
+[
+"0.25",
+"0.8"
+],
+[
+"0.5",
+"0.85"
+]
+],
+"AGRUPAMENTO|cabos diretamente enterrados, metodo D; 4 circuitos|PVC e EPR/XLPE": [
+[
+"nula",
+"0.6"
+],
+[
+"1 diametro de cabo",
+"0.6"
+],
+[
+"0.125",
+"0.7"
+],
+[
+"0.25",
+"0.75"
+],
+[
+"0.5",
+"0.8"
+]
+],
+"AGRUPAMENTO|cabos diretamente enterrados, metodo D; 5 circuitos|PVC e EPR/XLPE": [
+[
+"nula",
+"0.55"
+],
+[
+"1 diametro de cabo",
+"0.55"
+],
+[
+"0.125",
+"0.65"
+],
+[
+"0.25",
+"0.7"
+],
+[
+"0.5",
+"0.8"
+]
+],
+"AGRUPAMENTO|cabos diretamente enterrados, metodo D; 6 circuitos|PVC e EPR/XLPE": [
+[
+"nula",
+"0.5"
+],
+[
+"1 diametro de cabo",
+"0.55"
+],
+[
+"0.125",
+"0.6"
+],
+[
+"0.25",
+"0.7"
+],
+[
+"0.5",
+"0.8"
+]
+],
+"AGRUPAMENTO|cabos multipolares em eletrodutos enterrados, 1 cabo por eletroduto; 2 circuitos|PVC e EPR/XLPE": [
+[
+"nulo",
+"0.85"
+],
+[
+"0.25",
+"0.9"
+],
+[
+"0.5",
+"0.95"
+],
+[
+"1.0",
+"0.95"
+]
+],
+"AGRUPAMENTO|cabos multipolares em eletrodutos enterrados, 1 cabo por eletroduto; 3 circuitos|PVC e EPR/XLPE": [
+[
+"nulo",
+"0.75"
+],
+[
+"0.25",
+"0.85"
+],
+[
+"0.5",
+"0.9"
+],
+[
+"1.0",
+"0.95"
+]
+],
+"AGRUPAMENTO|cabos multipolares em eletrodutos enterrados, 1 cabo por eletroduto; 4 circuitos|PVC e EPR/XLPE": [
+[
+"nulo",
+"0.7"
+],
+[
+"0.25",
+"0.8"
+],
+[
+"0.5",
+"0.85"
+],
+[
+"1.0",
+"0.9"
+]
+],
+"AGRUPAMENTO|cabos multipolares em eletrodutos enterrados, 1 cabo por eletroduto; 5 circuitos|PVC e EPR/XLPE": [
+[
+"nulo",
+"0.65"
+],
+[
+"0.25",
+"0.8"
+],
+[
+"0.5",
+"0.85"
+],
+[
+"1.0",
+"0.9"
+]
+],
+"AGRUPAMENTO|cabos multipolares em eletrodutos enterrados, 1 cabo por eletroduto; 6 circuitos|PVC e EPR/XLPE": [
+[
+"nulo",
+"0.6"
+],
+[
+"0.25",
+"0.8"
+],
+[
+"0.5",
+"0.8"
+],
+[
+"1.0",
+"0.8"
+]
+],
+"AGRUPAMENTO|condutores isolados ou cabos unipolares em eletrodutos enterrados, 1 por eletroduto; 2 circuitos|PVC e EPR/XLPE": [
+[
+"nulo",
+"0.8"
+],
+[
+"0.25",
+"0.9"
+],
+[
+"0.5",
+"0.9"
+],
+[
+"1.0",
+"0.95"
+]
+],
+"AGRUPAMENTO|condutores isolados ou cabos unipolares em eletrodutos enterrados, 1 por eletroduto; 3 circuitos|PVC e EPR/XLPE": [
+[
+"nulo",
+"0.7"
+],
+[
+"0.25",
+"0.8"
+],
+[
+"0.5",
+"0.85"
+],
+[
+"1.0",
+"0.9"
+]
+],
+"AGRUPAMENTO|condutores isolados ou cabos unipolares em eletrodutos enterrados, 1 por eletroduto; 4 circuitos|PVC e EPR/XLPE": [
+[
+"nulo",
+"0.65"
+],
+[
+"0.25",
+"0.75"
+],
+[
+"0.5",
+"0.8"
+],
+[
+"1.0",
+"0.9"
+]
+],
+"AGRUPAMENTO|condutores isolados ou cabos unipolares em eletrodutos enterrados, 1 por eletroduto; 5 circuitos|PVC e EPR/XLPE": [
+[
+"nulo",
+"0.6"
+],
+[
+"0.25",
+"0.7"
+],
+[
+"0.5",
+"0.8"
+],
+[
+"1.0",
+"0.9"
+]
+],
+"AGRUPAMENTO|condutores isolados ou cabos unipolares em eletrodutos enterrados, 1 por eletroduto; 6 circuitos|PVC e EPR/XLPE": [
+[
+"nulo",
+"0.6"
+],
+[
+"0.25",
+"0.7"
+],
+[
+"0.5",
+"0.8"
+],
+[
+"1.0",
+"0.9"
+]
+]
+},
+"queda": {
+"2|monofasico|eletroduto nao magnetico|0.8": {
+"1.5": "23.3",
+"2.5": "14.3",
+"4": "8.96",
+"6": "6.03",
+"10": "3.63",
+"16": "2.32",
+"25": "1.51",
+"35": "1.12",
+"50": "0.85",
+"70": "0.62",
+"95": "0.48",
+"120": "0.4"
+},
+"2|monofasico|eletroduto nao magnetico|0.95": {
+"1.5": "27.6",
+"2.5": "16.9",
+"4": "10.6",
+"6": "7.07",
+"10": "4.23",
+"16": "2.69",
+"25": "1.71",
+"35": "1.25",
+"50": "0.94",
+"70": "0.67",
+"95": "0.5",
+"120": "0.41"
+},
+"3|trifasico|eletroduto nao magnetico|0.8": {
+"1.5": "20.2",
+"2.5": "12.4",
+"4": "7.79",
+"6": "5.25",
+"10": "3.17",
+"16": "2.03",
+"25": "1.33",
+"35": "0.98",
+"50": "0.76",
+"70": "0.55",
+"95": "0.43",
+"120": "0.36"
+},
+"3|trifasico|eletroduto nao magnetico|0.95": {
+"1.5": "23.9",
+"2.5": "14.7",
+"4": "9.15",
+"6": "6.15",
+"10": "3.67",
+"16": "2.34",
+"25": "1.49",
+"35": "1.09",
+"50": "0.82",
+"70": "0.59",
+"95": "0.44",
+"120": "0.36"
+},
+"2|monofasico|eletroduto magnetico|0.8": {
+"1.5": "23",
+"2.5": "14",
+"4": "9",
+"6": "5.87",
+"10": "3.54",
+"16": "2.27",
+"25": "1.5",
+"35": "1.12",
+"50": "0.86",
+"70": "0.64",
+"95": "0.5",
+"120": "0.42"
+},
+"2|monofasico|eletroduto magnetico|0.95": {
+"1.5": "27.4",
+"2.5": "16.8",
+"4": "10.5",
+"6": "7.03",
+"10": "4.2",
+"16": "2.73",
+"25": "1.72",
+"35": "1.25",
+"50": "0.95",
+"70": "0.67",
+"95": "0.51",
+"120": "0.42"
+},
+"3|trifasico|eletroduto magnetico|0.8": {
+"1.5": "23",
+"2.5": "14",
+"4": "9",
+"6": "5.87",
+"10": "3.54",
+"16": "2.27",
+"25": "1.5",
+"35": "1.12",
+"50": "0.86",
+"70": "0.64",
+"95": "0.5",
+"120": "0.42"
+},
+"3|trifasico|eletroduto magnetico|0.95": {
+"1.5": "27.4",
+"2.5": "16.8",
+"4": "10.5",
+"6": "7.03",
+"10": "4.2",
+"16": "2.73",
+"25": "1.72",
+"35": "1.25",
+"50": "0.95",
+"70": "0.67",
+"95": "0.51",
+"120": "0.42"
+}
+},
+"motor": {
+"trifásico 4 polos": {
+"0.25": {
+"220": [
+[
+0.97,
+"WEG"
+],
+[
+1.0,
+"Hercules"
+]
+],
+"380": [
+[
+0.56,
+"WEG"
+],
+[
+0.58,
+"Hercules"
+]
+]
+},
+"0.5": {
+"220": [
+[
+1.77,
+"WEG"
+],
+[
+1.9,
+"Hercules"
+]
+],
+"380": [
+[
+1.02,
+"WEG"
+],
+[
+1.1,
+"Hercules"
+]
+]
+},
+"0.75": {
+"220": [
+[
+2.77,
+"WEG"
+],
+[
+2.9,
+"Hercules"
+]
+],
+"380": [
+[
+1.6,
+"WEG"
+],
+[
+1.67,
+"Hercules"
+]
+]
+},
+"1": {
+"220": [
+[
+2.89,
+"WEG"
+],
+[
+3.1,
+"Hercules"
+]
+],
+"380": [
+[
+1.67,
+"WEG"
+],
+[
+1.79,
+"Hercules"
+]
+]
+},
+"1.5": {
+"220": [
+[
+4.3,
+"WEG"
+],
+[
+4.8,
+"Hercules"
+]
+],
+"380": [
+[
+2.49,
+"WEG"
+],
+[
+2.77,
+"Hercules"
+]
+]
+},
+"2": {
+"220": [
+[
+5.69,
+"WEG"
+],
+[
+6.1,
+"Hercules"
+]
+],
+"380": [
+[
+3.29,
+"WEG"
+],
+[
+3.52,
+"Hercules"
+]
+]
+},
+"3": {
+"220": [
+[
+8.25,
+"WEG"
+],
+[
+8.8,
+"Hercules"
+]
+],
+"380": [
+[
+4.78,
+"WEG"
+],
+[
+5.08,
+"Hercules"
+]
+]
+},
+"4": {
+"220": [
+[
+11.42,
+"WEG"
+],
+[
+11.1,
+"Hercules"
+]
+],
+"380": [
+[
+6.61,
+"WEG"
+],
+[
+6.4,
+"Hercules"
+]
+]
+},
+"5": {
+"220": [
+[
+14.08,
+"WEG"
+],
+[
+15.7,
+"Hercules"
+]
+],
+"380": [
+[
+8.15,
+"WEG"
+],
+[
+9.06,
+"Hercules"
+]
+]
+},
+"6": {
+"220": [
+[
+16.5,
+"WEG"
+],
+[
+16.3,
+"Hercules"
+]
+],
+"380": [
+[
+9.55,
+"WEG"
+],
+[
+9.41,
+"Hercules"
+]
+]
+},
+"7.5": {
+"220": [
+[
+20.4,
+"WEG"
+],
+[
+21.0,
+"Hercules"
+]
+],
+"380": [
+[
+11.81,
+"WEG"
+],
+[
+12.12,
+"Hercules"
+]
+]
+},
+"10": {
+"220": [
+[
+25.6,
+"WEG"
+],
+[
+25.5,
+"Hercules"
+]
+],
+"380": [
+[
+14.82,
+"WEG"
+],
+[
+14.71,
+"Hercules"
+]
+]
+},
+"12.5": {
+"220": [
+[
+31.2,
+"WEG"
+],
+[
+31.2,
+"Hercules"
+]
+],
+"380": [
+[
+18.06,
+"WEG"
+],
+[
+18.0,
+"Hercules"
+]
+]
+},
+"15": {
+"220": [
+[
+37.6,
+"WEG"
+],
+[
+39.6,
+"Hercules"
+]
+],
+"380": [
+[
+21.77,
+"WEG"
+],
+[
+22.85,
+"Hercules"
+]
+]
+},
+"20": {
+"220": [
+[
+52.2,
+"WEG"
+],
+[
+51.0,
+"Siemens"
+]
+],
+"380": [
+[
+30.22,
+"WEG"
+],
+[
+29.5,
+"Siemens"
+]
+]
+},
+"25": {
+"220": [
+[
+64.0,
+"WEG"
+],
+[
+60.0,
+"Siemens"
+]
+],
+"380": [
+[
+37.06,
+"WEG"
+],
+[
+35.0,
+"Siemens"
+]
+]
+},
+"30": {
+"220": [
+[
+76.2,
+"WEG"
+],
+[
+76.0,
+"Siemens"
+]
+],
+"380": [
+[
+44.12,
+"WEG"
+],
+[
+44.0,
+"Siemens"
+]
+]
+},
+"40": {
+"220": [
+[
+99.6,
+"WEG"
+],
+[
+99.0,
+"Siemens"
+]
+],
+"380": [
+[
+57.67,
+"WEG"
+],
+[
+57.0,
+"Siemens"
+]
+]
+},
+"50": {
+"220": [
+[
+122.4,
+"WEG"
+],
+[
+125.0,
+"Siemens"
+]
+],
+"380": [
+[
+70.87,
+"WEG"
+],
+[
+73.0,
+"Siemens"
+]
+]
+}
+},
+"monofásico 4 polos": {
+"0.25": {
+"127": [
+[
+5.5,
+"WEG"
+]
+],
+"220": [
+[
+2.5,
+"WEG"
+],
+[
+2.6,
+"Hercules"
+]
+]
+},
+"0.5": {
+"127": [
+[
+8.0,
+"WEG"
+]
+],
+"220": [
+[
+3.8,
+"WEG"
+],
+[
+4.5,
+"Hercules"
+]
+]
+},
+"0.75": {
+"127": [
+[
+12.5,
+"WEG"
+]
+],
+"220": [
+[
+5.5,
+"WEG"
+],
+[
+5.5,
+"Hercules"
+]
+]
+},
+"1": {
+"127": [
+[
+15.0,
+"WEG"
+]
+],
+"220": [
+[
+7.5,
+"WEG"
+],
+[
+7.2,
+"Hercules"
+]
+]
+},
+"1.5": {
+"127": [
+[
+20.2,
+"WEG"
+]
+],
+"220": [
+[
+9.37,
+"WEG"
+],
+[
+10.7,
+"Hercules"
+]
+]
+},
+"2": {
+"127": [
+[
+29.0,
+"WEG"
+]
+],
+"220": [
+[
+13.5,
+"WEG"
+],
+[
+13.7,
+"Hercules"
+]
+]
+},
+"3": {
+"220": [
+[
+15.7,
+"Hercules"
+]
+]
+},
+"4": {
+"220": [
+[
+17.8,
+"Hercules"
+]
+]
+},
+"5": {
+"220": [
+[
+22.9,
+"Hercules"
+]
+]
+}
+}
+},
+"duto": [
+[
+"corrugado leve amarelo",
+"Di minimo NBR 15465 (qualquer marca)",
+"20 mm (1/2\")",
+"14.00",
+"9",
+"6",
+"4",
+"3",
+"1"
+],
+[
+"corrugado leve amarelo",
+"Di minimo NBR 15465 (qualquer marca)",
+"25 mm (3/4\")",
+"18.00",
+"15",
+"11",
+"8",
+"6",
+"3"
+],
+[
+"corrugado leve amarelo",
+"Di minimo NBR 15465 (qualquer marca)",
+"32 mm (1\")",
+"24.00",
+"27",
+"19",
+"14",
+"11",
+"6"
+],
+[
+"corrugado reforcado laranja",
+"Di minimo NBR 15465 (qualquer marca)",
+"20 mm (1/2\")",
+"14.00",
+"9",
+"6",
+"4",
+"3",
+"1"
+],
+[
+"corrugado reforcado laranja",
+"Di minimo NBR 15465 (qualquer marca)",
+"25 mm (3/4\")",
+"18.00",
+"15",
+"11",
+"8",
+"6",
+"3"
+],
+[
+"corrugado reforcado laranja",
+"Di minimo NBR 15465 (qualquer marca)",
+"32 mm (1\")",
+"24.00",
+"27",
+"19",
+"14",
+"11",
+"6"
+],
+[
+"corrugado reforcado laranja",
+"Tigre Tigreflex Reforcado Di do fabricante",
+"20 mm (1/2\")",
+"14.60",
+"10",
+"7",
+"5",
+"4",
+"1"
+],
+[
+"corrugado reforcado laranja",
+"Tigre Tigreflex Reforcado Di do fabricante",
+"25 mm (3/4\")",
+"18.60",
+"16",
+"11",
+"8",
+"6",
+"3"
+],
+[
+"corrugado reforcado laranja",
+"Tigre Tigreflex Reforcado Di do fabricante",
+"32 mm (1\")",
+"25.40",
+"30",
+"22",
+"16",
+"12",
+"7"
+],
+[
+"PVC rigido roscavel",
+"Di minimo NBR 15465 (qualquer marca)",
+"DN20",
+"15.90",
+"12",
+"8",
+"6",
+"4",
+"2"
+],
+[
+"PVC rigido roscavel",
+"Di minimo NBR 15465 (qualquer marca)",
+"DN25",
+"20.50",
+"19",
+"14",
+"10",
+"8",
+"4"
+],
+[
+"PVC rigido roscavel",
+"Di minimo NBR 15465 (qualquer marca)",
+"DN32",
+"26.70",
+"33",
+"24",
+"17",
+"14",
+"8"
+],
+[
+"PVC rigido roscavel",
+"Di minimo NBR 15465 (qualquer marca)",
+"DN40",
+"33.90",
+"54",
+"39",
+"28",
+"22",
+"13"
+],
+[
+"PVC rigido roscavel",
+"Di minimo NBR 15465 (qualquer marca)",
+"DN50",
+"42.60",
+"86",
+"62",
+"45",
+"35",
+"20"
+],
+[
+"PVC rigido roscavel",
+"Di minimo NBR 15465 (qualquer marca)",
+"DN60",
+"52.00",
+"128",
+"93",
+"67",
+"53",
+"31"
+],
+[
+"metalico galvanizado medio",
+"Elecon DE minimo e parede; Di por conta",
+"1/2\"",
+"18.20",
+"15",
+"11",
+"8",
+"6",
+"3"
+],
+[
+"metalico galvanizado medio",
+"Elecon DE minimo e parede; Di por conta",
+"3/4\"",
+"23.40",
+"26",
+"18",
+"13",
+"10",
+"6"
+],
+[
+"metalico galvanizado medio",
+"Elecon DE minimo e parede; Di por conta",
+"1\"",
+"29.70",
+"41",
+"30",
+"22",
+"17",
+"10"
+],
+[
+"metalico galvanizado medio",
+"Elecon DE minimo e parede; Di por conta",
+"1 1/4\"",
+"38.70",
+"71",
+"51",
+"37",
+"29",
+"17"
+],
+[
+"metalico galvanizado medio",
+"Elecon DE minimo e parede; Di por conta",
+"1 1/2\"",
+"44.80",
+"95",
+"69",
+"50",
+"39",
+"23"
+],
+[
+"metalico galvanizado medio",
+"Elecon DE minimo e parede; Di por conta",
+"2\"",
+"56.60",
+"152",
+"110",
+"80",
+"63",
+"36"
+],
+[
+"metalico galvanizado pesado NBR 5624",
+"DE minimo e parede de norma/catalogo; Di por conta",
+"1/2\"",
+"17.00",
+"13",
+"10",
+"7",
+"5",
+"3"
+],
+[
+"metalico galvanizado pesado NBR 5624",
+"DE minimo e parede de norma/catalogo; Di por conta",
+"3/4\"",
+"22.20",
+"23",
+"17",
+"12",
+"9",
+"5"
+],
+[
+"metalico galvanizado pesado NBR 5624",
+"DE minimo e parede de norma/catalogo; Di por conta",
+"1\"",
+"28.50",
+"38",
+"28",
+"20",
+"16",
+"9"
+],
+[
+"metalico galvanizado pesado NBR 5624",
+"DE minimo e parede de norma/catalogo; Di por conta",
+"1 1/4\"",
+"36.50",
+"63",
+"46",
+"33",
+"26",
+"15"
+],
+[
+"metalico galvanizado pesado NBR 5624",
+"DE minimo e parede de norma/catalogo; Di por conta",
+"1 1/2\"",
+"42.10",
+"84",
+"61",
+"44",
+"35",
+"20"
+]
+],
+"luz": [
+[
+"sala de estar residencial, nivel intermediario",
+"150",
+"ABNT NBR 15575-1:2013"
+],
+[
+"quarto/dormitorio residencial, nivel intermediario",
+"150",
+"ABNT NBR 15575-1:2013"
+],
+[
+"banheiro residencial, nivel intermediario",
+"150",
+"ABNT NBR 15575-1:2013"
+],
+[
+"cozinha profissional restaurante/hotel",
+"500",
+"NHO 11 Fundacentro:2018"
+],
+[
+"banheiro/vestiario de trabalho",
+"200",
+"NHO 11 Fundacentro:2018"
+],
+[
+"escritorio escrever, teclar, ler, processar dados",
+"500",
+"NHO 11 Fundacentro:2018"
+],
+[
+"sala de aula",
+"300",
+"NHO 11 Fundacentro:2018"
+],
+[
+"sala de aula noturna/educacao de adultos",
+"500",
+"NHO 11 Fundacentro:2018"
+],
+[
+"loja, area de vendas pequena",
+"300",
+"NHO 11 Fundacentro:2018"
+],
+[
+"loja, area de vendas grande e caixa",
+"500",
+"NHO 11 Fundacentro:2018"
+],
+[
+"oficina, montagem media em metal",
+"300",
+"NHO 11 Fundacentro:2018"
+],
+[
+"oficina, montagem fina em metal",
+"500",
+"NHO 11 Fundacentro:2018"
+],
+[
+"corredor/area de circulacao",
+"100",
+"NHO 11 Fundacentro:2018"
+],
+[
+"escada",
+"150",
+"NHO 11 Fundacentro:2018"
+]
+],
+"consumo": [
+[
+"chuveiro elétrico",
+"5500",
+"0.53",
+"87.45"
+],
+[
+"máquina de lavar roupas",
+"580",
+"1",
+"17.40"
+],
+[
+"lava-louças",
+"1500",
+"0.67",
+"30.15"
+],
+[
+"forno elétrico de bancada",
+"1500",
+"1",
+"45.00"
+],
+[
+"micro-ondas",
+"1100",
+"0.33",
+"10.89"
+],
+[
+"air fryer (fritadeira elétrica)",
+"1500",
+"0.5",
+"22.50"
+],
+[
+"cooktop indução 1 boca",
+"2000",
+"1",
+"60.00"
+],
+[
+"cafeteira elétrica pequena/comercial",
+"600",
+"1",
+"18.00"
+],
+[
+"liquidificador doméstico",
+"300",
+"0.25",
+"2.25"
+],
+[
+"ferro de passar a vapor",
+"1200",
+"1",
+"36.00"
+],
+[
+"aspirador de pó residencial",
+"600",
+"0.33",
+"5.94"
+],
+[
+"ventilador de mesa/teto",
+"101",
+"8",
+"24.24"
+],
+[
+"TV LED 32 a 55 polegadas",
+"55",
+"5",
+"8.25"
+],
+[
+"computador desktop",
+"150",
+"8",
+"36.00"
+],
+[
+"notebook (carregador)",
+"30",
+"8",
+"7.20"
+],
+[
+"roteador/modem wifi",
+"12",
+"8",
+"2.88"
+],
+[
+"videogame PS5 jogo ativo",
+"215.7",
+"4",
+"25.88"
+],
+[
+"bomba de água 1/2 cv",
+"368",
+"0.5",
+"5.52"
+],
+[
+"secador de cabelo",
+"2100",
+"0.17",
+"10.71"
+],
+[
+"chapinha/prancha de cabelo",
+"50",
+"0.5",
+"0.75"
+],
+[
+"panela elétrica",
+"1100",
+"1",
+"33.00"
+],
+[
+"sanduicheira/grill",
+"750",
+"0.17",
+"3.83"
+],
+[
+"exaustor de fogão/cozinha",
+"150",
+"2",
+"9.00"
+]
+]
+}
+}

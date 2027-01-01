@@ -195,6 +195,8 @@ function responde(){var t=$('texto').value,m=$('mler'),A=FC_ACHA(t),K=A.proibido
  /* pediu para simular: abre o simulador no circuito certo */
  if(/s[ií]mbolos?\b|simbologia/i.test(t)&&t.length<110){ir('simbolos/');return}
  if(/\bsimul/i.test(t)){ir('simulador/#'+FC_SIM.acha(t));return}
+ /* código de erro, compra, MEI, preço da hora e tabelas */
+ var gu=!A.proibido&&FC_GUIA.caminho(t);if(gu){ir(gu);return}
  /* uso, manutenção e manual de ferramenta */
  if(!A.proibido&&FC_MAN.caminho(t)){ir(FC_MAN.caminho(t));return}
  /* equipamento de proteção e curso */

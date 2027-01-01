@@ -1,14 +1,14 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json,re,html
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0047','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0048','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
 SEMOP=''.join(f'<option value="sem:{b}">{b}</option>' for b in _D[1])
 TIT='Qual Fio? Orçamento de instalação elétrica'
 DES='Descreva a instalação e receba a lista de material, com bitola, disjuntor e preço médio pesquisado no Google. Grátis para eletricistas.'
-NAV=[('','Início'),('simulador/','Simulador de circuitos'),('simbolos/','Símbolos da planta'),('manual-ferramentas/','Ferramentas: manual e manutenção'),('epi/','EPI: qual usar e como cuidar'),('curso-epi/','Curso grátis de EPI'),('projeto/','Meu projeto e preços'),('documentos/','Recibo, contrato e relatório'),('montagens/','Solar, motorhome e automação'),('clientes/','Clientes'),('agenda/','Agenda'),('empresa/','Meu logo no orçamento'),('como-funciona/','Como funciona')]
+NAV=[('','Início'),('simulador/','Simulador de circuitos'),('simbolos/','Símbolos da planta'),('manual-ferramentas/','Ferramentas: manual e manutenção'),('epi/','EPI: qual usar e como cuidar'),('curso-epi/','Curso grátis de EPI'),('erros/','Códigos de erro'),('comprar/','Comprar certo'),('tabelas/','Tabelas e calculadoras'),('preco-da-hora/','Preço da sua hora'),('mei/','MEI para eletricista'),('quem-pode-fazer/','Quem pode fazer'),('projeto/','Meu projeto e preços'),('documentos/','Recibo, contrato e relatório'),('montagens/','Solar, motorhome e automação'),('clientes/','Clientes'),('agenda/','Agenda'),('empresa/','Meu logo no orçamento'),('como-funciona/','Como funciona')]
 def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
     og='' if not indexa else f'''<meta property="og:type" content="website"><meta property="og:site_name" content="{NOME}"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}{raiz and arq.replace('index.html','')}">
@@ -49,7 +49,7 @@ def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
 BOT=[('luz','Iluminação'),('tom','Tomadas'),('coz','Tomadas de cozinha'),('chu','Chuveiro'),('ar','Ar-condicionado'),('forno','Forno'),('cook','Cooktop'),('maq','Máquina de lavar'),('ind','Tomada industrial (Steck)'),('mot','Motor trifásico'),('solda','Máquina de solda'),('tor','Torneira elétrica'),('bomba','Bomba ou motor'),('carro','Carregador de carro'),('out','Outro')]
 LOCAIS=['Sala','Cozinha','Banheiro','Quarto','Suíte','Corredor','Lavanderia','Área externa','Garagem','Varanda','Escritório','Loja','Oficina','Casa toda']
 op=lambda *l:''.join(f'<option value="{a}">{b}</option>' for a,b in l)
-APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','projetos.js','leitor.js','lugares.js','contas.js','simulador.js','manuais.js','manual.js','epi.js','maoobra.js','pdf.js','app.js')
+APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','projetos.js','leitor.js','lugares.js','contas.js','simulador.js','manuais.js','manual.js','epi.js','maoobra.js','guias.js','pdf.js','app.js')
 PORTA='<div id="porta" hidden{1}><p>Esta parte é para quem tem cadastro. A conta é grátis.</p><div class="acoes"><a class="botao" href="{0}conta/#criar">Criar conta grátis</a><a class="botao claro" href="{0}conta/">Já tenho conta</a></div></div>'
 pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <div><h1>Descreva a instalação e saia com o orçamento</h1>
@@ -70,6 +70,12 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <li><a href="manual-ferramentas/"><b>Ferramentas: manual e manutenção</b><span>Ache o manual por marca, modelo e ano. Veja a troca de carvão e como cuidar de cada ferramenta.</span></a></li>
 <li><a href="epi/"><b>EPI e proteção</b><span>Qual usar em cada serviço, como escolher, testar e guardar: luva isolante, capacete, roupa contra arco e cinturão.</span></a></li>
 <li><a href="curso-epi/"><b>Curso grátis de EPI</b><span>8 aulas com desenho, perguntas, prova e declaração de participação.</span></a></li>
+<li><a href="erros/"><b>Códigos de erro</b><span>Ar-condicionado inverter e inversor solar: o que significa, o que conferir e quando chamar a assistência.</span></a></li>
+<li><a href="comprar/"><b>Comprar certo</b><span>O que tem de estar gravado em cabo, disjuntor, tomada e mais, e como achar produto falso.</span></a></li>
+<li><a href="tabelas/"><b>Tabelas e calculadoras</b><span>Corrente do cabo, queda de tensão, fios por eletroduto, BTU, lux, consumo e motor.</span></a></li>
+<li><a href="preco-da-hora/"><b>Preço da sua hora</b><span>Some seus custos e veja quanto cobrar.</span></a></li>
+<li><a href="mei/"><b>MEI para eletricista</b><span>Limite, imposto do mês, nota fiscal e empregado em 2027.</span></a></li>
+<li><a href="quem-pode-fazer/"><b>Quem pode fazer</b><span>O que morador, eletricista, técnico e engenheiro podem executar e assinar.</span></a></li>
 <li><a href="documentos/"><b>Recibo, contrato e relatório</b><span>Ordem de serviço, garantia, recibo, termo de recusa e teste final. Preencha e baixe em PDF.</span></a></li>
 <li><a href="montagens/"><b>Solar, motorhome e automação</b><span>Conta, material e montagem do sistema inteiro.</span></a></li>
 <li><a href="clientes/"><b>Clientes e agenda</b><span>Guarde seus clientes, marque visitas e ponha seu logo no orçamento. Pede conta, que é grátis.</span></a></li>
@@ -266,7 +272,7 @@ for ma,ti,mo,an,li,gi,sl in _M['D']:
 <h2>Como usar</h2><ul>{_li(us)}</ul><h2>Manutenção</h2><ul>{_li(x.get('m',[])+man)}</ul>{car}<h2>Nunca faça</h2><ul>{_li(g['n'])}</ul>
 <div class="acoes nimp"><button type="button" class="botao" onclick="print()">Imprimir ou salvar em PDF</button></div>
 <p class="dica">Texto e desenhos próprios do site, sem ligação com a {ma}. {'Os dados e avisos do modelo foram tirados do' if x else 'Ainda sem dados próprios do modelo: este é o guia do tipo de ferramenta. Fonte para consulta:'} <a href="{li}" target="_blank" rel="noopener noreferrer">documento do fabricante</a>.{' O restante é guia do tipo de ferramenta.' if x else ''} Em caso de diferença, vale o que está na etiqueta e no documento que veio com ela.</p></article>""",(),'../../',bool(x))
-exec(open('ferramentas/paginas_manuais.py').read())
+exec(open('ferramentas/paginas_manuais.py').read());exec(open('ferramentas/paginas_guias.py').read())
 pag('documentos/index.html','Recibo, contrato e ordem de serviço para eletricista | '+NOME,'Modelos grátis para eletricista: ordem de serviço, contrato, recibo, garantia, relatório de visita, termo de recusa e teste final, em PDF.','''<div class="meio sec texto"><h1>Recibo, contrato e relatório</h1><p>Escolha o documento, preencha e baixe o PDF. O que você deixar vazio sai com uma linha para escrever à mão.</p>
 <form id="fdoc" class="form"><div><label for="dtipo">Documento</label><select id="dtipo"></select></div><p class="dica" id="dquando"></p><div id="dcampos"></div><div class="acoes"><button class="botao">Baixar em PDF</button><button type="button" class="botao claro" id="dmanda" hidden>Enviar PDF</button></div><p class="msg" id="dmsg" role="status"></p></form>
 <p class="dica">O que você escreve aqui fica no seu aparelho e some ao fechar a página. Os modelos seguem o Código de Defesa do Consumidor e o Código Civil. São um ponto de partida: em serviço grande ou com briga, procure um advogado.</p></div>''',('documentos.js',),'../')
@@ -287,6 +293,8 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <p>O <a href="../simulador/">simulador</a> calcula por onde a energia passa em circuitos de luz, tomada, chuveiro, motor e bomba. Os botões, o selo, a trava e o relé de tempo funcionam como no quadro.</p>
 <h2>EPI e curso</h2>
 <p>As páginas de <a href="../epi/">EPI</a> e o <a href="../curso-epi/">curso</a> foram escritos pelo site com base nas normas do Ministério do Trabalho, em procedimentos da Universidade Federal de Viçosa e em fichas de fabricante, citados em cada página. O curso é de estudo: não vale como treinamento de NR.</p>
+<h2>Códigos de erro, compra e tabelas</h2>
+<p>Os <a href="../erros/">códigos de erro</a> vêm do manual de cada fabricante e valem só para os modelos citados. As <a href="../tabelas/">tabelas</a> de cabo seguem a NBR 5410. O <a href="../preco-da-hora/">preço da hora</a> usa os números que você digita. As regras de <a href="../mei/">MEI</a> e de <a href="../quem-pode-fazer/">quem pode fazer</a> citam a lei em cada resposta.</p>
 <h2>Solar, motorhome e automação</h2>
 <p>As contas usam margem de segurança: placa com perda de 22%, cabo de bateria com queda de até 2%, fusível 25% acima da corrente e cabo que aguenta mais que o fusível. O sol de cada região é uma média do ano. É técnica geral: os limites do inversor, da bateria e do módulo que você comprar valem mais que a conta. Solar ligado na rede só funciona com responsável técnico e aprovação da distribuidora.</p>
 <h2>Quantidade</h2>
@@ -306,5 +314,5 @@ s=open('404.html').read().replace('href="#conteudo"',f'href="{BASE}404.html#cont
 os.makedirs('quadro',exist_ok=True);open('quadro/index.html','w').write('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Projeto | Qual Fio?</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../projeto/"><link rel="canonical" href="'+SITE+'projeto/"><p><a href="../projeto/">Ir para o projeto</a></p></html>\n')
 exec(open('ferramentas/offline.py').read())
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: {BASE}admin/\nSitemap: {SITE}sitemap.xml\n')
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['simulador/','simbolos/','manual-ferramentas/','montagens/','documentos/']+[f'montagens/{a}/' for a,_,_ in MONT]+[f'manual-ferramentas/{d[6]}/' for d in _M['D'] if _M['X'].get(d[2]) or d[6] in _IDX]+[f'manual-ferramentas/marca-{_sl(x)}/' for x in _MAR if sum(d[0]==x for d in _M['D'])>1]+EPIURL+['como-funciona/'])+'</urlset>\n')
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['simulador/','simbolos/','manual-ferramentas/','montagens/','documentos/']+[f'montagens/{a}/' for a,_,_ in MONT]+[f'manual-ferramentas/{d[6]}/' for d in _M['D'] if _M['X'].get(d[2]) or d[6] in _IDX]+[f'manual-ferramentas/marca-{_sl(x)}/' for x in _MAR if sum(d[0]==x for d in _M['D'])>1]+EPIURL+GURL+['como-funciona/'])+'</urlset>\n')
 open('manifest.webmanifest','w').write(json.dumps({'name':NOME,'short_name':NOME,'description':DES,'lang':'pt-BR','start_url':'./','display':'standalone','background_color':'#ff7a29','theme_color':'#ff7a29','icons':[{'src':f'icones/icone-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':p} for n,p in((192,'any'),(512,'any'),(512,'maskable'))]},ensure_ascii=False))

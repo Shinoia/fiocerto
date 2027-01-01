@@ -8,8 +8,9 @@ Orçamento de instalação elétrica: o eletricista descreve o serviço, o site 
 - Projeto inteiro por uma frase e mudança por escrito: `lugares.js`
 - Simulador de circuitos: `simulador.js`
 - Manual e manutenção de ferramentas: `manual.js`
+- Códigos de erro, comprar certo, MEI, preço da hora, quem pode fazer e tabelas: `ferramentas/guias.json` (dados), `ferramentas/paginas_guias.py` e `ferramentas/guias-base.js` (geram `guias.js`)
 - Tela: `app.js` | Contas de usuário: `conta/` | Administração: `admin/`
 - Pesquisa de preços, login: `apps-script/Codigo.gs`, ligado pelo endereço em `config.js`
 - Montar as páginas: `python3 ferramentas/monta.py` | Logo e cartão: `python3 ferramentas/logo.py` | Testar: `node ferramentas/teste.js`
 
-Versão: site 0047, planilha 0009. O registro de alterações fica na planilha.
+Versão: site 0048, planilha 0009. O registro de alterações fica na planilha.
