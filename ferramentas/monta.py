@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0041','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0042','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -119,7 +119,7 @@ etapa(3,'Como ligar','O que vai em cada borne, a ordem da montagem e o que nunca
 etapa(4,'Material e preço','Lista de material com preço pesquisado no Google: mais barato, médio e mais caro.','''<div class="nimp"><p>Toque num grupo para ver os materiais e mudar quantidade ou preço.</p>
 <button type="button" class="botao vai" id="buscar">Pesquisar preços no Google agora</button>
 <div class="barra" id="prog" hidden><i id="pbar"></i></div><p class="msg" id="mbusca" role="status" style="margin-top:10px"></p></div>
-<div class="tudo nimp" id="tudo" hidden><p class="rot">Preço usado em todos os materiais</p><div class="opc" id="otudo" role="group" aria-label="Preço usado em todos os materiais"></div><p class="dica">Também dá para escolher em cada material. O mais barato pode ser de marca sem selo do Inmetro: confira, principalmente cabo, disjuntor e DR.</p></div>
+<div class="tudo nimp" id="tudo" hidden><p class="rot">Preço usado em todos os materiais</p><div class="opc" id="otudo" role="group" aria-label="Preço usado em todos os materiais"></div><p class="dica">Também dá para escolher em cada material. O mais barato pode ser de marca sem selo do Inmetro: confira, principalmente cabo, disjuntor e DR. Em EPI, confira o CA antes de comprar.</p></div>
 <div class="lista" id="lista"></div>
 <details class="mais nimp"><summary>Acrescentar outro material</summary><form id="fx" class="campos"><div style="grid-column:span 2"><label for="xn">Outro material</label><input id="xn" maxlength="80" placeholder="Luminária de emergência"></div><div><label for="xq">Quantidade</label><input id="xq" type="number" min="1" value="1"></div><button class="botao claro">Pôr na lista</button></form></details><p class="nimp"><a href="../epi/servicos/">Acrescentar EPI pelo serviço</a></p>''')
 etapa(5,'Total do orçamento','Some material e mão de obra, mande no WhatsApp ou imprima.','''<div class="campos nimp" style="margin-bottom:22px"><div><label for="cli">Cliente</label><input id="cli" maxlength="60" autocomplete="off" list="ncli"><datalist id="ncli"></datalist></div><div><label for="mao">Mão de obra (R$)</label><input id="mao" inputmode="decimal"></div><div><label for="marg">Acréscimo no material (%)</label><input id="marg" inputmode="decimal"></div></div>
