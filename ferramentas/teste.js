@@ -157,6 +157,11 @@ for (const k of ['casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W', 're
   a(/Cada dia de uso gasta 5 kWh/.test(C('forno elétrico de 2500w ligado 2 horas, quanto gasta?').p[0]));
   a(/R\$ 35,63/.test(C('quanto vem de luz um chuveiro 7500w 10 min por dia com kwh a 0,95').p[1]));
   ['quanto gasta de material para ligar um chuveiro de 5500w', 'motor de 5cv 220v trifasico', 'ligar motor de 3 cv', 'instalar bomba de 1 cv', 'trocar disjuntor de 32 do chuveiro 220v', 'casa com 3 quartos', 'chuveiro 7500 w 220v', 'preciso montar um painel eletrico para restaurante', 'motorhome com ar', 'tomada ip44 para area externa com 3 pontos de luz, chuveiro 5500w, 10 tomadas e um quadro novo na casa toda'].forEach(t => a.equal(C(t), null, t)); a(FC_ACHA('ligar three way').lista[0].id === 'paralelo'); }
+// ferramentas: cada frase leva à parte certa e nenhum link está quebrado
+{ const { FC_MAN: M } = require('../manual.js'), ids = M.T.map(x => x.i).concat('');
+  for (const [x, y] of [['troca de carvão da furadeira', 'carvao'], ['manutenção de ferramentas', 'topo'], ['manutenção do gerador', 'gerador'], ['motosserra como usar', 'motosserra'], ['limpar filtro do aspirador de pó', 'aspirador'], ['manutenção do compressor', 'compressor'], ['churrasqueira a carvão', ''], ['quadro para restaurante com 20 mesas', ''], ['orçamento de gerador', ''], ['gerador com chave reversora', ''], ['disjuntor do compressor desarma', ''], ['bateria do motorhome', ''], ['alicate amperímetro como usar', 'amperimetro']]) a.equal(M.acha(x), y, x);
+  a(/^m-/.test(M.acha('manual makita hr3540c')) && M.D[M.acha('manual makita hr3540c').slice(2)][2] === 'HR3540C');
+  for (const d of M.D) { a.equal(d.length, 6); a(/^https:\/\/[^ ]+$/.test(d[4]), d[2]); a(ids.includes(d[5]), d[2]); a(/^(20\d\d)?$/.test(d[3])); } a.equal(new Set(M.D.map(d => d[0] + d[2] + d[3])).size, M.D.length); for (const x of M.T) for (const f of x.f) a(f && f[1], x.i); console.log(M.D.length + ' manuais, ' + M.T.length + ' ferramentas'); }
 // simulador: a energia só passa por onde deve
 { const { FC_SIM: S } = require('../simulador.js'), R = (k, s, on) => S.resolve(S.C[k], s, on);
   for (const k in S.C) for (const e of S.C[k].E) for (const n of (e[0] === 'w' ? e.slice(1) : e.slice(1, 3))) a(S.C[k].N[n], k + ' sem o ponto ' + n);

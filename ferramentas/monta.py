@@ -1,14 +1,14 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0038','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0039','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
 SEMOP=''.join(f'<option value="sem:{b}">{b}</option>' for b in _D[1])
 TIT='Qual Fio? Orçamento de instalação elétrica'
 DES='Descreva a instalação e receba a lista de material, com bitola, disjuntor e preço médio pesquisado no Google. Grátis para eletricistas.'
-NAV=[('','Início'),('simulador/','Simulador de circuitos'),('simbolos/','Símbolos da planta'),('projeto/','Meu projeto e preços'),('montagens/','Solar, motorhome e automação'),('clientes/','Clientes'),('agenda/','Agenda'),('empresa/','Meu logo no orçamento'),('como-funciona/','Como funciona')]
+NAV=[('','Início'),('simulador/','Simulador de circuitos'),('simbolos/','Símbolos da planta'),('manual-ferramentas/','Ferramentas: manual e manutenção'),('projeto/','Meu projeto e preços'),('montagens/','Solar, motorhome e automação'),('clientes/','Clientes'),('agenda/','Agenda'),('empresa/','Meu logo no orçamento'),('como-funciona/','Como funciona')]
 def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
     og='' if not indexa else f'''<meta property="og:type" content="website"><meta property="og:site_name" content="{NOME}"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}{raiz and arq.replace('index.html','')}">
@@ -49,7 +49,7 @@ def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
 BOT=[('luz','Iluminação'),('tom','Tomadas'),('coz','Tomadas de cozinha'),('chu','Chuveiro'),('ar','Ar-condicionado'),('forno','Forno'),('cook','Cooktop'),('maq','Máquina de lavar'),('ind','Tomada industrial (Steck)'),('mot','Motor trifásico'),('solda','Máquina de solda'),('tor','Torneira elétrica'),('bomba','Bomba ou motor'),('carro','Carregador de carro'),('out','Outro')]
 LOCAIS=['Sala','Cozinha','Banheiro','Quarto','Suíte','Corredor','Lavanderia','Área externa','Garagem','Varanda','Escritório','Loja','Oficina','Casa toda']
 op=lambda *l:''.join(f'<option value="{a}">{b}</option>' for a,b in l)
-APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','projetos.js','leitor.js','lugares.js','contas.js','simulador.js','pdf.js','app.js')
+APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','projetos.js','leitor.js','lugares.js','contas.js','simulador.js','manual.js','pdf.js','app.js')
 PORTA='<div id="porta" hidden{1}><p>Esta parte é para quem tem cadastro. A conta é grátis.</p><div class="acoes"><a class="botao" href="{0}conta/#criar">Criar conta grátis</a><a class="botao claro" href="{0}conta/">Já tenho conta</a></div></div>'
 pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <div><h1>Descreva a instalação e saia com o orçamento</h1>
@@ -67,6 +67,7 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <li><a href="#texto"><b>Defeito e dúvida</b><span>Escreva o que está acontecendo. Você recebe as causas, como testar, o que fazer e as ferramentas.</span></a></li>
 <li><a href="simulador/"><b>Simulador de circuitos</b><span>Aperte os botões e veja por onde a energia passa: interruptor, chuveiro com DR, persiana, irrigação, bomba e motor.</span></a></li>
 <li><a href="simbolos/"><b>Símbolos da planta</b><span>O desenho e o significado de tomada, interruptor, fio, quadro e comando.</span></a></li>
+<li><a href="manual-ferramentas/"><b>Ferramentas: manual e manutenção</b><span>Ache o manual por marca, modelo e ano. Veja a troca de carvão e como cuidar de cada ferramenta.</span></a></li>
 <li><a href="montagens/"><b>Solar, motorhome e automação</b><span>Conta, material e montagem do sistema inteiro.</span></a></li>
 <li><a href="clientes/"><b>Clientes e agenda</b><span>Guarde seus clientes, marque visitas e ponha seu logo no orçamento. Pede conta, que é grátis.</span></a></li>
 <li><a href="como-funciona/"><b>De onde vêm as contas</b><span>Cabo e disjuntor pela NBR 5410, preço pesquisado na hora e manual de fabricante.</span></a></li>
@@ -214,6 +215,27 @@ SIMB=[('Luz e comando',[
 ('Relé térmico',lin('M30 4v10M30 46v10M18 14h24v32h-24zM30 14v8h8v16h-8v8'),'Desarma por sobrecarga. Contatos 95-96 e 97-98.'),
 ('Lâmpada de sinal',cir(30,30,17)+lin('M30 4v9M30 47v9M18 18l24 24M42 18L18 42'),'Avisa ligado, parado ou defeito.')])]
 pag('simbolos/index.html','Símbolos de planta elétrica | '+NOME,'Veja o desenho e o significado dos símbolos de planta elétrica: tomada, interruptor, fase, neutro, terra, quadro e comando.','<div class="meio sec"><h1>Símbolos de planta elétrica</h1><p>Cada projetista pode mudar um desenho ou uma altura. Se a sua planta traz uma legenda, vale a legenda dela.</p>'+''.join(f'<h2>{g}</h2><ul class="simb">'+''.join(f'<li><svg viewBox="0 0 60 60" aria-hidden="true">{d}</svg><div><h3>{t}</h3><p>{x}</p></div></li>' for t,d,x in L)+'</ul>' for g,L in SIMB)+'<div class="acoes"><a class="botao" href="../simulador/">Abrir o simulador</a></div></div>',(),'../')
+# ferramentas: uso, manutenção e busca de manual
+_M=json.loads(subprocess.check_output(['node','-e',"const m=require('./manual.js').FC_MAN;console.log(JSON.stringify({T:m.T,F:m.F}))"]))
+def _li(l):return ''.join(f'<li>{x}</li>' for x in l)
+def _fo(l):return 'Consultado: '+'; '.join(f'<a href="{u}" target="_blank" rel="noopener noreferrer">{n}</a>' for n,u in l)+'. O que não está aí é técnica geral.' if l else 'Técnica geral. Os limites do manual do seu modelo valem mais.'
+def _car(x):return f'<li><details id="{x["i"]}"><summary><b>{x["t"]}</b></summary><div class="corpo"><h4>Como usar</h4><ul>{_li(x["u"])}</ul><h4>Manutenção</h4><ul>{_li(x["m"])}</ul><h4>Nunca faça</h4><ul>{_li(x["n"])}</ul><p class="dica">{_fo(x["f"])}</p></div></details></li>'
+_G=[]
+for x in _M['T']:
+    if x['g'] not in _G:_G.append(x['g'])
+CARV='<svg viewBox="0 0 330 150" role="img" aria-label="Carvão novo, comprido, ao lado de um carvão gasto até a marca limite" style="width:100%;max-width:420px;height:auto"><g fill="none" stroke="var(--tinta)" stroke-width="2.4" stroke-linejoin="round">'+''.join(f'<path fill="var(--trilho)" d="M{x} {y}h44V122h-44z"/><path d="M{x+8} {y}l28 -6l-28 -6l28 -6l-28 -6M{x+6} {y-24}h32"/>' for x,y in((50,46),(206,92)))+'<path stroke="var(--azul)" stroke-dasharray="6 5" d="M36 98h250"/><path d="M36 122h72M192 122h72"/></g><g fill="var(--tinta)" font-family="Atk,sans-serif" font-size="14" font-weight="700" text-anchor="middle"><text x="72" y="142">Novo</text><text x="228" y="142">Troque</text><text x="157" y="92" font-size="12">marca limite</text></g></svg>'
+pag('manual-ferramentas/index.html','Manual e manutenção de ferramentas | '+NOME,'Ache o manual da ferramenta por marca, modelo e ano. Troca de carvão, limpeza, óleo e cuidados com furadeira, esmerilhadeira, motosserra, compressor e gerador.',f"""<div class="meio sec" id="topo"><h1>Ferramentas: manual e manutenção</h1>
+<h2>Ache o manual</h2>
+<div class="filtro"><p><label for="mmarca">1. Marca</label><select id="mmarca"></select></p><p><label for="mmodelo">2. Modelo</label><select id="mmodelo" disabled></select></p><p><label for="mano">3. Ano do manual</label><select id="mano" disabled></select></p></div>
+<div id="mres" role="status"></div>
+<form id="mform"><label for="mmod">Não está na lista? Escreva a marca e o modelo</label><input id="mmod" required maxlength="60" placeholder="Exemplo: Makita HR2470"><div class="acoes"><button class="botao claro">Procurar no Google</button></div></form>
+<h2>Troca de carvão</h2><ol class="circ guia"><li><details id="carvao"><summary><b>Como trocar o carvão da ferramenta</b></summary><div class="corpo"><p>O carvão, ou escova, leva a energia ao motor e gasta com o uso. Ferramenta sem escova, chamada brushless, não tem carvão.</p><figure>{CARV}</figure>
+<h4>Sinais de carvão gasto</h4><ul>{_li(['Faísca forte dentro da máquina.','Perda de força.','Motor que falha, liga e desliga sozinho ou não parte.'])}</ul>
+<h4>Confira antes se você pode trocar</h4><p>Vários modelos da Makita têm tampa por fora e o manual ensina a troca. Nos manuais consultados da Bosch e da DeWalt, e na esmerilhadeira Makita GA4530, a troca é da assistência técnica. Na garantia, leve sempre à assistência.</p>
+<h4>Passo a passo, para máquina com tampa por fora</h4><ol>{_li(['Tire o plugue da tomada, ou a bateria, e espere esfriar.','Ache as duas tampas redondas, uma de cada lado do motor. Solte com chave de fenda do tamanho certo.','Puxe o carvão e a mola. Repare na posição em que ele estava.','Compare com a marca limite gravada nele. Chegou na marca, está trincado ou lascado: troque.','Compre o carvão do seu modelo, pelo código do manual. Troque sempre os dois.','Limpe o pó preto do encaixe com pincel seco. O carvão tem de deslizar livre.','Encaixe os novos na mesma posição e feche as tampas sem apertar demais.','Ligue sem carga por alguns minutos. Faísca pequena no começo é normal.'])}</ol>
+<h4>Nunca faça</h4><ul>{_li(['Trocar um lado só.','Lixar um carvão maior para caber.','Continuar usando com faísca forte depois da troca. O problema pode ser o motor: leve à assistência.'])}</ul>
+<p class="dica">{_fo([_M['F'][k] for k in('mk1','mk2','mk3','bo1','bo2','dw1')])}</p></div></details></li></ol>
+"""+''.join(f'<h2>{g}</h2><ul class="circ guia">{"".join(_car(x) for x in _M["T"] if x["g"]==g)}</ul>' for g in _G)+'</div>',('manual.js',),'../')
 pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde vêm as bitolas, os disjuntores e os preços, e o que você precisa conferir.','''<div class="meio sec texto"><h1>Como funciona</h1>
 <h2>Cabo e disjuntor</h2>
 <p>O site soma a carga do circuito, acha a corrente e escolhe o primeiro disjuntor que aguenta. Depois procura o cabo mais fino que atende a três regras:</p>
@@ -247,5 +269,5 @@ s=open('404.html').read().replace('href="#conteudo"',f'href="{BASE}404.html#cont
 # a página Quadro virou Projeto: o endereço antigo leva ao novo
 os.makedirs('quadro',exist_ok=True);open('quadro/index.html','w').write('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Projeto | Qual Fio?</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../projeto/"><link rel="canonical" href="'+SITE+'projeto/"><p><a href="../projeto/">Ir para o projeto</a></p></html>\n')
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: {BASE}admin/\nSitemap: {SITE}sitemap.xml\n')
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['simulador/','simbolos/','montagens/']+[f'montagens/{a}/' for a,_,_ in MONT]+['como-funciona/'])+'</urlset>\n')
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['simulador/','simbolos/','manual-ferramentas/','montagens/']+[f'montagens/{a}/' for a,_,_ in MONT]+['como-funciona/'])+'</urlset>\n')
 open('manifest.webmanifest','w').write(json.dumps({'name':NOME,'short_name':NOME,'description':DES,'lang':'pt-BR','start_url':'./','display':'standalone','background_color':'#ff7a29','theme_color':'#ff7a29','icons':[{'src':f'icones/icone-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':p} for n,p in((192,'any'),(512,'any'),(512,'maskable'))]},ensure_ascii=False))
