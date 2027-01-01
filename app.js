@@ -196,7 +196,7 @@ function responde(){var t=$('texto').value,m=$('mler'),A=FC_ACHA(t),K=A.proibido
  if(/s[ií]mbolos?\b|simbologia/i.test(t)&&t.length<110){ir('simbolos/');return}
  if(/\bsimul/i.test(t)){ir('simulador/#'+FC_SIM.acha(t));return}
  /* uso, manutenção e manual de ferramenta */
- if(!A.proibido&&FC_MAN.acha(t)){ir('manual-ferramentas/#'+FC_MAN.acha(t));return}
+ if(!A.proibido&&FC_MAN.caminho(t)){ir(FC_MAN.caminho(t));return}
  /* conta rápida: responde só a conta */
  if(K){F=[];A.lista=[];PJ=LG=mud=null;L={circuitos:[],extra:[]};tem=0}
  /* já existe projeto e a pessoa só quer mudar */

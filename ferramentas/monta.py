@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0039','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0040','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -216,7 +216,7 @@ SIMB=[('Luz e comando',[
 ('Lâmpada de sinal',cir(30,30,17)+lin('M30 4v9M30 47v9M18 18l24 24M42 18L18 42'),'Avisa ligado, parado ou defeito.')])]
 pag('simbolos/index.html','Símbolos de planta elétrica | '+NOME,'Veja o desenho e o significado dos símbolos de planta elétrica: tomada, interruptor, fase, neutro, terra, quadro e comando.','<div class="meio sec"><h1>Símbolos de planta elétrica</h1><p>Cada projetista pode mudar um desenho ou uma altura. Se a sua planta traz uma legenda, vale a legenda dela.</p>'+''.join(f'<h2>{g}</h2><ul class="simb">'+''.join(f'<li><svg viewBox="0 0 60 60" aria-hidden="true">{d}</svg><div><h3>{t}</h3><p>{x}</p></div></li>' for t,d,x in L)+'</ul>' for g,L in SIMB)+'<div class="acoes"><a class="botao" href="../simulador/">Abrir o simulador</a></div></div>',(),'../')
 # ferramentas: uso, manutenção e busca de manual
-_M=json.loads(subprocess.check_output(['node','-e',"const m=require('./manual.js').FC_MAN;console.log(JSON.stringify({T:m.T,F:m.F}))"]))
+_M=json.loads(subprocess.check_output(['node','-e',"const m=require('./manual.js').FC_MAN;console.log(JSON.stringify({T:m.T,F:m.F,D:m.D,X:m.X}))"]))
 def _li(l):return ''.join(f'<li>{x}</li>' for x in l)
 def _fo(l):return 'Consultado: '+'; '.join(f'<a href="{u}" target="_blank" rel="noopener noreferrer">{n}</a>' for n,u in l)+'. O que não está aí é técnica geral.' if l else 'Técnica geral. Os limites do manual do seu modelo valem mais.'
 def _car(x):return f'<li><details id="{x["i"]}"><summary><b>{x["t"]}</b></summary><div class="corpo"><h4>Como usar</h4><ul>{_li(x["u"])}</ul><h4>Manutenção</h4><ul>{_li(x["m"])}</ul><h4>Nunca faça</h4><ul>{_li(x["n"])}</ul><p class="dica">{_fo(x["f"])}</p></div></details></li>'
@@ -228,7 +228,7 @@ pag('manual-ferramentas/index.html','Manual e manutenção de ferramentas | '+NO
 <h2>Ache o manual</h2>
 <div class="filtro"><p><label for="mmarca">1. Marca</label><select id="mmarca"></select></p><p><label for="mmodelo">2. Modelo</label><select id="mmodelo" disabled></select></p><p><label for="mano">3. Ano do manual</label><select id="mano" disabled></select></p></div>
 <div id="mres" role="status"></div>
-<form id="mform"><label for="mmod">Não está na lista? Escreva a marca e o modelo</label><input id="mmod" required maxlength="60" placeholder="Exemplo: Makita HR2470"><div class="acoes"><button class="botao claro">Procurar no Google</button></div></form>
+<p>Não achou o seu? Abra o guia do tipo da ferramenta, mais abaixo. Ele serve para qualquer marca.</p>
 <h2>Troca de carvão</h2><ol class="circ guia"><li><details id="carvao"><summary><b>Como trocar o carvão da ferramenta</b></summary><div class="corpo"><p>O carvão, ou escova, leva a energia ao motor e gasta com o uso. Ferramenta sem escova, chamada brushless, não tem carvão.</p><figure>{CARV}</figure>
 <h4>Sinais de carvão gasto</h4><ul>{_li(['Faísca forte dentro da máquina.','Perda de força.','Motor que falha, liga e desliga sozinho ou não parte.'])}</ul>
 <h4>Confira antes se você pode trocar</h4><p>Vários modelos da Makita têm tampa por fora e o manual ensina a troca. Nos manuais consultados da Bosch e da DeWalt, e na esmerilhadeira Makita GA4530, a troca é da assistência técnica. Na garantia, leve sempre à assistência.</p>
@@ -236,6 +236,24 @@ pag('manual-ferramentas/index.html','Manual e manutenção de ferramentas | '+NO
 <h4>Nunca faça</h4><ul>{_li(['Trocar um lado só.','Lixar um carvão maior para caber.','Continuar usando com faísca forte depois da troca. O problema pode ser o motor: leve à assistência.'])}</ul>
 <p class="dica">{_fo([_M['F'][k] for k in('mk1','mk2','mk3','bo1','bo2','dw1')])}</p></div></details></li></ol>
 """+''.join(f'<h2>{g}</h2><ul class="circ guia">{"".join(_car(x) for x in _M["T"] if x["g"]==g)}</ul>' for g in _G)+'</div>',('manual.js',),'../')
+# um manual nosso para cada modelo
+_TT={x['i']:x for x in _M['T']}
+PASSOC=['Tire da tomada, ou tire a bateria, e espere esfriar.','Solte as duas tampas do carvão, uma de cada lado do motor, com chave de fenda.','Puxe os dois carvões e compare com a marca limite gravada neles.','Limpe o encaixe com pincel seco.','Coloque os dois novos, do código deste modelo, na mesma posição.','Feche as tampas sem apertar demais e ligue sem carga por alguns minutos.']
+for ma,ti,mo,an,li,gi,sl in _M['D']:
+    g=_TT[gi];x=_M['X'].get(mo,{});c=x.get('c');nm=f'{ma} {mo}'
+    dad=[('Marca',ma),('Modelo',mo),('Tipo',ti)]+([('Ano do manual consultado',an)] if an else [])+[tuple(d) for d in x.get('d',[])]
+    car='' if not c else '<h2>Troca de carvão</h2>'+(f'<p>Neste modelo, o manual do fabricante ensina o dono a trocar.</p><figure style="margin:0 0 12px">{CARV}</figure><ol>{_li(PASSOC)}</ol>' if c==1 else '<p>Neste modelo, o fabricante manda fazer a troca na assistência técnica. Faísca forte, perda de força ou motor que falha são os sinais. <a href="../#carvao">Entenda o carvão</a></p>')
+    man=g['m'] if gi!='esmerilhadeira' or 'GA4' in mo else [m for m in g['m'] if 'GA4530' not in m]
+    if gi=='furadeira' and mo!='DWD502':man=[m for m in man if 'DWD502' not in m]
+    if gi=='martelete' and mo!='GBH 6-42 V':man=['A graxa de dentro é trocada na assistência.' if 'GBH 6-42' in m else m for m in man]
+    if gi=='gerador' and mo=='TG2000iP':pass
+    us=[u.replace('A GA4530 gira a 11.000 por minuto.','Veja a rotação na etiqueta.') if 'GA4' not in mo else u for u in g['u']]
+    pag(f'manual-ferramentas/{sl}/index.html',f'Manual {nm}: uso e manutenção | '+NOME,f'{ti} {nm}: como usar, manutenção, troca de carvão e cuidados, em português simples.' if c else f'{ti} {nm}: como usar, manutenção e cuidados, em português simples.',f"""<article class="meio sec texto man"><p class="nimp"><a href="../">Todas as ferramentas</a></p><h1>Manual {nm}</h1><p>{ti}. Manual escrito pelo {NOME}</p>
+<h2>Dados</h2><table><tbody>{''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a,b in dad)}</tbody></table>
+<h2>Antes de ligar</h2><ul>{_li(['Confira a tensão na etiqueta: 127 V, 220 V ou bateria.','Olhe cabo, plugue e carcaça. Com trinca ou fio à mostra, não use.','Use óculos e protetor de ouvido. Tire anel, corrente e roupa solta.'] if gi not in('multimetro',) else ['Olhe as pontas de prova e a carcaça. Com trinca ou metal à mostra, não use.','Confira a categoria gravada no aparelho: para quadro, CAT III.'])}</ul>
+<h2>Como usar</h2><ul>{_li(us)}</ul><h2>Manutenção</h2><ul>{_li(x.get('m',[])+man)}</ul>{car}<h2>Nunca faça</h2><ul>{_li(g['n'])}</ul>
+<div class="acoes nimp"><button type="button" class="botao" onclick="print()">Imprimir ou salvar em PDF</button></div>
+<p class="dica">Texto e desenhos próprios do site, sem ligação com a {ma}. {'Os dados e avisos do modelo foram tirados do' if x else 'Ainda sem dados próprios do modelo: este é o guia do tipo de ferramenta. Fonte para consulta:'} <a href="{li}" target="_blank" rel="noopener noreferrer">documento do fabricante</a>.{' O restante é guia do tipo de ferramenta.' if x else ''} Em caso de diferença, vale o que está na etiqueta e no documento que veio com ela.</p></article>""",(),'../../',bool(x))
 pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde vêm as bitolas, os disjuntores e os preços, e o que você precisa conferir.','''<div class="meio sec texto"><h1>Como funciona</h1>
 <h2>Cabo e disjuntor</h2>
 <p>O site soma a carga do circuito, acha a corrente e escolhe o primeiro disjuntor que aguenta. Depois procura o cabo mais fino que atende a três regras:</p>
@@ -269,5 +287,5 @@ s=open('404.html').read().replace('href="#conteudo"',f'href="{BASE}404.html#cont
 # a página Quadro virou Projeto: o endereço antigo leva ao novo
 os.makedirs('quadro',exist_ok=True);open('quadro/index.html','w').write('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Projeto | Qual Fio?</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../projeto/"><link rel="canonical" href="'+SITE+'projeto/"><p><a href="../projeto/">Ir para o projeto</a></p></html>\n')
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: {BASE}admin/\nSitemap: {SITE}sitemap.xml\n')
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['simulador/','simbolos/','manual-ferramentas/','montagens/']+[f'montagens/{a}/' for a,_,_ in MONT]+['como-funciona/'])+'</urlset>\n')
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['simulador/','simbolos/','manual-ferramentas/','montagens/']+[f'montagens/{a}/' for a,_,_ in MONT]+[f'manual-ferramentas/{d[6]}/' for d in _M['D'] if _M['X'].get(d[2])]+['como-funciona/'])+'</urlset>\n')
 open('manifest.webmanifest','w').write(json.dumps({'name':NOME,'short_name':NOME,'description':DES,'lang':'pt-BR','start_url':'./','display':'standalone','background_color':'#ff7a29','theme_color':'#ff7a29','icons':[{'src':f'icones/icone-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':p} for n,p in((192,'any'),(512,'any'),(512,'maskable'))]},ensure_ascii=False))
