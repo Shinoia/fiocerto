@@ -17,6 +17,8 @@ for e in _L:
     if gi=='compressor' and e['bat']:man=[x for x in man if 'óleo' not in x]
     us=[x.replace(' A GA4530 gira a 11.000 por minuto.',' Veja a rotação na etiqueta.') for x in g['u']]
     if gi in('nivel-laser',):ant=['Confira as pilhas ou a bateria.','Avise quem está perto: o laser não pode atingir os olhos.','Se o aparelho caiu, teste a precisão antes de usar.']
+    elif _TT[gi]['g']=='Instrumentos de medida':ant=['Confira a categoria CAT e a tensão máxima escritas no aparelho.','Olhe cabos e pontas. Com rachadura ou metal à mostra, não use.','Teste em um ponto conhecido antes e depois de medir.'] if gi not in('trena-laser','termovisor','medidores','fonte-bancada') else ['Confira pilha, bateria ou tensão da tomada.','Olhe a caixa e os cabos. Com trinca, não use.','Leia o limite de medida antes de começar.']
+    elif e.get('pn'):ant=['Use ar seco e na pressão escrita na ferramenta.','Confira engates e mangueira. Mangueira solta chicoteia.','Use óculos e protetor de ouvido.']
     elif gi in('lavadora','lavadora-piso','limpador-vapor','robo-aspirador','aspirador'):ant=(['Use só a bateria e o carregador indicados para o modelo.'] if e['bat'] else ['Confira a tensão na etiqueta: 127 V ou 220 V.'])+['Olhe cabo, plugue, mangueira e carcaça. Com trinca ou fio à mostra, não use.','Mão molhada não toca em plugue nem em tomada.'] if not e['comb'] else _COMB
     else:ant=_COMB if e['comb'] else _BAT if e['bat'] else _ELET
     dad=[('Marca',ma),('Modelo',mo),('Tipo',ti)]+([('Ano do manual consultado',an)] if an else [])+[tuple(x) for x in e['d']]
