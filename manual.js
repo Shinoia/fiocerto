@@ -1,6 +1,6 @@
 /* Uso e manutenção de ferramentas. u = como usar, m = manutenção, n = nunca faça, f = fontes lidas. Sem fonte: técnica geral. A página é gerada por ferramentas/monta.py */
 (function(G){
-var F={mk1:['Manual da serra mármore Makita 4100NH2','https://cdn.leroymerlin.com.br/medias/document-89810833-user-manual-serra-marmore-makita-1450w-125mm-220v-4100-nh2z.pdf'],mk2:['Manual da furadeira Makita 8419B','https://locafaz.com.br/wp-content/uploads/2019/05/5.8-8422B.pdf'],mk3:['Manual da esmerilhadeira Makita GA4530','https://lojadomecanico.com.br/manual/72594/manual-do-produto-725941736260720848.pdf'],
+var F={dr:['Manual Dremel 3000',''],fs:['Manual das roçadeiras Stihl FS 160 a FS 290',''],tea:['Manual dos perfuradores Toyama TEA',''],kr:['Manual da lavadora Kärcher K 3',''],mk1:['Manual da serra mármore Makita 4100NH2','https://cdn.leroymerlin.com.br/medias/document-89810833-user-manual-serra-marmore-makita-1450w-125mm-220v-4100-nh2z.pdf'],mk2:['Manual da furadeira Makita 8419B','https://locafaz.com.br/wp-content/uploads/2019/05/5.8-8422B.pdf'],mk3:['Manual da esmerilhadeira Makita GA4530','https://lojadomecanico.com.br/manual/72594/manual-do-produto-725941736260720848.pdf'],
  bo1:['Manual da furadeira Bosch GSB 16 RE','https://www.bosch-professional.com/binary/manualsmedia/o256417v21_14_-_Manual_GSB_16_RE-2_2017_03.pdf'],bo2:['Bosch: sinais de carvão gasto','https://www.bosch-professional.com/br/pt/blog/como-trocar-as-escovas-de-carvao-de-sua-parafusadeira-bosch/'],bo3:['Manual do martelete Bosch GBH 6-42 V','https://bosch-pt.co.in/manuals/professional/in/en/online-manual/200616994/Resources/pdf/GBH6-42VB__pt-BR.pdf'],bo4:['Bosch: trocar a função do martelete','https://www.bosch-professional.com/br/pt/blog/os-segredos-para-seu-martelete-durar-mais/'],
  dw1:['Manual da furadeira DeWalt DWD502','https://support.dewalt.com/hc/es/article_attachments/115004343413'],dw2:['Manual da parafusadeira DeWalt DC820','https://www.toolservicenet.com/i/DEWALT/GLOBALBOM/BR/DC840KA/3/Instruction_Manual/EN/N006629_DC820.pdf'],
  fl:['Fluke: cuidados com ferramenta isolada','https://www.fluke.com/pt-br/produto/teste-eletrico/ferramentas-isoladas/alicates-de-corte-diagonal'],tr:['Tramontina: alicate universal isolado','https://www.pontofrio.com.br/alicate-universal-7-quot-isolado-1000-v-tramontina-tramontina/p/1561952026'],mi:['Manual do multímetro Minipa ET-1639B','https://www.dutramaquinas.com.br/shared/arquivos_produtos/et_1639b_1104_br_1768333619.pdf'],
@@ -106,16 +106,100 @@ var T=[
 {i:'detector',g:'Instrumentos de medida',k:'(detector de tensao|caneta detectora|chave (de )?teste)',t:'Detector de tensão sem contato',
  u:['Teste em um ponto energizado antes e depois de usar.','Ele só avisa que pode haver tensão. Quem confirma que não há é o multímetro.'],
  m:['Troque a pilha quando a luz ou o som enfraquecer.','Guarde seco. Ponta trincada, descarte.'],
- n:['Confiar só nele para pôr a mão no fio.'],f:['mi']}];
+ n:['Confiar só nele para pôr a mão no fio.'],f:['mi']},{i:'microretifica',g:'Ferramentas elétricas',k:'(micro.?)?retifica|dremel',t:'Microrretífica',
+ u:['Encaixe só a haste do tamanho da pinça e aperte com a máquina parada.','Comece em rotação baixa e aumente até o acessório cortar sem queimar.','Faça passes leves. Forçar quebra o disco fino.','Use óculos sempre: disco fino se parte e voa.'],
+ m:['Sopre as entradas de ar com ar seco depois de lixar ou cortar.','Confira se a pinça está limpa e sem folga. Gasta, ela solta o acessório.','Modelo com carvão aparente: veja os carvões com frequência e troque os dois juntos.'],
+ n:['Passar da rotação gravada no acessório.','Apertar o botão de trava do eixo com o motor girando.','Usar disco trincado.'],f:['dr']},
+{i:'tico-tico',g:'Ferramentas elétricas',k:'(serra )?tico.?tico',t:'Serra tico-tico',
+ u:['Lâmina de dente grosso para madeira e de dente fino para metal.','Encoste a base toda na peça antes de ligar e mantenha firme.','Desligue a ação pendular para metal e para corte limpo.','Espere a lâmina parar antes de tirar da peça.'],
+ m:['Tire o plugue ou a bateria antes de trocar a lâmina.','Limpe o encaixe da lâmina e o rolete guia. Sujos, a lâmina sai torta.','Sopre as entradas de ar depois do uso.','Lâmina cega queima a madeira e força o motor: troque.'],
+ n:['Pôr a mão embaixo da peça.','Cortar parede ou piso sem saber se há fio atrás.','Tirar a lâmina com a mão logo depois do corte: ela sai muito quente.'],f:[]},
+{i:'plaina',g:'Ferramentas elétricas',k:'plaina',t:'Plaina elétrica',
+ u:['Procure pregos e grampos na madeira antes de passar.','Comece com pouca profundidade e faça vários passes.','Apoie a parte da frente, ligue e só depois avance.','Espere o eixo parar antes de apoiar a máquina.'],
+ m:['Tire o plugue ou a bateria antes de mexer nas lâminas.','Troque ou vire as duas lâminas juntas. Uma só desequilibra o eixo.','Limpe a saída de cavaco: entupida, ela força o motor.','Veja a correia se o motor gira e o eixo não.'],
+ n:['Pôr o dedo na saída de cavaco.','Passar em madeira com prego.','Usar lâmina lascada.'],f:[]},
+{i:'politriz',g:'Ferramentas elétricas',k:'politriz(es)?',t:'Politriz',
+ u:['Use boina limpa e própria para cada produto.','Espalhe o produto em rotação baixa e aumente aos poucos.','Mantenha a máquina em movimento: parada, ela queima a pintura.'],
+ m:['Lave a boina e seque bem antes de guardar.','Sopre as entradas de ar: o pó do polimento é fino e entra no motor.','Confira a base de borracha. Rasgada, troque.'],
+ n:['Usar disco de corte nela.','Apoiar a máquina girando.','Deixar o cabo passar por cima da peça úmida.'],f:[]},
+{i:'serra-bancada',g:'Ferramentas elétricas',k:'serra (de )?(esquadria|bancada|mesa|fita)|policorte|serra de corte rapido|furadeira de bancada|desengrossadeira',t:'Máquinas de bancada: esquadria, mesa, policorte e furadeira',
+ u:['Fixe a máquina em mesa firme e nivelada.','Prenda a peça com morsa ou grampo. A mão não segura a peça.','Deixe o motor chegar à rotação antes de encostar.','Espere o disco ou a broca parar antes de tirar a peça.'],
+ m:['Tire o plugue antes de trocar disco, lâmina ou broca.','Limpe cavaco e pó da mesa, das guias e da capa de proteção.','Veja se a capa móvel abre e fecha sozinha.','Confira o esquadro de vez em quando, com a máquina desligada.'],
+ n:['Trabalhar sem a capa de proteção.','Usar luva perto de broca ou disco girando: ela puxa a mão.','Usar disco de madeira em metal ou o contrário.'],f:[]},
+{i:'esmeril',g:'Ferramentas elétricas',k:'(moto)?esmeril (de )?(bancada)?|motoesmeril',t:'Esmeril de bancada',
+ u:['Prenda na bancada. Solto, ele anda.','Deixe o apoio da peça bem perto do rebolo, sem encostar.','Ligue, fique de lado por um minuto e só depois use.','Molhe a peça para não perder a têmpera.'],
+ m:['Antes de montar um rebolo novo, olhe se há trinca e bata de leve: som surdo é sinal de trinca.','Acerte a distância do apoio conforme o rebolo gasta.','Rebolo liso ou torto: passe o dressador.'],
+ n:['Usar a lateral do rebolo reto.','Esmerilhar alumínio, latão ou madeira: entope e pode quebrar o rebolo.','Trabalhar sem óculos e sem a proteção transparente.'],f:[]},
+{i:'chave-impacto',g:'Ferramentas elétricas',k:'chave de impacto|parafusadeira de impacto pesada',t:'Chave de impacto',
+ u:['Use soquete próprio para impacto, que é preto. Soquete comum quebra.','Comece a rosca com a mão para não cruzar.','Dê o aperto final com torquímetro quando houver valor indicado.'],
+ m:['Tire a bateria ou o plugue antes de trocar o soquete.','Veja o anel ou o pino que segura o soquete. Gasto, troque.','Limpe o encaixe e as entradas de ar.'],
+ n:['Usar em borne de disjuntor: o impacto espana a rosca.','Pôr soquete cromado comum.'],f:[]},
+{i:'multiferramenta',g:'Ferramentas elétricas',k:'multiferramenta|multicortadora',t:'Multiferramenta oscilante',
+ u:['Escolha a lâmina para o material: madeira, metal ou rejunte.','Encoste com a máquina já ligada e deixe a oscilação trabalhar.','Boa para abrir caixa em parede de gesso. Desligue o circuito antes.'],
+ m:['Tire o plugue ou a bateria antes de trocar o acessório.','Limpe o encaixe do acessório. Com pó, ele afrouxa.','Lâmina sem dente esquenta e queima: troque.'],
+ n:['Cortar parede sem procurar fio e cano.','Tocar na lâmina logo depois do corte.'],f:[]},
+{i:'pinador',g:'Ferramentas elétricas',k:'pinador|grampeador (eletrico|a bateria)',t:'Pinador e grampeador',
+ u:['Use pino ou grampo do tamanho que o modelo aceita.','Encoste o bico na peça antes de apertar o gatilho.','Mantenha a outra mão longe do ponto de saída.'],
+ m:['Tire a bateria antes de soltar um pino preso.','Limpe o bico e o carregador de pinos.','Guarde sem pinos dentro.'],
+ n:['Apontar para alguém, mesmo desligado.','Pregar cabo elétrico com ele: o pino fura a isolação.'],f:[]},
+{i:'nivel-laser',g:'Instrumentos de medida',k:'nivel (a |de )?laser',t:'Nível a laser',
+ u:['Apoie em lugar firme e espere a linha parar.','Confira a precisão: marque na parede, gire o aparelho e compare as marcas.','Sol forte apaga a linha. Use o alvo ou trabalhe na sombra.'],
+ m:['Trave o pêndulo antes de transportar.','Limpe a saída do laser com pano macio, sem solvente.','Tire as pilhas se for guardar por muito tempo.','Levou queda: confira a precisão antes de usar de novo.'],
+ n:['Olhar para o feixe ou apontar para os olhos de alguém.','Abrir o aparelho.'],f:[]},
+{i:'motobomba',g:'Ar, energia e motor',k:'motobomba',t:'Motobomba',
+ u:['Encha a bomba de água antes de ligar, se ela não for autoescorvante.','Deixe a bomba o mais perto possível da água e a mangueira de sucção sem entrada de ar.','Use o filtro na ponta da sucção.','Só ao ar livre: o motor solta monóxido de carbono.'],
+ m:['Confira óleo e filtro de ar antes de cada uso.','Terminou: escorra a água da bomba. Água suja parada trava o rotor.','Troque o óleo do motor no prazo do modelo.','Parada por muito tempo: esvazie o combustível.'],
+ n:['Ligar a seco: o selo queima em pouco tempo.','Bombear gasolina, solvente ou produto químico.','Abastecer com o motor quente.'],f:[]},
+{i:'soprador-folhas',g:'Jardim e limpeza',k:'soprador (de folhas|a gasolina|costal)',t:'Soprador de folhas',
+ u:['Trabalhe a favor do vento e longe de pessoas.','Comece em rotação baixa. Use óculos e protetor de ouvido.','Na função de aspirar, só folha seca.'],
+ m:['Limpe a grade de entrada de ar: folha presa esquenta o motor.','Modelo a gasolina: limpe o filtro de ar e veja a vela no prazo.','Esvazie e seque o saco depois do uso.'],
+ n:['Soprar em direção a pessoas ou carros.','Aspirar pedra, vidro ou brasa.','Usar o elétrico na chuva, se o modelo não permitir.'],f:[]},
+{i:'rocadeira',g:'Jardim e limpeza',k:'rocadeiras?',t:'Roçadeira',
+ u:['Use o cinto, a proteção do disco ou do fio, óculos, protetor de ouvido e bota.','Confira o aperto da lâmina ou do carretel antes de acelerar.','Mantenha pessoas e animais a pelo menos 15 metros.','Desligue para atravessar caminho ou abastecer.'],
+ m:['Todo dia: limpe o filtro de ar e tire a grama enrolada no eixo.','Reaperte as fixações e veja se há vazamento de combustível.','Nas Stihl FS 160 a FS 290: confira a graxa da engrenagem a cada 100 horas, até 5 g, sem encher a caixa.','Nas mesmas máquinas, a vela é trocada com cerca de 100 horas.'],
+ n:['Usar sem a proteção ou sem o cinto.','Usar lâmina trincada ou torta.','Abastecer com o motor quente.','Encher a caixa de engrenagem de graxa.'],f:['fs']},
+{i:'cortador-grama',g:'Jardim e limpeza',k:'(cortador|aparador|maquina) de (cortar )?grama',t:'Cortador e aparador de grama',
+ u:['Tire pedra, arame e brinquedo do gramado antes.','Corte com a grama seca.','Trabalhe com o cabo sempre atrás de você, longe da lâmina.','Em barranco, corte de lado, nunca subindo e descendo.'],
+ m:['Desligue da tomada, tire a bateria ou solte o cabo da vela antes de virar a máquina.','Raspe a grama grudada embaixo: ela trava a lâmina e enferruja a chapa.','Lâmina cega masca a grama. Afie dos dois lados por igual.','Fio de nylon ressecado quebra: guarde em lugar úmido.'],
+ n:['Pôr a mão ou o pé embaixo com o motor ligado.','Usar o elétrico na chuva ou com grama molhada.','Usar com o cabo emendado.'],f:[]},
+{i:'podador',g:'Jardim e limpeza',k:'(podador|aparador) de (cerca viva|galhos?)|motopoda',t:'Podador de cerca viva e de galhos',
+ u:['Procure fio, arame e cerca dentro da planta antes de cortar.','Segure com as duas mãos e com os pés firmes.','Perto da rede elétrica não pode: chame a distribuidora.'],
+ m:['Tire a bateria, o plugue ou o cabo da vela antes de limpar a lâmina.','Tire a resina e passe óleo na lâmina depois do uso.','Dente lascado prende o galho: afie ou troque.','Modelo com corrente: confira a tensão e o óleo antes de ligar.'],
+ n:['Trabalhar em cima de escada com uma mão só.','Desentupir a lâmina com a máquina ligada.'],f:[]},
+{i:'perfurador-solo',g:'Jardim e limpeza',k:'perfurador de solo|motocultivador|tratorito',t:'Perfurador de solo e motocultivador',
+ u:['Descubra antes se passa cabo, cano de água ou de gás enterrado.','Segure com as duas mãos e com os pés afastados.','Perfure aos poucos e suba a broca para tirar a terra.','Broca presa: desligue e gire ao contrário com a chave.'],
+ m:['Nos Toyama consultados, graxa de lítio na caixa de engrenagem a cada 30 horas.','Limpe o filtro de ar todo dia de uso: a terra entra rápido.','Ponta da broca gasta: troque antes que gaste o corpo.'],
+ n:['Furar sem saber o que há embaixo.','Trabalhar sem graxa na caixa: o dano não tem conserto.','Pôr a mão perto da broca com o motor ligado.'],f:['tea']},
+{i:'atomizador',g:'Jardim e limpeza',k:'atomizador|pulverizador costal',t:'Atomizador e pulverizador a gasolina',
+ u:['Use máscara, óculos, luva e roupa fechada indicados no rótulo do produto.','Aplique a favor do vento e nas horas frescas.','Coe a água para não entupir o bico.'],
+ m:['Lave o tanque e passe água limpa pelo bico depois de cada uso.','Limpe o filtro de ar e o filtro do tanque.','Veja as mangueiras: vazamento cai nas suas costas.'],
+ n:['Desentupir o bico com a boca.','Guardar com produto dentro.','Aplicar com vento forte.'],f:[]},
+{i:'lavadora',g:'Jardim e limpeza',k:'lavadora (de )?(alta )?pressao|lava.?jato|vap\\b',t:'Lavadora de alta pressão',
+ u:['Abra a água e aperte o gatilho até sair sem ar. Só depois ligue o motor.','Comece com o jato afastado e chegue aos poucos.','Ligue em tomada com terra e DR, longe do jato.','Use só detergente próprio para lavadora.'],
+ m:['Limpe o filtro da entrada de água com frequência: entupido, ele estraga a bomba.','Terminou: desligue, feche a água e aperte o gatilho para tirar a pressão.','Escorra a água antes de guardar. Na Kärcher K 3, ligue sem mangueira por até 1 minuto.','Perdeu pressão: veja bico entupido, filtro sujo, mangueira dobrada e entrada de ar.'],
+ n:['Ligar sem água: acima de 2 minutos a seco danifica a bomba no manual consultado.','Apontar para pessoa, animal, tomada ou quadro.','Deixar ligada muito tempo com o gatilho solto.','Usar extensão fina ou emendada no molhado.'],f:['kr']},
+{i:'lavadora-piso',g:'Jardim e limpeza',k:'extratora|lavadora de (piso|carpete)|varredeira',t:'Extratora, lavadora de piso e varredeira',
+ u:['Aspire ou varra o grosso antes de molhar.','Use só o produto e a medida indicados: espuma demais entra no motor.','Teste em um canto escondido do tecido ou do piso.'],
+ m:['Esvazie e lave os dois tanques depois de cada uso.','Passe água limpa pela máquina para tirar o produto.','Tire cabelo e fio enrolado na escova.','Guarde com os tanques abertos para secar.'],
+ n:['Usar solvente ou produto que faz muita espuma.','Lavar a máquina com jato de água.','Guardar com água suja dentro.'],f:[]},
+{i:'limpador-vapor',g:'Jardim e limpeza',k:'(limpador|limpadora|limpeza) a vapor',t:'Limpador a vapor',
+ u:['Encha com a água indicada e feche bem a tampa.','Solte o primeiro vapor em um pano ou no ralo.','Mantenha o bico longe de mãos e rosto.'],
+ m:['Espere esfriar e sair toda a pressão antes de abrir.','Tire o calcário no prazo do modelo, com o produto indicado.','Guarde vazio e seco.'],
+ n:['Abrir a caldeira quente.','Jogar vapor em tomada, interruptor, forno ligado ou aparelho.','Apontar para pessoa ou animal.'],f:[]},
+{i:'robo-aspirador',g:'Jardim e limpeza',k:'robo aspirador',t:'Robô aspirador',
+ u:['Tire fios, cordões e tapete fino do caminho.','Deixe a base encostada na parede, com espaço dos lados.'],
+ m:['Esvazie o coletor e bata o filtro depois do uso.','Tire cabelo da escova e das rodas.','Limpe os sensores com pano seco.','Seque o pano e o reservatório de água.'],
+ n:['Usar em piso molhado.','Trocar a bateria por outra de modelo diferente.'],f:[]}];
 T.forEach(function(x){x.f=x.f.map(function(k){return F[k]})});
 var sem=function(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
 /* devolve a parte da página que responde, ou vazio */
 function acha(t){t=sem(t);if(t.length>110||/orcamento|quanto custa|preco|comprar/.test(t))return'';
  if(/carv(ao|oes)/.test(t)&&!/churrasqueira|forno|fogao/.test(t)||/escovas? (gasta|de motor)|troc\w* .*escovas?\b/.test(t))return'carvao';
  if(/manual (de|das?) ferramentas?|manutencao (de|das?|em) ferramentas?|(cuidar|limpar|conservar|guardar) .*ferramentas?/.test(t))return'topo';
- var z=t.replace(/[^a-z0-9]/g,''),M=D.filter(function(d){return d[2].split(/ e |, /).some(function(w){w=sem(w).replace(/[^a-z0-9]/g,'');return w.length>3&&/[a-z]/.test(w)&&/\d/.test(w)&&z.indexOf(w)>=0})})[0];if(M)return'm-'+D.indexOf(M);
+ var M=-1,mt=0;D.forEach(function(d,i){d[2].split(/ e |, /).forEach(function(w){w=sem(w).replace(/[^a-z0-9]/g,'');var v=w.length*200-d[2].length;if(w.length<4||v<=mt||!/[a-z]/.test(w)||!/\d/.test(w))return;if(new RegExp('(^|[^a-z0-9])'+w.match(/[a-z]+|\d/g).join('[^a-z0-9]*')+'($|[^a-z0-9])').test(t)){M=i;mt=v}})});if(M>=0)return'm-'+M;
  if(!/manutencao|manual\b|limp\w+|lubrific\w+|graxa|conserv\w+|guardar|como (se )?us\w+|cuid\w+|disco|extensao|fusivel|pilha|bateria|faisc\w+/.test(t))return'';
  for(var i=T.length-1;i>=0;i--)if(new RegExp('\\b'+T[i].k+'\\b').test(t))return T[i].i;return''}
+var LST=typeof FC_LISTA!=='undefined'?FC_LISTA:typeof require==='function'?require('./manuais.js').FC_LISTA:[];
 /* manuais: marca, tipo, modelo, ano que está no documento ('' = não informado), link, parte da página */
 var LM='https://lojadomecanico.com.br/manual/',BV='https://vn.bosch-pt.com/manuals/professional/vn/vi/online-manual/',DS='https://support.dewalt.com/hc/es/article_attachments/',SV='https://stihlferramentas.vteximg.com.br/arquivos/motosserra-',SS='https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL/ZBA/ZBA/',TY='https://toyama.com.br/manuais/';
 var D=[['Bosch','Furadeira de impacto','GSB 16 RE','2017',F.bo1[1],'furadeira'],['Bosch','Furadeira de impacto','GSB 13-2 e GSB 13 RE','','https://bd-sp.canaldapeca.com.br/SAINT-GOBAIN/25-11-2019%20%28Manuais%20diversos%29/060123D5D0.pdf','furadeira'],['Bosch','Esmerilhadeira','GWS 850','','https://bosch-professional.com/binary/manualsmedia/o286636v21_gws_850-pt-a3.pdf','esmerilhadeira'],['Bosch','Martelete','GBH 6-42 V','2025',F.bo3[1],'martelete'],['Bosch','Martelo demolidor','GSH 5 MX','2025',BV+'200596148/Resources/pdf/GSH5MX__pt-BR.pdf','martelete'],['Bosch','Martelete a bateria','GBH 18V-18','2025',BV+'200624655/Resources/pdf/GBH%2018V-18__pt-BR.pdf','martelete'],['Bosch','Martelete a bateria','GBH 18V-22 X','2025',BV+'200624438/Resources/pdf/GBH%2018V-22%20X__pt-BR.pdf','martelete'],['Bosch','Furadeira de base magnética','GBM 50-2','2025',BV+'200607821/Resources/pdf/GBM%2050-2__pt-BR.pdf','furadeira'],['Bosch','Parafusadeira a bateria','GSR 12V-31 e GSB 12V-31','2026','https://www.bosch-pt.co.in/manuals/professional/in/en/online-manual/200640471/Resources/pdf/GSR12V-31_GSB12V-31__pt-BR.pdf','parafusadeira'],['Bosch','Lixadeira a bateria','GSS 18V-18','2025','https://www.bosch-pt.com.cn/manuals/professional/cn/zh/online-manual/200593598/Resources/pdf/GSS18V-18__pt-BR.pdf','lixadeira'],
@@ -145,13 +229,13 @@ var X={'GSB 16 RE':{c:2},'GWS 850':{c:2},'GSB 13-2 e GSB 13 RE':{d:[['Potência'
 'TE25S':{d:[['Primeira troca de óleo','20 horas'],['Óleo e filtro de ar','Conferir em cada uso']]},
 '42305/XX5':{d:[['Bateria','20 V'],['Rotação','Até 930 por minuto'],['Impactos','Até 4.400 por minuto'],['Energia do impacto','4,5 J'],['Encaixe','SDS Plus'],['Furo em concreto','Até 28 mm'],['Furo em aço','Até 13 mm'],['Furo em madeira','Até 40 mm']]}};
 var end=function(d){return sem(d[0]+' '+d[2]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')},caminho=function(t){var h=acha(t),M=/^m-(\d+)$/.exec(h);return h?'manual-ferramentas/'+(M?end(D[M[1]])+'/':'#'+h):''};
-D.forEach(function(d){d[6]=end(d)});
+D=D.concat(LST);D.forEach(function(d){d[6]=end(d)});
 G.FC_MAN={T:T,F:F,D:D,X:X,acha:acha,caminho:caminho};
 if(typeof document==='undefined'||!document.getElementById('mmarca'))return;
 function abre(){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
 window.addEventListener('hashchange',abre);abre();
-var $=function(i){return document.getElementById(i)},op=function(l,v){return'<option value="">'+v+'</option>'+l.map(function(x){return'<option>'+x+'</option>'}).join('')},unic=function(l){return l.filter(function(x,i){return l.indexOf(x)===i})},ano=function(d){return d[3]||'Não informado'};
-function lista(n){var a=$('mmarca').value,b=$('mmodelo').value,c=$('mano').value,l=D.filter(function(d){return d[0]===a});if(n===1){$('mmodelo').innerHTML=op(l.map(function(d){return d[2]}).sort(),'Escolha o modelo');$('mmodelo').disabled=!a;b=''}l=l.filter(function(d){return d[2]===b});if(n<3){var y=unic(l.map(ano));$('mano').innerHTML=op(y,'Escolha o ano');$('mano').disabled=!b;c='';if(y.length===1)$('mano').value=c=y[0]}l=b&&c?l.filter(function(d){return ano(d)===c}):[];
+var $=function(i){return document.getElementById(i)},op=function(l,v){return'<option value="">'+v+'</option>'+l.map(function(x){return typeof x==='string'?'<option>'+x+'</option>':'<option value="'+x[0]+'">'+x[0]+' - '+x[1]+'</option>'}).join('')},unic=function(l){return l.filter(function(x,i){return l.indexOf(x)===i})},ano=function(d){return d[3]||'Não informado'};
+function lista(n){var a=$('mmarca').value,b=$('mmodelo').value,c=$('mano').value,l=D.filter(function(d){return d[0]===a});if(n===1){$('mmodelo').innerHTML=op(l.map(function(d){return[d[2],d[1]]}).sort(function(a,b){return a[0].localeCompare(b[0],'pt',{numeric:true})}),'Escolha o modelo');$('mmodelo').disabled=!a;b=''}l=l.filter(function(d){return d[2]===b});if(n<3){var y=unic(l.map(ano));$('mano').innerHTML=op(y,'Escolha o ano');$('mano').disabled=!b;c='';if(y.length===1)$('mano').value=c=y[0]}l=b&&c?l.filter(function(d){return ano(d)===c}):[];
  $('mres').innerHTML=l.map(function(d){return'<p><b>'+d[0]+' '+d[2]+'</b><br>'+d[1]+'. Ano do manual: '+ano(d).toLowerCase()+'.</p><div class="acoes"><a class="botao" href="'+d[6]+'/">Abrir o manual</a></div>'}).join('')}
 $('mmarca').innerHTML=op(unic(D.map(function(d){return d[0]})).sort(),'Escolha a marca');['mmarca','mmodelo','mano'].forEach(function(i,n){$(i).addEventListener('change',function(){lista(n+1)})});lista(1);
 })(typeof window==='undefined'?module.exports:window);
