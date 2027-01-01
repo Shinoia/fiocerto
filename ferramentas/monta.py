@@ -1,14 +1,14 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0040','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0041','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
 SEMOP=''.join(f'<option value="sem:{b}">{b}</option>' for b in _D[1])
 TIT='Qual Fio? Orçamento de instalação elétrica'
 DES='Descreva a instalação e receba a lista de material, com bitola, disjuntor e preço médio pesquisado no Google. Grátis para eletricistas.'
-NAV=[('','Início'),('simulador/','Simulador de circuitos'),('simbolos/','Símbolos da planta'),('manual-ferramentas/','Ferramentas: manual e manutenção'),('projeto/','Meu projeto e preços'),('montagens/','Solar, motorhome e automação'),('clientes/','Clientes'),('agenda/','Agenda'),('empresa/','Meu logo no orçamento'),('como-funciona/','Como funciona')]
+NAV=[('','Início'),('simulador/','Simulador de circuitos'),('simbolos/','Símbolos da planta'),('manual-ferramentas/','Ferramentas: manual e manutenção'),('epi/','EPI: qual usar e como cuidar'),('curso-epi/','Curso grátis de EPI'),('projeto/','Meu projeto e preços'),('montagens/','Solar, motorhome e automação'),('clientes/','Clientes'),('agenda/','Agenda'),('empresa/','Meu logo no orçamento'),('como-funciona/','Como funciona')]
 def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
     og='' if not indexa else f'''<meta property="og:type" content="website"><meta property="og:site_name" content="{NOME}"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}{raiz and arq.replace('index.html','')}">
@@ -49,7 +49,7 @@ def pag(arq,titulo,desc,corpo,scripts=(),raiz='',indexa=True,base=''):
 BOT=[('luz','Iluminação'),('tom','Tomadas'),('coz','Tomadas de cozinha'),('chu','Chuveiro'),('ar','Ar-condicionado'),('forno','Forno'),('cook','Cooktop'),('maq','Máquina de lavar'),('ind','Tomada industrial (Steck)'),('mot','Motor trifásico'),('solda','Máquina de solda'),('tor','Torneira elétrica'),('bomba','Bomba ou motor'),('carro','Carregador de carro'),('out','Outro')]
 LOCAIS=['Sala','Cozinha','Banheiro','Quarto','Suíte','Corredor','Lavanderia','Área externa','Garagem','Varanda','Escritório','Loja','Oficina','Casa toda']
 op=lambda *l:''.join(f'<option value="{a}">{b}</option>' for a,b in l)
-APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','projetos.js','leitor.js','lugares.js','contas.js','simulador.js','manual.js','pdf.js','app.js')
+APP=('distribuidoras.js','montagem.js','calculo.js','problemas.js','equipamentos.js','projetos.js','leitor.js','lugares.js','contas.js','simulador.js','manual.js','epi.js','pdf.js','app.js')
 PORTA='<div id="porta" hidden{1}><p>Esta parte é para quem tem cadastro. A conta é grátis.</p><div class="acoes"><a class="botao" href="{0}conta/#criar">Criar conta grátis</a><a class="botao claro" href="{0}conta/">Já tenho conta</a></div></div>'
 pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <div><h1>Descreva a instalação e saia com o orçamento</h1>
@@ -68,6 +68,8 @@ pag('index.html',TIT,DES,f'''<section class="abre"><div class="meio">
 <li><a href="simulador/"><b>Simulador de circuitos</b><span>Aperte os botões e veja por onde a energia passa: interruptor, chuveiro com DR, persiana, irrigação, bomba e motor.</span></a></li>
 <li><a href="simbolos/"><b>Símbolos da planta</b><span>O desenho e o significado de tomada, interruptor, fio, quadro e comando.</span></a></li>
 <li><a href="manual-ferramentas/"><b>Ferramentas: manual e manutenção</b><span>Ache o manual por marca, modelo e ano. Veja a troca de carvão e como cuidar de cada ferramenta.</span></a></li>
+<li><a href="epi/"><b>EPI e proteção</b><span>Qual usar em cada serviço, como escolher, testar e guardar: luva isolante, capacete, roupa contra arco e cinturão.</span></a></li>
+<li><a href="curso-epi/"><b>Curso grátis de EPI</b><span>8 aulas com desenho, perguntas, prova e declaração de participação.</span></a></li>
 <li><a href="montagens/"><b>Solar, motorhome e automação</b><span>Conta, material e montagem do sistema inteiro.</span></a></li>
 <li><a href="clientes/"><b>Clientes e agenda</b><span>Guarde seus clientes, marque visitas e ponha seu logo no orçamento. Pede conta, que é grátis.</span></a></li>
 <li><a href="como-funciona/"><b>De onde vêm as contas</b><span>Cabo e disjuntor pela NBR 5410, preço pesquisado na hora e manual de fabricante.</span></a></li>
@@ -119,7 +121,7 @@ etapa(4,'Material e preço','Lista de material com preço pesquisado no Google: 
 <div class="barra" id="prog" hidden><i id="pbar"></i></div><p class="msg" id="mbusca" role="status" style="margin-top:10px"></p></div>
 <div class="tudo nimp" id="tudo" hidden><p class="rot">Preço usado em todos os materiais</p><div class="opc" id="otudo" role="group" aria-label="Preço usado em todos os materiais"></div><p class="dica">Também dá para escolher em cada material. O mais barato pode ser de marca sem selo do Inmetro: confira, principalmente cabo, disjuntor e DR.</p></div>
 <div class="lista" id="lista"></div>
-<details class="mais nimp"><summary>Acrescentar outro material</summary><form id="fx" class="campos"><div style="grid-column:span 2"><label for="xn">Outro material</label><input id="xn" maxlength="80" placeholder="Luminária de emergência"></div><div><label for="xq">Quantidade</label><input id="xq" type="number" min="1" value="1"></div><button class="botao claro">Pôr na lista</button></form></details>''')
+<details class="mais nimp"><summary>Acrescentar outro material</summary><form id="fx" class="campos"><div style="grid-column:span 2"><label for="xn">Outro material</label><input id="xn" maxlength="80" placeholder="Luminária de emergência"></div><div><label for="xq">Quantidade</label><input id="xq" type="number" min="1" value="1"></div><button class="botao claro">Pôr na lista</button></form></details><p class="nimp"><a href="../epi/servicos/">Acrescentar EPI pelo serviço</a></p>''')
 etapa(5,'Total do orçamento','Some material e mão de obra, mande no WhatsApp ou imprima.','''<div class="campos nimp" style="margin-bottom:22px"><div><label for="cli">Cliente</label><input id="cli" maxlength="60" autocomplete="off" list="ncli"><datalist id="ncli"></datalist></div><div><label for="mao">Mão de obra (R$)</label><input id="mao" inputmode="decimal"></div><div><label for="marg">Acréscimo no material (%)</label><input id="marg" inputmode="decimal"></div></div>
 <div class="imp"><p id="icli"></p><h2>Material</h2><table class="itab"><thead><tr><th>Material</th><th>Quantidade</th><th>Preço</th><th>Total</th></tr></thead><tbody id="ilista"></tbody></table><h3>Legenda do quadro</h3><ol class="legenda" id="ilegenda"></ol></div><dl class="soma"><dt>Material</dt><dd id="smat"></dd><dt id="lmar">Acréscimo no material</dt><dd id="smar"></dd><dt>Mão de obra</dt><dd id="smao"></dd><dt class="g">Total</dt><dd class="g" id="stot"></dd></dl>
 <p class="alerta" id="sfal" role="status" style="margin-top:10px"></p>
@@ -236,6 +238,7 @@ pag('manual-ferramentas/index.html','Manual e manutenção de ferramentas | '+NO
 <h4>Nunca faça</h4><ul>{_li(['Trocar um lado só.','Lixar um carvão maior para caber.','Continuar usando com faísca forte depois da troca. O problema pode ser o motor: leve à assistência.'])}</ul>
 <p class="dica">{_fo([_M['F'][k] for k in('mk1','mk2','mk3','bo1','bo2','dw1')])}</p></div></details></li></ol>
 """+''.join(f'<h2>{g}</h2><ul class="circ guia">{"".join(_car(x) for x in _M["T"] if x["g"]==g)}</ul>' for g in _G)+'</div>',('manual.js',),'../')
+exec(open('ferramentas/figuras_epi.py').read());exec(open('ferramentas/paginas_epi.py').read())
 # um manual nosso para cada modelo
 _TT={x['i']:x for x in _M['T']}
 PASSOC=['Tire da tomada, ou tire a bateria, e espere esfriar.','Solte as duas tampas do carvão, uma de cada lado do motor, com chave de fenda.','Puxe os dois carvões e compare com a marca limite gravada neles.','Limpe o encaixe com pincel seco.','Coloque os dois novos, do código deste modelo, na mesma posição.','Feche as tampas sem apertar demais e ligue sem carga por alguns minutos.']
@@ -269,6 +272,8 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <p>A caixa também faz conta: quanto um aparelho gasta por mês, volts, ampères e watts, AWG para mm², quanto o cabo aguenta, mínimo de tomadas por cômodo e o que quer dizer o grau IP. Exemplo: quanto gasta um chuveiro de 7500 W por 20 minutos.</p>
 <h2>Simulador</h2>
 <p>O <a href="../simulador/">simulador</a> calcula por onde a energia passa em circuitos de luz, tomada, chuveiro, motor e bomba. Os botões, o selo, a trava e o relé de tempo funcionam como no quadro.</p>
+<h2>EPI e curso</h2>
+<p>As páginas de <a href="../epi/">EPI</a> e o <a href="../curso-epi/">curso</a> foram escritos pelo site com base nas normas do Ministério do Trabalho, em procedimentos da Universidade Federal de Viçosa e em fichas de fabricante, citados em cada página. O curso é de estudo: não vale como treinamento de NR.</p>
 <h2>Solar, motorhome e automação</h2>
 <p>As contas usam margem de segurança: placa com perda de 22%, cabo de bateria com queda de até 2%, fusível 25% acima da corrente e cabo que aguenta mais que o fusível. O sol de cada região é uma média do ano. É técnica geral: os limites do inversor, da bateria e do módulo que você comprar valem mais que a conta. Solar ligado na rede só funciona com responsável técnico e aprovação da distribuidora.</p>
 <h2>Quantidade</h2>
@@ -287,5 +292,5 @@ s=open('404.html').read().replace('href="#conteudo"',f'href="{BASE}404.html#cont
 # a página Quadro virou Projeto: o endereço antigo leva ao novo
 os.makedirs('quadro',exist_ok=True);open('quadro/index.html','w').write('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Projeto | Qual Fio?</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../projeto/"><link rel="canonical" href="'+SITE+'projeto/"><p><a href="../projeto/">Ir para o projeto</a></p></html>\n')
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: {BASE}admin/\nSitemap: {SITE}sitemap.xml\n')
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['simulador/','simbolos/','manual-ferramentas/','montagens/']+[f'montagens/{a}/' for a,_,_ in MONT]+[f'manual-ferramentas/{d[6]}/' for d in _M['D'] if _M['X'].get(d[2])]+['como-funciona/'])+'</urlset>\n')
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in['']+[k+'/' for k,_ in ETAPAS]+['simulador/','simbolos/','manual-ferramentas/','montagens/']+[f'montagens/{a}/' for a,_,_ in MONT]+[f'manual-ferramentas/{d[6]}/' for d in _M['D'] if _M['X'].get(d[2])]+EPIURL+['como-funciona/'])+'</urlset>\n')
 open('manifest.webmanifest','w').write(json.dumps({'name':NOME,'short_name':NOME,'description':DES,'lang':'pt-BR','start_url':'./','display':'standalone','background_color':'#ff7a29','theme_color':'#ff7a29','icons':[{'src':f'icones/icone-{n}.png','sizes':f'{n}x{n}','type':'image/png','purpose':p} for n,p in((192,'any'),(512,'any'),(512,'maskable'))]},ensure_ascii=False))

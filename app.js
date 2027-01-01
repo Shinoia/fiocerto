@@ -197,6 +197,8 @@ function responde(){var t=$('texto').value,m=$('mler'),A=FC_ACHA(t),K=A.proibido
  if(/\bsimul/i.test(t)){ir('simulador/#'+FC_SIM.acha(t));return}
  /* uso, manutenção e manual de ferramenta */
  if(!A.proibido&&FC_MAN.caminho(t)){ir(FC_MAN.caminho(t));return}
+ /* equipamento de proteção e curso */
+ if(!A.proibido&&!L.circuitos.length&&FC_EPI.caminho(t)){ir(FC_EPI.caminho(t));return}
  /* conta rápida: responde só a conta */
  if(K){F=[];A.lista=[];PJ=LG=mud=null;L={circuitos:[],extra:[]};tem=0}
  /* já existe projeto e a pessoa só quer mudar */
@@ -253,6 +255,8 @@ function continua(){if(!aqui('cont'))return;var c=$('cont'),d=ses('fc_desf'),n=D
 document.addEventListener('click',function(ev){var k=ev.target.id;if(k==='cancela'){cancela();if(aqui('cont')){tudo();continua();$('desfaz').focus()}else ir('')}
  else if(k==='desfaz'){try{D=JSON.parse(ses('fc_desf'))}catch(x){return}ses('fc_desf','');campos();tudo();continua();$('cancela').focus()}});
 if(aberto())ses('fc_desf','');continua();
+/* EPI escolhido na página de EPI entra na lista de material */
+if(/^#epi=/.test(location.hash)&&aqui('lista')&&FCW.pode){var nep=0;location.hash.slice(5).split(',').forEach(function(k){var x=FC_EPI.P[k];if(x&&poeExtra(x.n,x.q,1)){D.o.extra[D.o.extra.length-1].tem=x.m;nep++}});D.ex=false;history.replaceState(null,'',location.pathname);parte();$('mbusca').textContent=nep?'Entraram '+nep+(nep===1?' item':' itens')+' de EPI na lista. Pesquise o preço.':'Esses EPI já estão na lista.';var gep=document.querySelector('[data-g="Outros materiais"]');if(gep)gep.open=true}
 /* veio de outra página direto para um circuito */
 if(/^#[cg][q\d]+$/.test(location.hash)&&aqui(location.hash.slice(1))){var al=$(location.hash.slice(1)),dt=al.tagName==='DETAILS'?al:al.querySelector('details');dt.open=true;setTimeout(function(){dt.scrollIntoView({block:'start'});dt.querySelector('summary').focus({preventScroll:true})},60)}
 if(window.FC_API)FCW.pede({acao:'aviso'}).then(function(j){if(j.ok&&j.aviso){$('aviso').textContent=j.aviso;$('aviso').hidden=false}});

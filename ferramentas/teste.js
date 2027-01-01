@@ -207,4 +207,10 @@ for (const k of ['casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W', 're
     a(!roda('esgoto', { disj: 1, liga: 1, falha: 1 }).on.K1); r = roda('esgoto', { disj: 1, liga: 1, alto: 1, falha: 1 }); a(!r.on.K1 && r.on.K2); }
   for (const [x, y] of [['persiana', 'persiana'], ['cortina motorizada', 'persiana'], ['luz de emergência', 'emergencia'], ['botão de emergência do motor', 'direta'], ['irrigação do jardim', 'irrigacao'], ['bomba de esgoto', 'esgoto'], ['aquecedor solar', 'solaragua'], ['aquecimento solar', 'solaragua'], ['boiler', 'boiler'], ['bomba', 'bomba']]) a.equal(S.acha(x), y, x);
   a.equal(S.acha('simular partida estrela triângulo'), 'estrela'); a.equal(S.acha('simulador de comandos elétricos'), 'direta'); a.equal(S.acha('simular interruptor paralelo'), 'paralelo'); }
+{ const { FC_EPI: X } = require('../epi.js'), { FC_CURSO: C } = require('../curso.js'), fs = require('fs');
+  for (const x of X.E) { for (const k of ['n', 'a', 'q', 'd']) a(x[k], x.i + k); for (const k of ['r', 'u', 't', 'v', 'k', 'g', 'x', 'z', 'm', 'f']) a(x[k].length, x.i + k); for (const f of x.f) a(X.F[f], x.i + f); a(fs.existsSync('epi/' + x.i + '/index.html')); a(X.S.some(s => s.e.concat(s.p).includes(x.i)) || ['manga-isolante', 'aterramento-temporario'].includes(x.i), x.i + ' sem serviço'); }
+  for (const s of X.S) { for (const k of s.e.concat(s.p)) a(X.P[k], s.s + k); a.equal(new Set(s.e.concat(s.p)).size, s.e.length + s.p.length, s.s); if (s.e.includes('luva-isolante')) a(s.e.includes('luva-cobertura'), s.s); if (s.e.includes('cinturao')) a(s.e.includes('talabarte'), s.s); }
+  for (const u of C.A) { a.equal(u.q.length, 5, u.t); for (const q of u.q) { a.equal(new Set(q[1]).size, 4, q[0]); a(q[2], q[0]); } }
+  a.equal(X.caminho('luva de eletricista'), 'epi/luva-isolante/'); a.equal(X.caminho('quais epis usar'), 'epi/'); a.equal(X.caminho('curso de epi'), 'curso-epi/'); a.equal(X.caminho('trocar chuveiro'), ''); a.equal(X.caminho('luva de eletroduto'), '');
+  console.log(X.E.length + ' equipamentos, ' + X.S.length + ' serviços, ' + C.A.length + ' aulas'); }
 console.log('tudo certo:', L.length, 'materiais no exemplo');
