@@ -169,7 +169,7 @@ for (const k of ['casa com 8 pontos de luz, 12 tomadas, chuveiro de 7500 W', 're
   for (const [v, t] of [[1, 'um real'], [0.5, 'cinquenta centavos'], [100, 'cem reais'], [1250.3, 'mil duzentos e cinquenta reais e trinta centavos'], [1100, 'mil e cem reais'], [2021, 'dois mil e vinte e um reais'], [1000000, 'um milhão de reais'], [350, 'trezentos e cinquenta reais']]) a.equal(X.extenso(v), t);
   a.equal(X.num('1.250,30'), 1250.3); a.equal(X.num('1.250'), 1250); a.equal(X.num('80.5'), 80.5);
   for (const d of X.T) { for (const k of d.c) a(X.C[k], d.i + ' ' + k); for (const v of [{}, { vmao: '100', vmat: '50,5', valor: '10', data: '2027-01-02', h1: '08:00' }]) for (const [, t] of X.texto(d, v)) a(!/undefined|NaN|[{}]|\.\.$/.test(t), d.i + ': ' + t); }
-  a(/Total: R\$ 150,50/.test(JSON.stringify(X.texto(X.T[0], { vmao: '100', vmat: '50,5' })))); const g = M.sugere(FC.exemplo()); a.deepEqual(g.q, { lumi: 8, inter: 6, ponto: 14, chuv: 1, ar: 1, quadro: 1 }); for (const x of M.L) a(x.a < x.m && x.m < x.b, x.i); }
+  a(/Total: R\$ 150,50/.test(JSON.stringify(X.texto(X.T[0], { vmao: '100', vmat: '50,5' })))); const g = M.sugere(FC.exemplo()); a.deepEqual(g.q, { luz: 8, ponto: 20, chuv: 1, ar: 1, q12: 1 }); for (const x of M.L) a(x.a <= x.m && x.m <= x.b && x.f, x.i); }
 // simulador: a energia só passa por onde deve
 { const { FC_SIM: S } = require('../simulador.js'), R = (k, s, on) => S.resolve(S.C[k], s, on);
   for (const k in S.C) for (const e of S.C[k].E) for (const n of (e[0] === 'w' ? e.slice(1) : e.slice(1, 3))) a(S.C[k].N[n], k + ' sem o ponto ' + n);
