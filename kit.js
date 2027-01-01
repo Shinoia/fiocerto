@@ -50,5 +50,10 @@ var TD=window.TD={falando:false,fim:null,vez:0,
   s.onerror=function(){w.remove();TD.lb=false;b.textContent='Libras não abriu. Tente de novo'};document.head.appendChild(s)}
 };
 window.addEventListener('pagehide',function(){TD.cala()});
+/* uso sem internet: guarda as páginas no aparelho e avisa quando a rede cai */
+(function(){var s=document.currentScript&&document.currentScript.src;if(!s)return;var raiz=new URL('.',s).href;
+ if('serviceWorker'in navigator&&/^https:|localhost/.test(location.href))window.addEventListener('load',function(){navigator.serviceWorker.register(raiz+'sw.js',{updateViaCache:'none'}).catch(function(){})});
+ var b=null,ve=function(){if(navigator.onLine!==false){if(b)b.hidden=true;return}if(!b){b=document.createElement('p');b.className='semrede nimp';b.setAttribute('role','status');b.textContent='Sem internet. Contas, simulador e documentos funcionam. Os preços são os últimos guardados neste aparelho, com a data de cada um.';document.body.insertBefore(b,document.body.firstChild)}b.hidden=false};
+ window.addEventListener('online',ve);window.addEventListener('offline',ve);if(document.body)ve();else document.addEventListener('DOMContentLoaded',ve)})();
 if(document.body)monta();else document.addEventListener('DOMContentLoaded',monta);
 })();
