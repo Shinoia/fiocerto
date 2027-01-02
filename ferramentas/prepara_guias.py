@@ -11,7 +11,7 @@ def li(t):
       (r'\+(?=[a-z]{4})',' + '),(r' {2,}',' ')]: t=re.sub(a,b,t)
     return t.strip()
 def sent(t):
-    t=li(t);t=re.sub(r'\bCHAME PROFISSIONAL\b','chame um profissional',t)
+    t=li(t);t=re.sub(r'\bCHAME PROFISSIONAL\b','chame um profissional',t);t=re.sub(r'\bCHAME ASSISTÊNCIA\b','chame a assistência',t).replace('assistência/eletricista','assistência ou eletricista')
     return (t[:1].upper()+t[1:]).rstrip(' .;')+'.' if t else ''
 def lista(t):
     p=re.split(r'(?:^|[;.]?\s*)\b[1-9]\) ',t);p=[x for x in p if x.strip(' ;.')]
@@ -25,16 +25,25 @@ def mede(t):
     t=re.sub(r'; (interno|placas?|comunicação|comunicação interna|comunicação/placas|sinal/placas|sinal entre placas|cabo interno|fuga|microinversor no telhado): CHAME PROFISSIONAL(, não energizar placa)?\.?$',lambda m:f'. {li(m[1]).capitalize()}: só assistência técnica.'+(' Não energize a placa.' if m[2] else ''),t)
     t=re.sub(r'§P([^.]+)\.',lambda m:f'Só profissional habilitado mexe em {li(m[1])}.',t);t=re.sub(r'§A([^.]+)\.',lambda m:f'Só a assistência técnica mexe em {li(m[1])}.',t)
     t=re.sub(r'\. eletricista só mede alimentação no quadro','. O eletricista só mede a alimentação no quadro',t);t=re.sub(r'\. eletricista só mede rede no quadro','. O eletricista só mede a rede no quadro',t)
+    t=re.sub(r'^Eletricista(/hidráulico)?( qualificado)? ',lambda m:'O eletricista'+(' ou o encanador' if m[1] else '')+(m[2] or '')+' ',t)
+    t=re.sub(r'; interno: CHAME (ASSISTÊNCIA|PROFISSIONAL)','. Na parte interna, só a assistência técnica',t)
     t=re.sub(r'^Eletricista mede','O eletricista mede',t);t=re.sub(r'^Eletricista confere','O eletricista confere',t)
     t=t.replace('mede alimentação','mede a alimentação').replace('mede tensão','mede a tensão').replace('avisar concessionária/instalador','avise a distribuidora ou o instalador').replace('aguardar concessionária','aguarde a distribuidora')
     t=re.sub(r'mexe em interno\b','mexe na parte interna',t);t=re.sub(r'(?<=[a-zA-Z)]\. )[a-z]',lambda m:m[0].upper(),t)
     t=re.sub(r'(O eletricista só mede a alimentação no quadro) conforme etiqueta, em V\b',r'\1 e compara com a tensão da etiqueta',t)
+    t=re.sub(r',? em V(?=[,;. ])','',t)
     return sent(t)
+VAZA={'LED vermelho pisca 1 vez e pausa':['Conte as piscadas.','Pare a recarga.','Olhe se o cabo ou o conector está danificado ou molhado, sem tocar.','Desligue o disjuntor do carregador e não religue: fuga de corrente dá choque.']}
 for r in L('ERROS')[1:N]:
     assert r[-1]=='PRONTO'
-    m=re.sub(r'\s*(,? ?do manual.*|; confira.*|\(manual .*|\(IOM.*|; outro modelo.*|, controle ARC.*)$','',r[3]);m=re.sub(r'\s*(,? ?do manual.*)$','',m)
-    f=lambda t:lista(t.replace('placa gera CC mesmo sem rede: CHAME PROFISSIONAL','a placa de sol gera energia mesmo sem rede: chame um profissional').replace('se seguro','se der para fazer com segurança').replace('disjuntores CA/CC externos','os disjuntores externos, CA e CC,').replace('CA/CC externos','os disjuntores externos'))
-    E.append(dict(ma=r[2],ti='Inversor solar' if 'nversor solar' in r[1] and 'Micro' not in r[1] else 'Microinversor solar' if 'Micro' in r[1] else 'Ar-condicionado split inverter',mo=m,c=r[4],s=sent(r[5].replace(', segundo manual','')),k=f(r[6]),v=f(r[7]),e=mede(r[8]),q=sent(r[9]),u=r[10]=='SIM'))
+    m=re.sub(r'\s*(,? ?do manual.*|,? ?do guia.*|,? ?da (página|tabela|lista|folha).*|; ?confira.*|; código.*|\(manual .*|\(IOM.*|; outro modelo.*|, controle ARC.*|, não vale .*|, só ne.*)$','',r[3]);m=re.sub(r'\s*(,? ?do manual.*|,? ?do boletim.*|; ?confira.*|,? ?confira.*)$','',m).replace('***','').replace('**','')
+    f=lambda t:lista(t.replace('placa gera CC mesmo sem rede: CHAME PROFISSIONAL','a placa de sol gera energia mesmo sem rede: chame um profissional').replace('painéis geram CC mesmo sem rede','as placas de sol geram energia mesmo sem rede').replace('se seguro','se der para fazer com segurança').replace('disjuntores CA/CC externos','os disjuntores externos, CA e CC,').replace('CA/CC externos','os disjuntores externos'))
+    v=f(r[7]) if re.match(r'\s*1\)',r[7]) else [sent(x) for x in re.split(r';\s+|(?<=[a-zç])\. (?=[A-Z])',r[7]) if x.strip()]
+    if r[2]=='Intelbras' and r[4] in VAZA:v=VAZA[r[4]]
+    u=re.sub(r'^(SIM|NÃO)[,;: ]*','',r[10]).strip()
+    k=[re.sub(r'[;,:]? ?[^.;:]*NÃO CONSTA[^.]*','',x) for x in f(r[6])];k=[x for x in k if len(x)>4] or ['O manual não informa a causa.']
+    m={'Lava-louças LG dos modelos':'LG: lava-louças do guia oficial de códigos','Lava-louças Bosch com autodiagnóstico':'Bosch: lava-louças com autodiagnóstico','LG geladeira painel digital':'LG: geladeiras com painel digital','LG lavadora carga superior':'LG: lavadoras de carga superior'}.get(m,m)
+    E.append(dict(ma='Schneider' if r[2].startswith('Schneider') else r[2],ti=r[1].replace('Ar-condicionado split inverter','Ar-condicionado split inverter').replace(' on-grid',''),mo=m,c=r[4].replace(' (código armazenado)',''),s=sent(r[5].replace(', segundo manual','')),k=k,v=v,e=mede(r[8]),q=sent(r[9]),u=r[10].startswith('SIM'),ux=sent(u) if u else ''))
 C=[]
 for r in L('COMPRAR')[1:]:
     if r[-1]!='PRONTO':continue

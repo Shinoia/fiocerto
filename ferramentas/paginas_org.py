@@ -62,7 +62,7 @@ for g,l in NAV:
     for a,b in l:
         if a and a!='busca/':_IX.append([b,a,'Página',''])
 _IX+=[[t,f'tabelas/{s}/','Tabela',d] for s,t,d in TABS]
-_IX+=[[f'{m} {e["c"]}: {e["s"]}',f'erros/{_sl(m)}/#{_cod(e["c"])}','Código de erro','erro código '+e['ti']] for m,l in _EM.items() for e in l]
+_IX+=[[f'{m} {e["c"]}: {e["s"]}',f'erros/{_sl(m)}/#{e["id"]}','Código de erro','erro código '+e['ti']] for m,l in _EM.items() for e in l]
 _IX+=[['Comprar: '+c['n'],'comprar/#'+i,'Comprar certo','falso original selo'] for c,i in zip(_Z['C'],_ids)]
 _IX+=[[q,'comprar/#q-'+_sl(q)[:50],'Comprar certo',''] for q in _DD]+[[q,'mei/#'+_sl(q)[:50],'MEI','mei'] for q,_,_ in _mq]+[[r[0],'quem-pode-fazer/#'+_sl(r[0].split('(')[0]),'Quem pode fazer','art trt'] for r in _Z['Q']]
 _IX+=[[t,'simulador/#'+k,'Simulador','simular circuito'] for t,k in _X['S']]+[[t,f'epi/{i}/','EPI','epi proteção'] for t,i in _X['P']]+[[t,'resposta/#q='+t,'Como ligar','instalar montar ligar'] for t in _X['E']]

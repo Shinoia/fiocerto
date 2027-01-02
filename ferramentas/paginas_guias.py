@@ -5,23 +5,40 @@ GURL=[];_DATA='Conferido em 01/01/2027.'
 def _g(d,tit,desc,corpo,js=(),n=1):
     GURL.append(d);pag(d+'index.html',tit+' | '+NOME,desc,f'<div class="meio sec texto">{corpo}</div>',js,'../'*n)
 _abre='<script>(function(){function a(){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView()}}a();addEventListener("hashchange",a)})()</script>'
-# códigos de erro
+# códigos de erro: uma página por marca; dentro dela, um bloco por aparelho e modelo
 _EM={}
 for e in _Z['E']:_EM.setdefault(e['ma'],[]).append(e)
-def _er(e,i):return f'<li><details id="{i}"><summary><b>{_h(e["c"])}: </b><span class="conta">{_h(e["s"])}</span></summary><div class="corpo"><h4>Causas mais comuns</h4><ol>{_lh(e["k"])}</ol><h4>Confira sem abrir o aparelho</h4><ol>{_lh(e["v"])}</ol><h4>O que o eletricista mede</h4><p>{_h(e["e"])}</p><h4>Quando chamar a assistência</h4><p>{_h(e["q"])}</p><p><b>{"Pode continuar usando, mas resolva logo." if e["u"] else "Não continue usando com este código."}</b></p></div></details></li>'
-_TI={'Ar-condicionado split inverter':'Ar-condicionado inverter','Inversor solar':'Inversor solar','Microinversor solar':'Inversor solar'}
-_grp={}
-for m,l in _EM.items():_grp.setdefault(_TI[l[0]['ti']],[]).append(m)
-_g('erros/','Código de erro de ar-condicionado e inversor solar',f'{len(_Z["E"])} códigos de erro de {len(_EM)} marcas de ar-condicionado inverter e inversor solar: o que significa, o que conferir e quando chamar a assistência.',f'''<h1>Códigos de erro</h1><p>{len(_Z["E"])} códigos de {len(_EM)} marcas. Escreva a marca e o código que aparece no aparelho.</p>
-<div class="form"><div><label for="ebusca">Marca e código</label><input id="ebusca" type="search" autocomplete="off" placeholder="Gree E6"></div></div><p class="msg" id="emsg" role="status"></p><ul id="elista"></ul>
-'''+''.join(f'<h2>{g}</h2><ul>'+''.join(f'<li><a href="{_sl(m)}/">{_h(m)}</a>: {_h(", ".join(e["c"] for e in _EM[m]))}</li>' for m in sorted(l))+'</ul>' for g,l in _grp.items())+f'<p class="dica">O mesmo código muda de sentido entre marcas e até entre modelos. Veja na página da marca os modelos em que ele vale. {_DATA}</p>',('guias.js',))
 for m,l in _EM.items():
-    sol='solar' in l[0]['ti'];gg=l[0]['ti'].lower();M=_h(m);md=l[0]['mo'];md=md if md.startswith(m) or m=='Springer Midea' else m+' '+md
-    assert len({e['mo'] for e in l})==1,m
-    _g(f'erros/{_sl(m)}/',f'Código de erro {M}: {_h(", ".join(e["c"] for e in l[:5]))}',f'Erros de {gg} {M}: significado, causas, o que conferir sem abrir e quando chamar a assistência.',f'''<p class="nimp"><a href="../">Todas as marcas</a></p><h1>Código de erro {M}</h1><p>{l[0]["ti"]}. Vale para: <b>{_h(md)}</b>. Em outro modelo o código pode ter outro sentido: confira a etiqueta e o manual.</p>
-<p class="alerta">{"As placas de sol geram energia mesmo com a rede desligada. Não toque em cabo nem conector." if sol else "Desligue no disjuntor antes de olhar. Não abra a tampa: a placa guarda tensão mesmo desligada."}</p>
-<ol class="circ guia">{"".join(_er(e,_cod(e["c"])) for e in l)}</ol>
-<p class="dica">Texto próprio do site, sem ligação com a {M}. Significado do código tirado do manual do fabricante. {_DATA} Em caso de diferença, vale o manual que veio com o aparelho.</p>{_abre}''',(),2)
+    us=set()
+    for e in l:
+        i=_cod(e['c'])[:48].strip('-')
+        if i in us:i=_sl(e['ti'].split('(')[0])[:24].strip('-')+'-'+i
+        k=2
+        while i in us:i=re.sub(r'-v\d+$','',i)+f'-v{k}';k+=1
+        us.add(i);e['id']=i
+def _er(e,i):
+    fim=('Pode continuar usando'+(', '+e['ux'][0].lower()+e['ux'][1:] if e['ux'] else ', mas resolva logo.')) if e['u'] else ('Não continue usando'+((' ' if e['ux'].startswith('Até') else ': ')+e['ux'][0].lower()+e['ux'][1:] if e['ux'] else ' com este código.'))
+    return f'<li><details id="{i}"><summary><b>{_h(e["c"])}: </b><span class="conta">{_h(e["s"])}</span></summary><div class="corpo"><h4>Causas mais comuns</h4><ol>{_lh(e["k"])}</ol><h4>Confira sem abrir o aparelho</h4><ol>{_lh(e["v"])}</ol><h4>O que o eletricista mede</h4><p>{_h(e["e"])}</p><h4>Quando chamar a assistência</h4><p>{_h(e["q"])}</p><p><b>{_h(fim)}</b></p></div></details></li>'
+_TG=[('Ar-condicionado',r'^Ar-'),('Inversor solar e microinversor',r'[Ii]nversor solar|Microinv'),('Inversor de frequência e soft-starter',r'frequência|Soft'),('Nobreak',r'^Nobreak'),('Carregador de carro elétrico',r'^Carregador'),('Lavadora, lava-louças e geladeira',r'^(Lava|Geladeira)'),('Cooktop, forno e chuveiro',r'^(Cooktop|Forno|Chuveiro)'),('Aquecedor de água a gás',r'^Aquecedor'),('Portão eletrônico',r'^Portão'),('Pressurizador',r'^Pressuriz')]
+_tg=lambda t:[g for g,r in _TG if re.search(r,t)][0]
+_grp={g:{} for g,_ in _TG}
+for m,l in _EM.items():
+    for e in l:_grp[_tg(e['ti'])].setdefault(m,[]).append(e)
+_av={'solar':'As placas de sol geram energia mesmo com a rede desligada. Não toque em cabo nem conector.','gas':'Cheiro de gás: feche o registro, abra portas e janelas, não acenda nada e saia. Nunca anule sensor nem termostato.','com':'Painel com inversor ou soft-starter guarda tensão depois de desligado. Só profissional abre.','nob':'O nobreak tem tensão perigosa por dentro mesmo fora da tomada. Não abra.','ger':'Desligue no disjuntor ou na tomada antes de olhar. Não abra a tampa: a placa guarda tensão mesmo desligada.'}
+def _avi(t):return _av['solar' if 'solar' in t else 'gas' if 'gás' in t else 'com' if re.search('frequência|Soft',t) else 'nob' if 'obreak' in t else 'ger']
+_nt=len({e['ti'] for e in _Z['E']})
+_g('erros/','Código de erro: ar-condicionado, nobreak, lavadora e mais',f'{len(_Z["E"])} códigos de erro de {len(_EM)} marcas: ar-condicionado, inversor, nobreak, lavadora, lava-louças, cooktop, portão, aquecedor a gás e carregador de carro.',f"""<h1>Códigos de erro</h1><p>{len(_Z["E"])} códigos de {len(_EM)} marcas. Escreva a marca e o código que aparece no aparelho.</p>
+<div class="form"><div><label for="ebusca">Marca e código</label><input id="ebusca" type="search" autocomplete="off" placeholder="Gree E6"></div></div><p class="msg" id="emsg" role="status"></p><ul id="elista"></ul>
+"""+''.join(f'<h2>{g}</h2><ul class="lk duas">'+''.join(f'<li><a href="{_sl(m)}/#{g2}">{_h(m)}</a></li>' for m,g2 in sorted((m,'a-'+_sl(l[0]['ti'].split('(')[0])) for m,l in ms.items()))+'</ul>' for g,ms in _grp.items() if ms)+f'<p class="dica">O mesmo código muda de sentido entre marcas e até entre modelos. Veja na página da marca os modelos em que ele vale. {_DATA}</p>',('guias.js',))
+for m,l in _EM.items():
+    M=_h(m);bl={}
+    for e in l:bl.setdefault((e['ti'],e['mo']),[]).append(e)
+    tis=list(dict.fromkeys(t.split('(')[0].strip() for t,_ in bl));tj=', '.join(tis).lower();vt=set();cp=''
+    for (t,mo),es in bl.items():
+        md=mo if mo.startswith(m) or m in('Springer Midea',) else m+' '+mo;h='a-'+_sl(t.split('(')[0]);hid='' if h in vt else f' id="{h}"';vt.add(h)
+        cp+=f'<h2{hid}>{_h(t)}</h2><p>Vale para: <b>{_h(md)}</b>.</p><p class="alerta">{_avi(t)}</p><ol class="circ guia">{"".join(_er(e,e["id"]) for e in es)}</ol>'
+    _g(f'erros/{_sl(m)}/',f'Código de erro {M}: {_h(", ".join(e["c"][:24] for e in l[:4]))}',f'Erros de {tj} {M}: significado, causas, o que conferir sem abrir e quando chamar a assistência.',f"""<p class="nimp"><a href="../">Todas as marcas</a></p><h1>Código de erro {M}</h1><p>Em outro modelo o código pode ter outro sentido: confira a etiqueta e o manual.</p>{cp}
+<p class="dica">Texto próprio do site, sem ligação com a {M}. Significado do código tirado de manual ou página do fabricante. {_DATA} Em caso de diferença, vale o manual que veio com o aparelho.</p>{_abre}""",(),2)
 # comprar certo
 _ids=[_sl(c['n'].split('(')[0]) for c in _Z['C']]
 def _co(c,i):
@@ -122,4 +139,4 @@ def _mo(t,vs):
 _tab('motor','Corrente de motor elétrico por cv','Corrente de motor trifásico de 0,25 a 50 cv em 220 V e 380 V, e de motor monofásico de 0,25 a 2 cv em 220 V.',f'<p>Motor de 4 polos. A faixa vai da menor à maior corrente entre duas marcas. Para regular o relé térmico, use a corrente da placa do seu motor.</p><h2>Trifásico</h2>{_tb([["Potência","220 V","380 V"]]+_mo("trifásico 4 polos",["220","380"]))}<h2>Monofásico</h2>{_tb([["Potência","220 V"]]+_mo("monofásico 4 polos",["220"]))}<p class="dica">Catálogos de WEG, Hercules e Siemens. Na partida, a corrente sobe várias vezes por alguns segundos. {_DATA}</p>')
 _g('tabelas/','Tabelas para eletricista','Corrente do cabo, queda de tensão, cabos por eletroduto, BTU, lux, consumo e corrente de motor, com calculadora.','<h1>Tabelas para eletricista</h1><ul class="prontos">'+''.join(f'<li><a href="{s}/"><b>{t}</b><span>{d}</span></a></li>' for s,t,d in TABS)+'</ul>')
 print(len(_Z['E']),'códigos,',len(_Z['C']),'materiais,',len(_DD),'perguntas de compra,',len(TABS),'tabelas')
-open('guias.js','w').write('/* gerado por ferramentas/paginas_guias.py: busca de código, calculadoras e palavras da caixa */\n(function(G){\nvar ER='+json.dumps([[m,_sl(m),[[e['c'],_cod(e['c']),e['s']] for e in l]] for m,l in _EM.items()],ensure_ascii=False,separators=(',',':'))+',\nCO='+json.dumps(_ids)+',\nQD='+json.dumps({k[0]:_T['queda'][k] for k in(_qk[0],_qk[2])},separators=(',',':'))+';\n'+open('ferramentas/guias-base.js').read()+"})(typeof window!=='undefined'?window:module.exports);\n")
+open('guias.js','w').write('/* gerado por ferramentas/paginas_guias.py: busca de código, calculadoras e palavras da caixa */\n(function(G){\nvar ER='+json.dumps([[m,_sl(m),[[e['c'],e['id'],e['s'],e['ti'].split('(')[0].strip()] for e in l]] for m,l in _EM.items()],ensure_ascii=False,separators=(',',':'))+',\nCO='+json.dumps(_ids)+',\nQD='+json.dumps({k[0]:_T['queda'][k] for k in(_qk[0],_qk[2])},separators=(',',':'))+';\n'+open('ferramentas/guias-base.js').read()+"})(typeof window!=='undefined'?window:module.exports);\n")

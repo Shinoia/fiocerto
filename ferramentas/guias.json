@@ -18,7 +18,8 @@
 ],
 "e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro: 208 a 230 V AC.",
 "q": "Se CH01 voltar após reset de 5 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "LG",
@@ -38,7 +39,8 @@
 ],
 "e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro: 208 a 230 V AC.",
 "q": "Se CH02 voltar após reset de 5 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "LG",
@@ -58,7 +60,8 @@
 ],
 "e": "O eletricista mede a alimentação no quadro: 208 a 230 V AC. Cabo interno: só assistência técnica.",
 "q": "Se voltar após reset, ou logo após instalação ou mudança.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "LG",
@@ -78,7 +81,8 @@
 ],
 "e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro: 208 a 230 V AC.",
 "q": "Se CH06 voltar após reset de 5 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "LG",
@@ -99,7 +103,8 @@
 ],
 "e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro: 208 a 230 V AC.",
 "q": "Se voltar, fizer ruído ou turbina não girar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Gree",
@@ -120,7 +125,8 @@
 ],
 "e": "Só a assistência técnica mexe em gás ou placa. O eletricista só mede a alimentação no quadro: etiqueta 220 V, faixa 198 a 242 V.",
 "q": "Se E1 voltar; não insistir religando.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Gree",
@@ -141,7 +147,8 @@
 ],
 "e": "Só a assistência técnica mexe em gás ou placa. O eletricista só mede a alimentação no quadro: etiqueta 220 V, faixa 198 a 242 V.",
 "q": "Se voltar, houver gelo de novo ou não gelar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Gree",
@@ -162,7 +169,8 @@
 ],
 "e": "Só a assistência técnica mexe em gás ou placa. O eletricista só mede a alimentação no quadro: etiqueta 220 V, faixa 198 a 242 V.",
 "q": "Se E4 voltar; não insistir religando.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Gree",
@@ -182,7 +190,8 @@
 ],
 "e": "O eletricista mede a alimentação no quadro: etiqueta 220 V, faixa 198 a 242 V.",
 "q": "Se voltar com tensão normal no quadro.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Gree",
@@ -202,7 +211,8 @@
 ],
 "e": "Só a assistência técnica mexe em gás ou placa. O eletricista só mede a alimentação no quadro: etiqueta 220 V, faixa 198 a 242 V.",
 "q": "Se E6 voltar após religar uma vez.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Springer Midea",
@@ -222,7 +232,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se EH 00 voltar após reset de 2 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Springer Midea",
@@ -242,7 +253,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se voltar, ou logo após instalação ou mudança.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Springer Midea",
@@ -262,7 +274,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se EH 02 voltar após reset de 2 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Springer Midea",
@@ -283,7 +296,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se voltar, fizer ruído ou não ventilar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Springer Midea",
@@ -303,12 +317,13 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se EH 60 voltar após reset de 2 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Samsung",
 "ti": "Ar-condicionado split inverter",
-"mo": "Samsung WindFree cassete 1 via AJ***TN1DKH",
+"mo": "Samsung WindFree cassete 1 via AJTN1DKH",
 "c": "E101",
 "s": "Sem comunicação entre unidade interna e externa por 2 minutos.",
 "k": [
@@ -323,12 +338,13 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se E101 voltar, ou logo após instalação.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Samsung",
 "ti": "Ar-condicionado split inverter",
-"mo": "Samsung WindFree cassete 1 via AJ***TN1DKH",
+"mo": "Samsung WindFree cassete 1 via AJTN1DKH",
 "c": "E121",
 "s": "Erro do sensor de temperatura interna, aberto ou em curto.",
 "k": [
@@ -343,12 +359,13 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se E121 voltar após religar uma vez.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Samsung",
 "ti": "Ar-condicionado split inverter",
-"mo": "Samsung WindFree cassete 1 via AJ***TN1DKH",
+"mo": "Samsung WindFree cassete 1 via AJTN1DKH",
 "c": "E154",
 "s": "Erro do ventilador da unidade interna.",
 "k": [
@@ -364,12 +381,13 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se voltar, fizer ruído ou não ventilar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Samsung",
 "ti": "Ar-condicionado split inverter",
-"mo": "Samsung WindFree cassete 1 via AJ***TN1DKH",
+"mo": "Samsung WindFree cassete 1 via AJTN1DKH",
 "c": "E162",
 "s": "Erro de memória EEPROM da unidade interna.",
 "k": [
@@ -384,12 +402,13 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se E162 voltar após religar uma vez.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Samsung",
 "ti": "Ar-condicionado split inverter",
-"mo": "Samsung WindFree cassete 1 via AJ***TN1DKH",
+"mo": "Samsung WindFree cassete 1 via AJTN1DKH",
 "c": "E554",
 "s": "Detecção de vazamento de refrigerante (segunda detecção).",
 "k": [
@@ -405,7 +424,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Chamar assistência sempre; não usar com E554.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Carrier",
@@ -425,7 +445,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 198 a 242 V AC.",
 "q": "Se E1 voltar após reset de 1 minuto.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Carrier",
@@ -446,7 +467,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 198 a 242 V AC.",
 "q": "Se voltar, fizer ruído ou não ventilar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Carrier",
@@ -466,7 +488,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 198 a 242 V AC.",
 "q": "Se E5 voltar após reset de 1 minuto.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Carrier",
@@ -486,7 +509,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 198 a 242 V AC.",
 "q": "Se E6 voltar após reset de 1 minuto.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Carrier",
@@ -506,7 +530,8 @@
 ],
 "e": "O eletricista mede a alimentação no quadro: 198 a 242 V AC; fora disso, não religar.",
 "q": "Se voltar com tensão normal no quadro.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Elgin",
@@ -526,7 +551,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 220 V, tolerância ±10%.",
 "q": "Se E1 voltar após religar uma vez.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Elgin",
@@ -547,7 +573,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 220 V, tolerância ±10%.",
 "q": "Se E3 voltar após religar uma vez.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Elgin",
@@ -568,7 +595,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 220 V, tolerância ±10%.",
 "q": "Se voltar, fizer ruído ou não ventilar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Elgin",
@@ -588,7 +616,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 220 V, tolerância ±10%.",
 "q": "Se voltar, ou logo após instalação ou mudança.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Elgin",
@@ -609,7 +638,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro: 220 V, tolerância ±10%.",
 "q": "Chamar assistência sempre; não usar com P3.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Philco",
@@ -630,7 +660,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
 "q": "Se E8 voltar após reset de 5 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Philco",
@@ -650,7 +681,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
 "q": "Se F6 voltar após reset de 5 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Philco",
@@ -670,7 +702,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
 "q": "Se F1 voltar após reset de 5 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Philco",
@@ -691,7 +724,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
 "q": "Se F3 voltar após reset de 5 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Philco",
@@ -711,7 +745,8 @@
 ],
 "e": "O eletricista mede a alimentação no quadro conforme etiqueta 220 V; fora da faixa, não religar.",
 "q": "Se voltar com tensão normal no quadro.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Electrolux",
@@ -732,7 +767,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
 "q": "Se voltar, houver gelo de novo ou não gelar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Electrolux",
@@ -752,7 +788,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
 "q": "Se voltar, ou logo após instalação ou mudança.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Electrolux",
@@ -772,7 +809,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
 "q": "Se F1 voltar após religar uma vez.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Electrolux",
@@ -793,7 +831,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
 "q": "Se F2 voltar após religar uma vez.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Electrolux",
@@ -814,7 +853,8 @@
 ],
 "e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta 220 V.",
 "q": "Se voltar, fizer ruído ou não ventilar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Growatt",
@@ -834,7 +874,8 @@
 ],
 "e": "O eletricista mede no quadro: tensão conforme etiqueta (220/240 V) e 60 Hz; fora da faixa, não religar.",
 "q": "Se repetir com rede normal no quadro, ou várias vezes ao dia.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Growatt",
@@ -854,7 +895,8 @@
 ],
 "e": "Só profissional habilitado mexe em isolamento ou string. O eletricista só mede a rede no quadro: etiqueta 220/240 V, 60 Hz.",
 "q": "Chamar assistência sempre; não religar com Error 203.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Growatt",
@@ -874,7 +916,8 @@
 ],
 "e": "Só profissional habilitado mexe em fuga ou isolamento. O eletricista só mede a rede no quadro: etiqueta 220/240 V, 60 Hz.",
 "q": "Chamar assistência sempre; não insistir religando.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Growatt",
@@ -894,7 +937,8 @@
 ],
 "e": "O eletricista confere só ventilação externa e rede no quadro: etiqueta 220/240 V, 60 Hz. Interno: só assistência técnica.",
 "q": "Se voltar com ambiente abaixo de 60 °C e ventilação livre.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Growatt",
@@ -914,7 +958,8 @@
 ],
 "e": "O eletricista confere só alimentação do medidor externo e rede no quadro: etiqueta 220/240 V. Comunicação interna: só assistência técnica.",
 "q": "Se persistir, ou se limite de exportação for obrigatório.",
-"u": true
+"u": true,
+"ux": ""
 },
 {
 "ma": "Deye",
@@ -934,7 +979,8 @@
 ],
 "e": "O eletricista mede no quadro: 220/230 V conforme etiqueta, 60 Hz; sem tensão, aguarde a distribuidora.",
 "q": "Se houver rede normal no quadro e F35 continuar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Deye",
@@ -954,7 +1000,8 @@
 ],
 "e": "Só profissional habilitado mexe em isolamento ou string. O eletricista só mede a rede no quadro: 220/230 V, 60 Hz.",
 "q": "Chamar assistência sempre; não religar com F24.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Deye",
@@ -974,7 +1021,8 @@
 ],
 "e": "Só profissional habilitado mexe em fuga ou isolamento. O eletricista só mede a rede no quadro: 220/230 V, 60 Hz.",
 "q": "Chamar assistência sempre; não insistir religando.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Deye",
@@ -994,7 +1042,8 @@
 ],
 "e": "O eletricista confere só ventilação externa e rede no quadro: 220/230 V, 60 Hz. Interno: só assistência técnica.",
 "q": "Se voltar com ventilação livre e ambiente não quente.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Deye",
@@ -1014,7 +1063,8 @@
 ],
 "e": "Só profissional habilitado mexe em string ou MPPT. Máximo do modelo 550 V CC no manual, sem medir string energizada.",
 "q": "Chamar assistência sempre; não religar com F55.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "WEG",
@@ -1034,7 +1084,8 @@
 ],
 "e": "O eletricista mede no quadro: 220/230/240 V conforme etiqueta, 60 Hz; sem tensão, aguarde a distribuidora.",
 "q": "Se houver rede normal no quadro e alarme continuar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "WEG",
@@ -1054,7 +1105,8 @@
 ],
 "e": "Só profissional habilitado mexe em isolamento ou string (esperado >1 MΩ). O eletricista só mede a rede no quadro conforme etiqueta.",
 "q": "Chamar assistência sempre; não religar com Isolation Fault.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "WEG",
@@ -1074,7 +1126,8 @@
 ],
 "e": "O eletricista mede no quadro tensão fase-neutro conforme etiqueta e neutro-PE próximo de 0 V. Fuga: só assistência técnica.",
 "q": "Chamar assistência se persistir ou neutro-PE estiver alto.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "WEG",
@@ -1094,7 +1147,8 @@
 ],
 "e": "O eletricista confere só ventilação externa e rede no quadro conforme etiqueta. Interno: só assistência técnica.",
 "q": "Se voltar com ventilação livre e ambiente dentro do limite.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "WEG",
@@ -1114,7 +1168,8 @@
 ],
 "e": "Só profissional habilitado mexe em string ou MPPT. Manual cita conferir se passa de 550 Vcc, sem medir string energizada.",
 "q": "Chamar assistência sempre; não religar com PV OVP.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Fronius",
@@ -1134,7 +1189,8 @@
 ],
 "e": "O eletricista mede no quadro: nominal 220/230/240 V conforme etiqueta, 60 Hz; alta repetida: avise a distribuidora ou o instalador.",
 "q": "Se repetir com frequência ou ficar permanente.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Fronius",
@@ -1154,7 +1210,8 @@
 ],
 "e": "Só profissional habilitado mexe em fuga ou isolamento. O eletricista só mede a rede no quadro conforme etiqueta 220/230/240 V.",
 "q": "Chamar assistência sempre se persistir; não insistir religando.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Fronius",
@@ -1174,7 +1231,8 @@
 ],
 "e": "O eletricista confere só ventilação externa e rede no quadro conforme etiqueta; ambiente permitido até 55 °C no manual.",
 "q": "Se ficar permanente ou voltar com ventilação livre.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Fronius",
@@ -1194,7 +1252,8 @@
 ],
 "e": "Só a assistência técnica mexe na parte interna ou comunicação. O eletricista só mede a rede no quadro conforme etiqueta 220/230/240 V, 60 Hz.",
 "q": "Se ficar permanente no display.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Fronius",
@@ -1214,7 +1273,8 @@
 ],
 "e": "Só profissional habilitado mexe em isolamento ou string (limite 1 MΩ). O eletricista só mede a rede no quadro conforme etiqueta.",
 "q": "Chamar assistência sempre se persistir; não religar com 447.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Consul",
@@ -1235,7 +1295,8 @@
 ],
 "e": "Só a assistência técnica mexe em motor ou placa. O eletricista só mede a alimentação no quadro: 220 V AC.",
 "q": "Se E4 voltar, fizer ruído ou turbina não girar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Consul",
@@ -1257,7 +1318,8 @@
 ],
 "e": "Só a assistência técnica mexe em IPM ou placa. O eletricista só mede a alimentação no quadro: 220 V AC.",
 "q": "Se código 5 voltar após liberar ventilação e reset.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Consul",
@@ -1278,7 +1340,8 @@
 ],
 "e": "O eletricista mede a tensão no quadro e queda sob carga; alvo 220 V AC da etiqueta. Placa: só assistência técnica.",
 "q": "Se tensão estiver normal e código 6 voltar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Consul",
@@ -1298,7 +1361,8 @@
 ],
 "e": "O eletricista mede a alimentação no quadro: 220 V AC. Sinal entre placas: só assistência técnica. Não energize a placa.",
 "q": "Se código 7 voltar após reset de 5 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Fujitsu",
@@ -1318,7 +1382,8 @@
 ],
 "e": "O eletricista mede a alimentação no quadro conforme etiqueta 230 V, faixa 198-264 V. Comunicação: só assistência técnica.",
 "q": "Se 11 voltar após reset, ou após instalação ou mudança.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Fujitsu",
@@ -1338,7 +1403,8 @@
 ],
 "e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
 "q": "Se 41 voltar após reset de 5 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Fujitsu",
@@ -1359,7 +1425,8 @@
 ],
 "e": "Só a assistência técnica mexe em motor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
 "q": "Se 51 voltar, fizer ruído ou turbina não girar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Fujitsu",
@@ -1379,7 +1446,8 @@
 ],
 "e": "Só a assistência técnica mexe em inversor ou placa. O eletricista só mede a rede no quadro: faixa 198-264 V do manual.",
 "q": "Se 63 voltar após reset, chamar assistência Fujitsu.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Daikin",
@@ -1399,7 +1467,8 @@
 ],
 "e": "O eletricista mede a alimentação no quadro conforme etiqueta. Sinal ou placas: só assistência técnica. Não energize a placa.",
 "q": "Se U4 voltar após reset, ou logo após instalação.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Daikin",
@@ -1420,7 +1489,8 @@
 ],
 "e": "Só a assistência técnica mexe em motor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
 "q": "Se A6 voltar, fizer ruído ou turbina não girar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Daikin",
@@ -1440,7 +1510,8 @@
 ],
 "e": "Só a assistência técnica mexe em termistor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
 "q": "Se C9 voltar após reset de 5 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Daikin",
@@ -1461,7 +1532,8 @@
 ],
 "e": "Só a assistência técnica mexe em compressor, placa ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta.",
 "q": "Chamar assistência Daikin se E6 aparecer; não insistir.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "TCL",
@@ -1481,7 +1553,8 @@
 ],
 "e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
 "q": "Se E1 voltar após reset de 5 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "TCL",
@@ -1501,7 +1574,8 @@
 ],
 "e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
 "q": "Se E2 voltar após reset e filtro limpo.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "TCL",
@@ -1522,7 +1596,8 @@
 ],
 "e": "Só a assistência técnica mexe em motor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
 "q": "Se E5 voltar, fizer ruído ou turbina não girar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "TCL",
@@ -1543,7 +1618,8 @@
 ],
 "e": "Só a assistência técnica mexe em gás, compressor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta.",
 "q": "Chamar assistência TCL se E4 aparecer.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Agratto",
@@ -1563,7 +1639,8 @@
 ],
 "e": "O eletricista mede a alimentação no quadro: 220 V AC. Comunicação ou placas: só assistência técnica.",
 "q": "Se E0 voltar após reset de 5 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Agratto",
@@ -1583,7 +1660,8 @@
 ],
 "e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro: 220 V AC.",
 "q": "Se E1 voltar após reset de 5 minutos.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Agratto",
@@ -1604,7 +1682,8 @@
 ],
 "e": "Só a assistência técnica mexe em motor ou placa. O eletricista só mede a alimentação no quadro: 220 V AC.",
 "q": "Se E6 voltar, fizer ruído ou turbina não girar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Agratto",
@@ -1624,7 +1703,8 @@
 ],
 "e": "O eletricista mede a tensão no quadro e sob carga; alvo 220 V AC. Placa: só assistência técnica.",
 "q": "Se tensão estiver normal e P1 voltar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Intelbras",
@@ -1644,7 +1724,8 @@
 ],
 "e": "O eletricista mede no quadro: 220/240 V CA conforme etiqueta, 60 Hz; sem tensão, aguarde a distribuidora.",
 "q": "Se houver rede normal no quadro e a mensagem continuar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Intelbras",
@@ -1664,7 +1745,8 @@
 ],
 "e": "O eletricista mede no quadro: 220/240 V CA conforme etiqueta, 60 Hz; fora da faixa, avise a distribuidora ou o instalador.",
 "q": "Se repetir com tensão normal no quadro, ou várias vezes ao dia.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Intelbras",
@@ -1684,7 +1766,8 @@
 ],
 "e": "Só profissional habilitado mexe em isolamento ou string. O eletricista só mede a rede no quadro: 220/240 V, 60 Hz.",
 "q": "Chamar assistência sempre; não religar com Isol. FV baixa.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Intelbras",
@@ -1704,7 +1787,8 @@
 ],
 "e": "Só profissional habilitado mexe em string ou MPPT. Máximo 450 V CC (1600/2000) ou 550 V CC (3000), sem medir string energizada.",
 "q": "Chamar assistência sempre; não religar com Tensão FV alta.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Sungrow",
@@ -1724,7 +1808,8 @@
 ],
 "e": "O eletricista mede no quadro tensão e frequência conforme etiqueta; sem tensão, aguarde a distribuidora.",
 "q": "Se houver rede normal no quadro e o código 10 continuar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Sungrow",
@@ -1744,7 +1829,8 @@
 ],
 "e": "Só profissional habilitado mexe em fuga ou isolamento. O eletricista só mede a rede no quadro conforme etiqueta.",
 "q": "Chamar assistência sempre se persistir; não insistir religando.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Sungrow",
@@ -1764,7 +1850,8 @@
 ],
 "e": "O eletricista confere só ventilação externa e rede no quadro conforme etiqueta. Interno: só assistência técnica.",
 "q": "Se voltar com ventilação livre e ambiente não quente.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Sungrow",
@@ -1784,7 +1871,8 @@
 ],
 "e": "Só profissional habilitado mexe em isolamento ou string. O eletricista só mede a rede no quadro conforme etiqueta.",
 "q": "Chamar assistência sempre; não religar com código 39.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Solis",
@@ -1804,7 +1892,8 @@
 ],
 "e": "O eletricista mede no quadro: 220/230 V conforme etiqueta; alta repetida: avise a distribuidora ou o instalador.",
 "q": "Se repetir com frequência, ficar permanente ou tensão normal no quadro.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Solis",
@@ -1824,7 +1913,8 @@
 ],
 "e": "O eletricista mede no quadro: 220/230 V conforme etiqueta; sem tensão, aguarde a distribuidora.",
 "q": "Se houver rede normal no quadro e NO-Grid continuar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Solis",
@@ -1844,7 +1934,8 @@
 ],
 "e": "Só profissional habilitado mexe em string ou MPPT. Máximo do modelo 550 V CC no manual, sem medir string energizada.",
 "q": "Chamar assistência sempre; não religar com OV-DC.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Solis",
@@ -1864,7 +1955,8 @@
 ],
 "e": "Só profissional habilitado mexe em isolamento ou string. O eletricista só mede a rede no quadro: 220/230 V conforme etiqueta.",
 "q": "Chamar assistência sempre; não religar com código 1033.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Huawei",
@@ -1884,7 +1976,8 @@
 ],
 "e": "O eletricista mede no quadro tensão CA conforme etiqueta; sem tensão, aguarde a distribuidora.",
 "q": "Se houver rede normal no quadro e 2032 continuar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Huawei",
@@ -1904,7 +1997,8 @@
 ],
 "e": "O eletricista mede no quadro tensão CA conforme etiqueta; alta repetida: avise a distribuidora ou o instalador.",
 "q": "Se repetir com frequência ou ficar permanente.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Huawei",
@@ -1924,7 +2018,8 @@
 ],
 "e": "Só profissional habilitado mexe em isolamento ou string. O eletricista só mede a rede no quadro conforme etiqueta.",
 "q": "Chamar assistência sempre; não religar com 2062.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Huawei",
@@ -1944,7 +2039,8 @@
 ],
 "e": "Só a assistência técnica mexe na parte interna. O eletricista só mede a rede no quadro conforme etiqueta.",
 "q": "Se 2064 voltar após religar uma vez, chamar assistência ou instalador.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Hoymiles",
@@ -1964,7 +2060,8 @@
 ],
 "e": "O eletricista confere só rede no quadro conforme etiqueta (nominal 230 V). Microinversor no telhado: só assistência técnica.",
 "q": "Se repetir com ventilação boa e ambiente não quente.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Hoymiles",
@@ -1984,7 +2081,8 @@
 ],
 "e": "O eletricista mede no quadro: nominal 230 V conforme etiqueta; alta repetida: avise a distribuidora ou o instalador.",
 "q": "Se repetir com frequência ou ficar permanente.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Hoymiles",
@@ -2004,7 +2102,8 @@
 ],
 "e": "O eletricista mede no quadro: nominal 230 V conforme etiqueta; sem tensão, aguarde a distribuidora.",
 "q": "Se houver rede normal no quadro e 148 continuar.",
-"u": false
+"u": false,
+"ux": ""
 },
 {
 "ma": "Hoymiles",
@@ -2024,7 +2123,4191 @@
 ],
 "e": "Só profissional habilitado mexe em placas ou portas CC. Máximo de entrada 60 V CC no manual, sem medir no telhado.",
 "q": "Chamar assistência sempre; não insistir com código 205.",
-"u": false
+"u": false,
+"ux": ""
+},
+{
+"ma": "WEG",
+"ti": "Inversor de frequência",
+"mo": "WEG CFW500 software V2.2X",
+"c": "F0021",
+"s": "Subtensão no barramento CC interno; inversor desarma por alimentação baixa.",
+"k": [
+"Rede baixa ou fase faltando.",
+"Alimentação diferente da etiqueta.",
+"Circuito interno de pré-carga."
+],
+"v": [
+"Anotar código e horário.",
+"Conferir disjuntor externo ligado.",
+"Não religar repetido.",
+"Aguardar rede normalizar."
+],
+"e": "O eletricista mede a tensão de alimentação no quadro, comparando com etiqueta. Interno: só assistência técnica.",
+"q": "Se voltar com rede normal no quadro: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "WEG",
+"ti": "Inversor de frequência",
+"mo": "WEG CFW500 software V2.2X",
+"c": "F0022",
+"s": "Sobretensão no barramento CC interno; inversor desarma para se proteger.",
+"k": [
+"Rede alta.",
+"Parada rápida com carga pesada girando.",
+"Ajuste de frenagem inadequado."
+],
+"v": [
+"Anotar código e se foi na parada.",
+"Não insistir religando.",
+"Deixar carga parar sozinha, sem abrir."
+],
+"e": "O eletricista mede a tensão de alimentação no quadro, comparando com etiqueta; ajuste ou frenagem: chame um profissional.",
+"q": "Se repetir na parada ou com rede normal: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "WEG",
+"ti": "Inversor de frequência",
+"mo": "WEG CFW500 software V2.2X",
+"c": "F0070",
+"s": "Sobrecorrente ou curto-circuito na saída, no barramento ou no resistor de frenagem.",
+"k": [
+"Curto entre fases do motor ou cabo.",
+"Partida rápida demais.",
+"Módulo interno danificado."
+],
+"v": [
+"Desligar comando.",
+"Não religar.",
+"Ver dano visível externo no cabo, sem abrir nem tocar.",
+"Anotar código."
+],
+"e": "Só a assistência técnica mexe em motor, cabo ou interno. O eletricista só mede a alimentação no quadro.",
+"q": "Chame a assistência sempre; não usar com F0070.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "WEG",
+"ti": "Inversor de frequência",
+"mo": "WEG CFW500 software V2.2X",
+"c": "F0072",
+"s": "Sobrecarga do motor: corrente alta por tempo demais, proteção térmica atuou.",
+"k": [
+"Carga pesada ou travada no eixo.",
+"Ajuste de proteção baixo para o motor.",
+"Motor subdimensionado."
+],
+"v": [
+"Desligar comando.",
+"Ver travamento visível externo da máquina, sem abrir.",
+"Esperar esfriar.",
+"Não religar repetido."
+],
+"e": "O eletricista mede corrente externa do motor com alicate, em A, comparando com etiqueta; ajuste: chame um profissional.",
+"q": "Se voltar sem travamento visível ou motor esquentar: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Schneider",
+"ti": "Inversor de frequência",
+"mo": "Schneider Altivar Machine ATV320",
+"c": "OBF",
+"s": "Sobretensão no barramento CC, comum ao frear ou parar carga que gira.",
+"k": [
+"Frenagem ou parada brusca.",
+"Carga arrastando o motor.",
+"Tensão de rede alta."
+],
+"v": [
+"Anotar código e se foi na parada.",
+"Não religar repetido.",
+"Deixar carga parar sozinha, sem abrir."
+],
+"e": "O eletricista mede a tensão de alimentação no quadro, comparando com etiqueta; rampa ou resistor: chame um profissional.",
+"q": "Se repetir na parada ou com rede normal: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Schneider",
+"ti": "Inversor de frequência",
+"mo": "Schneider Altivar Machine ATV320",
+"c": "OCF",
+"s": "Sobrecorrente: corrente do motor passou do limite do inversor.",
+"k": [
+"Carga ou inércia alta ou mecanismo travado.",
+"Ajuste do motor errado.",
+"Motor ou inversor subdimensionado."
+],
+"v": [
+"Desligar comando.",
+"Ver travamento visível externo, sem abrir.",
+"Não religar repetido.",
+"Anotar código."
+],
+"e": "O eletricista mede corrente externa do motor com alicate, em A, comparando com etiqueta; ajuste ou interno: chame um profissional.",
+"q": "Se voltar sem travamento visível: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Schneider",
+"ti": "Inversor de frequência",
+"mo": "Schneider Altivar Machine ATV320",
+"c": "OLF",
+"s": "Sobrecarga do motor por corrente excessiva; proteção térmica atuou.",
+"k": [
+"Carga pesada por tempo demais.",
+"Ajuste térmico errado.",
+"Motor subdimensionado ou mal ventilado."
+],
+"v": [
+"Desligar comando.",
+"Esperar motor esfriar.",
+"Liberar ventilação visível externa.",
+"Não religar repetido."
+],
+"e": "O eletricista mede corrente externa do motor com alicate, em A, comparando com etiqueta; ajuste: chame um profissional.",
+"q": "Se voltar após esfriar e sem carga excessiva: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Schneider",
+"ti": "Inversor de frequência",
+"mo": "Schneider Altivar Machine ATV320",
+"c": "USF",
+"s": "Subtensão da rede de alimentação; inversor não opera com rede baixa.",
+"k": [
+"Rede baixa na rua ou quadro.",
+"Queda momentânea de tensão.",
+"Ligação ou alimentação inadequada."
+],
+"v": [
+"Anotar código e horário.",
+"Conferir disjuntor externo ligado.",
+"Aguardar rede normalizar.",
+"Não religar repetido."
+],
+"e": "O eletricista mede a tensão de alimentação no quadro, comparando com etiqueta. Interno: só assistência técnica.",
+"q": "Se continuar com rede normal no quadro: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Siemens",
+"ti": "Inversor de frequência",
+"mo": "Siemens SINAMICS V20",
+"c": "F1",
+"s": "Sobrecorrente na saída; inversor desarmou para proteger motor e eletrônica.",
+"k": [
+"Curto ou fuga no cabo ou motor.",
+"Motor travado ou sobrecarregado.",
+"Dados do motor ou rampa inadequados."
+],
+"v": [
+"Desligar comando.",
+"Não religar.",
+"Ver travamento ou dano visível externo, sem abrir.",
+"Anotar código."
+],
+"e": "Só a assistência técnica mexe em motor, cabo ou interno. O eletricista só mede a alimentação no quadro.",
+"q": "Chame a assistência sempre se voltar ou houver dano visível.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Siemens",
+"ti": "Inversor de frequência",
+"mo": "Siemens SINAMICS V20",
+"c": "F2",
+"s": "Sobretensão: barramento CC alto, comum na parada ou com rede alta.",
+"k": [
+"Rede alta.",
+"Parada rápida com carga girando.",
+"Frenagem insuficiente para a inércia."
+],
+"v": [
+"Anotar código e se foi na parada.",
+"Não religar repetido.",
+"Deixar carga parar sozinha, sem abrir."
+],
+"e": "O eletricista mede a tensão de alimentação no quadro, comparando com etiqueta; rampa ou frenagem: chame um profissional.",
+"q": "Se repetir na parada ou com rede normal: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Siemens",
+"ti": "Inversor de frequência",
+"mo": "Siemens SINAMICS V20",
+"c": "F3",
+"s": "Subtensão: alimentação caiu ou faltou; inversor desarmou.",
+"k": [
+"Falha ou queda da rede.",
+"Carga de choque fora do limite.",
+"Fusível ou disjuntor externo aberto."
+],
+"v": [
+"Anotar código e horário.",
+"Conferir disjuntor externo ligado.",
+"Aguardar rede normalizar.",
+"Não religar repetido."
+],
+"e": "O eletricista mede a tensão de alimentação no quadro, comparando com etiqueta. Interno: só assistência técnica.",
+"q": "Se continuar com rede normal no quadro: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Siemens",
+"ti": "Inversor de frequência",
+"mo": "Siemens SINAMICS V20",
+"c": "F4",
+"s": "Sobretemperatura do conversor; ele desarmou por calor excessivo.",
+"k": [
+"Sobrecarga ou ciclo pesado.",
+"Ventilação insuficiente ou ventilador parado.",
+"Ambiente quente demais."
+],
+"v": [
+"Desligar comando.",
+"Liberar ventilação visível externa.",
+"Esperar esfriar.",
+"Não religar repetido."
+],
+"e": "O eletricista mede corrente externa do motor com alicate, em A, e temperatura ambiente; interno ou ventilador: chame um profissional.",
+"q": "Se voltar após esfriar e ventilar: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Danfoss",
+"ti": "Inversor de frequência",
+"mo": "Danfoss VLT Micro Drive FC 51 software 2.1x",
+"c": "4 (alarme)",
+"s": "Perda de fase da rede ou desequilíbrio grande de tensão na alimentação.",
+"k": [
+"Fase faltando na rede ou quadro.",
+"Fusível ou disjuntor externo aberto.",
+"Desequilíbrio de tensão."
+],
+"v": [
+"Anotar código e horário.",
+"Conferir disjuntor externo ligado.",
+"Não religar repetido.",
+"Aguardar rede normalizar."
+],
+"e": "O eletricista mede a tensão entre fases no quadro, comparando com etiqueta. Interno: só assistência técnica.",
+"q": "Se continuar com fases normais no quadro: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Danfoss",
+"ti": "Inversor de frequência",
+"mo": "Danfoss VLT Micro Drive FC 51 software 2.1x",
+"c": "7 (alarme)",
+"s": "Sobretensão no barramento CC interno; inversor desarmou para se proteger.",
+"k": [
+"Rede alta.",
+"Parada rápida com carga girando.",
+"Frenagem insuficiente."
+],
+"v": [
+"Anotar código e se foi na parada.",
+"Não religar repetido.",
+"Deixar carga parar sozinha, sem abrir."
+],
+"e": "O eletricista mede a tensão de alimentação no quadro, comparando com etiqueta; rampa ou frenagem: chame um profissional.",
+"q": "Se repetir na parada ou com rede normal: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Danfoss",
+"ti": "Inversor de frequência",
+"mo": "Danfoss VLT Micro Drive FC 51 software 2.1x",
+"c": "13 (alarme)",
+"s": "Sobrecorrente: limite de corrente de pico do inversor foi ultrapassado.",
+"k": [
+"Carga ou travamento mecânico.",
+"Curto no motor ou cabo.",
+"Partida rápida ou ajuste inadequado."
+],
+"v": [
+"Desligar comando.",
+"Não religar.",
+"Ver travamento ou dano visível externo, sem abrir.",
+"Anotar código."
+],
+"e": "Só a assistência técnica mexe em motor, cabo ou interno. O eletricista só mede a alimentação no quadro.",
+"q": "Chame a assistência sempre se voltar ou houver dano visível.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Danfoss",
+"ti": "Inversor de frequência",
+"mo": "Danfoss VLT Micro Drive FC 51 software 2.1x",
+"c": "14 (alarme)",
+"s": "Falha à terra: descarga das fases de saída para o aterramento.",
+"k": [
+"Isolação do motor ou cabo danificada.",
+"Umidade ou contaminação externa.",
+"Ligação errada na saída."
+],
+"v": [
+"Desligar comando e disjuntor externo.",
+"Não religar.",
+"Não tocar em cabo danificado.",
+"Anotar código."
+],
+"e": "Só a assistência técnica mexe em isolação, motor ou cabo. O eletricista só mede a alimentação no quadro.",
+"q": "Chame a assistência sempre; não usar com alarme 14.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "ABB",
+"ti": "Inversor de frequência",
+"mo": "ABB ACS380 programa de máquinas, firmware Rev H",
+"c": "2310",
+"s": "Sobrecorrente: corrente de saída passou do limite interno de falha.",
+"k": [
+"Carga pesada ou travada.",
+"Falha à terra ou fase faltando.",
+"Rampa ou dados do motor inadequados."
+],
+"v": [
+"Desligar comando.",
+"Não religar repetido.",
+"Ver travamento visível externo, sem abrir.",
+"Anotar código auxiliar."
+],
+"e": "Só a assistência técnica mexe em motor, cabo ou interno. O eletricista só mede a alimentação no quadro.",
+"q": "Se voltar sem travamento visível: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "ABB",
+"ti": "Inversor de frequência",
+"mo": "ABB ACS380 programa de máquinas, firmware Rev H",
+"c": "2330",
+"s": "Fuga à terra: desequilíbrio de carga por falha de aterramento no motor ou cabo.",
+"k": [
+"Isolação do motor ou cabo danificada.",
+"Umidade ou contaminação.",
+"Capacitor ou atenuador indevido no cabo do motor."
+],
+"v": [
+"Desligar comando e disjuntor externo.",
+"Não religar.",
+"Não tocar em cabo danificado.",
+"Anotar código."
+],
+"e": "Só a assistência técnica mexe em isolação, motor ou cabo. O eletricista só mede a alimentação no quadro.",
+"q": "Chame a assistência sempre; não usar com 2330.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "ABB",
+"ti": "Inversor de frequência",
+"mo": "ABB ACS380 programa de máquinas, firmware Rev H",
+"c": "3210",
+"s": "Sobretensão no barramento CC interno; inversor desarmou para se proteger.",
+"k": [
+"Rede alta.",
+"Desaceleração rápida com inércia.",
+"Resistor ou chopper de frenagem inadequado ou ausente."
+],
+"v": [
+"Anotar código e se foi na parada.",
+"Não religar repetido.",
+"Deixar carga parar sozinha, sem abrir."
+],
+"e": "O eletricista mede a tensão de alimentação no quadro, comparando com etiqueta; frenagem ou ajuste: chame um profissional.",
+"q": "Se repetir na parada ou com rede normal: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "ABB",
+"ti": "Inversor de frequência",
+"mo": "ABB ACS380 programa de máquinas, firmware Rev H",
+"c": "3220",
+"s": "Subtensão no barramento CC: energia interna insuficiente para operar.",
+"k": [
+"Fase da alimentação faltando.",
+"Fusível queimado externo.",
+"Retificador interno com defeito."
+],
+"v": [
+"Anotar código e horário.",
+"Conferir disjuntor externo ligado.",
+"Aguardar rede normalizar.",
+"Não religar repetido."
+],
+"e": "O eletricista mede a tensão entre fases no quadro, comparando com etiqueta. Interno: só assistência técnica.",
+"q": "Se continuar com rede normal no quadro: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Samsung",
+"ti": "Lavadora de roupas",
+"mo": "Samsung WF90F26A/WF90F25A/WF90F22A/WF90F20A/WF90F18A",
+"c": "4C",
+"s": "Água não está sendo fornecida adequadamente à lavadora.",
+"k": [
+"Torneira fechada ou sem água.",
+"Mangueira dobrada ou entupida.",
+"Filtro de entrada sujo ou pressão baixa."
+],
+"v": [
+"Abrir torneira totalmente.",
+"Desdobrar mangueira visível.",
+"Desligar, aguardar 2 a 3 minutos e tentar uma vez."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se 4C voltar com torneira aberta e água normal.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Samsung",
+"ti": "Lavadora de roupas",
+"mo": "Samsung WF90F26A/WF90F25A/WF90F22A/WF90F20A/WF90F18A",
+"c": "5C",
+"s": "Lavadora não está drenando a água corretamente.",
+"k": [
+"Filtro de drenagem entupido.",
+"Mangueira de saída dobrada ou obstruída.",
+"Bomba de drenagem com defeito."
+],
+"v": [
+"Desligar da tomada.",
+"Limpar filtro de drenagem acessível conforme manual.",
+"Desdobrar mangueira visível.",
+"Tentar uma vez."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se 5C voltar após limpar filtro acessível e mangueira.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Samsung",
+"ti": "Lavadora de roupas",
+"mo": "Samsung WF90F26A/WF90F25A/WF90F22A/WF90F20A/WF90F18A",
+"c": "UB",
+"s": "Centrifugação falha: pouca roupa ou carga desequilibrada no tambor.",
+"k": [
+"Roupa amontoada de um lado.",
+"Pouca roupa para centrifugar.",
+"Lavadora desnivelada ou piso irregular."
+],
+"v": [
+"Pausar e esperar parar.",
+"Redistribuir ou acrescentar roupa.",
+"Conferir nivelamento visível.",
+"Reiniciar uma vez."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se UB voltar com carga distribuída e aparelho nivelado.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Samsung",
+"ti": "Lavadora de roupas",
+"mo": "Samsung WF90F26A/WF90F25A/WF90F22A/WF90F20A/WF90F18A",
+"c": "DC",
+"s": "Porta da lavadora está aberta ou não foi reconhecida fechada.",
+"k": [
+"Porta mal fechada.",
+"Roupa ou objeto preso na vedação.",
+"Trava ou sensor da porta com defeito."
+],
+"v": [
+"Retirar roupa presa na borda.",
+"Fechar porta firmemente.",
+"Tentar iniciar uma vez.",
+"Não forçar a trava."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se DC voltar com porta fechada e sem objeto preso.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "LG",
+"ti": "Lavadora de roupas",
+"mo": "LG: lavadoras de carga superior",
+"c": "IE",
+"s": "Tambor não encheu até o nível esperado no tempo previsto.",
+"k": [
+"Torneira fechada ou falta de água.",
+"Mangueira de entrada dobrada ou desconectada.",
+"Filtro de entrada sujo ou válvula defeituosa."
+],
+"v": [
+"Abrir torneira e conferir água.",
+"Desdobrar mangueira visível.",
+"Limpar filtro de entrada acessível conforme manual.",
+"Tentar uma vez."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se IE voltar com água, torneira aberta e filtro limpo.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "LG",
+"ti": "Lavadora de roupas",
+"mo": "LG: lavadoras de carga superior",
+"c": "OE",
+"s": "Problema de drenagem: água não sai como deveria.",
+"k": [
+"Mangueira de saída dobrada ou entupida.",
+"Ralo obstruído.",
+"Instalação da mangueira inadequada ou bomba defeituosa."
+],
+"v": [
+"Desdobrar mangueira visível.",
+"Conferir ralo livre.",
+"Não elevar mangueira além do manual.",
+"Tentar centrifugar uma vez."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se OE voltar com mangueira livre e ralo desobstruído.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "LG",
+"ti": "Lavadora de roupas",
+"mo": "LG: lavadoras de carga superior",
+"c": "UE",
+"s": "Erro de desequilíbrio: roupa acumulada de um lado ou lavadora desnivelada.",
+"k": [
+"Peça grande amontoada.",
+"Carga pequena concentrada.",
+"Lavadora desnivelada ou piso firme inadequado."
+],
+"v": [
+"Pausar e esperar parar.",
+"Espalhar roupa uniformemente.",
+"Conferir nivelamento visível.",
+"Reiniciar centrifugação uma vez."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se externa voltar com carga espalhada e aparelho nivelado.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Electrolux",
+"ti": "Lava-louças",
+"mo": "Electrolux LE12X",
+"c": "E1",
+"s": "Demora muito tempo para entrar água na lava-louças.",
+"k": [
+"Torneira fechada.",
+"Entrada de água bloqueada.",
+"Pressão de água baixa na residência."
+],
+"v": [
+"Abrir torneira totalmente.",
+"Conferir água em outra torneira.",
+"Desdobrar mangueira visível.",
+"Tentar um ciclo uma vez."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se E1 voltar com torneira aberta e pressão normal.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Electrolux",
+"ti": "Lava-louças",
+"mo": "Electrolux LE12X",
+"c": "E2",
+"s": "Demora para drenar ou drenagem da água é interrompida.",
+"k": [
+"Mangueira de drenagem instalada muito alta.",
+"Mangueira bloqueada ou dobrada.",
+"Filtro interno sujo ou bomba defeituosa."
+],
+"v": [
+"Desligar e fechar torneira.",
+"Desdobrar mangueira visível.",
+"Limpar filtro acessível conforme manual.",
+"Tentar uma vez."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se E2 voltar após filtro limpo e mangueira livre.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Electrolux",
+"ti": "Lava-louças",
+"mo": "Electrolux LE12X",
+"c": "E3",
+"s": "Água demora a aquecer e não atinge temperatura desejada.",
+"k": [
+"Sensor de temperatura com mau funcionamento.",
+"Resistência de aquecimento com defeito.",
+"Placa de controle com defeito."
+],
+"v": [
+"Anotar código e programa.",
+"Conferir tomada firme e disjuntor ligado.",
+"Desligar uma vez e tentar novo ciclo."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se E3 voltar uma vez: chame a assistência; não abrir resistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Electrolux",
+"ti": "Lava-louças",
+"mo": "Electrolux LE12X",
+"c": "E4",
+"s": "Transbordando água dentro ou para fora da lava-louças.",
+"k": [
+"Dutos ou mangueiras de conexão rompidos.",
+"Vazamento interno.",
+"Excesso de espuma por detergente inadequado."
+],
+"v": [
+"Fechar torneira imediatamente.",
+"Desligar disjuntor ou tomada.",
+"Não religar com água no piso.",
+"Anotar código."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Chame a assistência sempre com E4 e vazamento visível.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Brastemp",
+"ti": "Lava-louças",
+"mo": "Brastemp BLF62A 15 serviços",
+"c": "H20",
+"s": "Falha de entrada de água na lava-louças.",
+"k": [
+"Sem água na residência.",
+"Torneira não totalmente aberta.",
+"Mangueira de entrada dobrada ou obstruída ou pressão inadequada."
+],
+"v": [
+"Conferir água na residência.",
+"Abrir torneira totalmente.",
+"Desdobrar mangueira visível.",
+"Tentar um ciclo uma vez."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se H20 voltar com água e torneira totalmente aberta.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Brastemp",
+"ti": "Lava-louças",
+"mo": "Brastemp BLF62A 15 serviços",
+"c": "F9E1",
+"s": "Falha de drenagem da lava-louças (manual também cita F7E3).",
+"k": [
+"Mangueira de drenagem dobrada.",
+"Mangueira obstruída.",
+"Filtro sujo ou bomba de drenagem defeituosa."
+],
+"v": [
+"Desligar e fechar torneira.",
+"Desdobrar mangueira visível.",
+"Limpar filtro acessível conforme manual.",
+"Tentar uma vez."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se F9E1 voltar após mangueira livre e filtro limpo.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Brastemp",
+"ti": "Lava-louças",
+"mo": "Brastemp BLF62A 15 serviços",
+"c": "F4E3",
+"s": "Produto ligado na voltagem errada (manual também cita F4E2).",
+"k": [
+"Tomada 127 V em produto 220 V, ou contrário.",
+"Etiqueta do cabo não conferida.",
+"Rede da casa alterada."
+],
+"v": [
+"Desligar imediatamente da tomada.",
+"Ler tensão na etiqueta.",
+"Só religar em tomada da mesma tensão.",
+"Não usar adaptador."
+],
+"e": "O eletricista mede a tensão da tomada, e compara com etiqueta 127/220 V. Na parte interna, só a assistência técnica.",
+"q": "Se código voltar na tensão correta da etiqueta.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "LG",
+"ti": "Geladeira",
+"mo": "LG: geladeiras com painel digital",
+"c": "Er FF",
+"s": "Falha no ventilador do freezer, que circula ar frio no compartimento.",
+"k": [
+"Gelo prendendo ventilador.",
+"Porta mal fechada ou excesso de alimentos.",
+"Motor do ventilador defeituoso."
+],
+"v": [
+"Conferir porta fechada e vedação.",
+"Retirar excesso que bloqueia saídas de ar.",
+"Anotar código.",
+"Não abrir tampa interna."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se Er FF voltar ou freezer perder frio: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "LG",
+"ti": "Geladeira",
+"mo": "LG: geladeiras com painel digital",
+"c": "Er rF",
+"s": "Falha no ventilador do refrigerador, que circula ar frio no compartimento.",
+"k": [
+"Gelo prendendo ventilador.",
+"Porta mal fechada gerando gelo.",
+"Motor do ventilador defeituoso."
+],
+"v": [
+"Conferir porta fechada e vedação.",
+"Retirar excesso que bloqueia saídas de ar.",
+"Anotar código.",
+"Não abrir tampa interna."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se Er rF voltar ou refrigerador perder frio: chame a assistência.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "LG",
+"ti": "Geladeira",
+"mo": "LG: geladeiras com painel digital",
+"c": "Er CF",
+"s": "Falha no ventilador do condensador, que resfria a parte quente do sistema.",
+"k": [
+"Ventilador bloqueado.",
+"Motor do ventilador sem sinal ou defeituoso.",
+"Sujeira ou objeto obstruindo ventilação externa."
+],
+"v": [
+"Afastar objetos das grades externas visíveis.",
+"Conferir espaço de ventilação do manual.",
+"Anotar código.",
+"Não abrir parte traseira."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Se Er CF voltar: chame a assistência; não mexer em compressor ou gás.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Panasonic",
+"ti": "Geladeira",
+"mo": "Panasonic NR-BB51PV1WA/WB/XA/XB",
+"c": "H01",
+"s": "Defeito no sensor de temperatura do freezer (FCC), por LEDs de autodiagnóstico.",
+"k": [
+"Sensor FCC desconectado ou em curto.",
+"Conexão do sensor com placa falhando.",
+"Placa de controle defeituosa."
+],
+"v": [
+"Não desligar antes de anotar LEDs/código.",
+"Conferir porta fechada.",
+"Conferir tomada firme.",
+"Não abrir sensor ou placa."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Chame a assistência com H01; sensor e placa são internos.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Panasonic",
+"ti": "Geladeira",
+"mo": "Panasonic NR-BB51PV1WA/WB/XA/XB",
+"c": "H05",
+"s": "Defeito no sensor de degelo (DFF), por LEDs de autodiagnóstico.",
+"k": [
+"Sensor de degelo desconectado ou em curto.",
+"Anormalidade no sensor de degelo.",
+"Placa de controle defeituosa."
+],
+"v": [
+"Não desligar antes de anotar LEDs/código.",
+"Conferir porta fechada e vedação.",
+"Anotar se há gelo excessivo visível."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Chame a assistência com H05; degelo interno não é para abrir.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Panasonic",
+"ti": "Geladeira",
+"mo": "Panasonic NR-BB51PV1WA/WB/XA/XB",
+"c": "H29",
+"s": "Desconexão ou travamento do motor do ventilador, por LEDs de autodiagnóstico.",
+"k": [
+"Motor do ventilador travado.",
+"Conexão do ventilador irregular.",
+"Placa de controle defeituosa."
+],
+"v": [
+"Não desligar antes de anotar LEDs/código.",
+"Retirar excesso que bloqueia saídas de ar.",
+"Conferir porta fechada.",
+"Não abrir tampa."
+],
+"e": "O eletricista mede a tensão da tomada, comparando com etiqueta. Na parte interna, só a assistência técnica.",
+"q": "Chame a assistência com H29; ventilador interno não é para abrir.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "WEG",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "WEG SSW-06 software 1.8X",
+"c": "E03",
+"s": "Subtensão, falta de fase ou desbalanceamento de tensão na alimentação do motor.",
+"k": [
+"Falta de fase na rede.",
+"Fusível de entrada aberto.",
+"Queda de tensão na partida.",
+"Mau contato na alimentação."
+],
+"v": [
+"Anotar código.",
+"Ver disjuntor ou fusível externo do quadro.",
+"Não abrir a soft-starter.",
+"Não religar repetido."
+],
+"e": "O eletricista qualificado mede a tensão entre fases na entrada, comparando com a etiqueta do motor (P400).",
+"q": "Se voltar após reset, ou se faltar fase na rede.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "WEG",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "WEG SSW-06 software 1.8X",
+"c": "E04",
+"s": "Sobretemperatura na potência: dissipadores da soft-starter aqueceram demais.",
+"k": [
+"Painel sem ventilação adequada.",
+"Partidas acima do regime permitido.",
+"Ambiente quente ou ventilação bloqueada."
+],
+"v": [
+"Anotar código.",
+"Conferir ventilação externa do painel.",
+"Aguardar esfriar.",
+"Não abrir nem tocar dissipador."
+],
+"e": "O eletricista qualificado confere corrente do motor, em A, e regime de partidas; interno: assistência.",
+"q": "Se repetir após esfriar e melhorar a ventilação externa.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "WEG",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "WEG SSW-06 software 1.8X",
+"c": "E05 ou A05",
+"s": "Sobrecarga no motor: passou do tempo permitido pela classe térmica programada.",
+"k": [
+"Carga do motor pesada ou travando.",
+"Partidas frequentes demais.",
+"Classe térmica programada abaixo do regime do motor."
+],
+"v": [
+"Anotar código.",
+"Ver se carga ou máquina travou, sem forçar.",
+"Aguardar resfriar.",
+"Não religar repetido."
+],
+"e": "O eletricista qualificado mede corrente do motor, em A, comparando com a placa do motor.",
+"q": "Se voltar, ou se a máquina estiver travada ou pesada.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "WEG",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "WEG SSW-06 software 1.8X",
+"c": "E11",
+"s": "Falta à terra: fuga de corrente à terra detectada nas fases de alimentação.",
+"k": [
+"Fuga à terra no cabo do motor.",
+"Fuga à terra no motor.",
+"Ajuste de proteção baixo para a aplicação."
+],
+"v": [
+"Anotar código.",
+"Desligar no disjuntor.",
+"Olhar cabo externo danificado ou molhado.",
+"Não religar."
+],
+"e": "O eletricista qualificado testa isolação do cabo ou motor desligado, em MΩ; não medir dentro da soft-starter.",
+"q": "Sempre com E11: risco de choque; chamar assistência ou eletricista qualificado.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "WEG",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "WEG SSW-06 software 1.8X",
+"c": "E16 ou A16",
+"s": "Sobretensão: tensão entre fases acima do valor programado por tempo demais.",
+"k": [
+"Rede com tensão alta.",
+"Tap do transformador com tensão muito alta.",
+"Rede capacitiva com pouca carga indutiva."
+],
+"v": [
+"Anotar código e horário.",
+"Ver se outros equipamentos falharam.",
+"Não abrir.",
+"Não religar repetido."
+],
+"e": "O eletricista qualificado mede a tensão entre fases na entrada, comparando com etiqueta do motor (P400).",
+"q": "Se voltar, ou se a tensão da rede estiver alta.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Rossi",
+"ti": "Portão eletrônico (central)",
+"mo": "Rossi central W NITRO",
+"c": "LED ST/ENCODER piscando 2x",
+"s": "Fotocélula com feixe ocupado por obstáculo, ou função FS com fotocélula mal instalada.",
+"k": [
+"Objeto ou pessoa no feixe da fotocélula.",
+"Lente suja ou desalinhada.",
+"Fotocélula SIA30FS mal instalada no modo FS."
+],
+"v": [
+"Contar piscadas.",
+"Retirar obstáculo do feixe.",
+"Limpar lentes por fora.",
+"Testar uma vez, longe do portão."
+],
+"e": "Eletricista ou instalador confere alinhamento e fiação da fotocélula; tensão da central 127/220 Vca conforme seletor.",
+"q": "Se continuar sem obstáculo no feixe.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Rossi",
+"ti": "Portão eletrônico (central)",
+"mo": "Rossi central W NITRO",
+"c": "LED ST/ENCODER piscando 5x",
+"s": "Proteção térmica da central atuou: central aqueceu demais.",
+"k": [
+"Portão pesado ou travando, sobrecarregando.",
+"Acionamentos seguidos demais.",
+"Central sem ventilação ou calor no local."
+],
+"v": [
+"Contar piscadas.",
+"Aguardar alguns minutos.",
+"Ver obstáculo ou trilho por fora.",
+"Não forçar acionamentos."
+],
+"e": "Instalador confere peso ou curso do portão e corrente do motor, em A, conforme etiqueta.",
+"q": "Se repetir com frequência: pode haver sobrecarga no portão.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Rossi",
+"ti": "Portão eletrônico (central)",
+"mo": "Rossi central W NITRO",
+"c": "LED ST/ENCODER piscando 6x",
+"s": "Ajuste de embreagem ou velocidade errado ou portão acima da carga máxima do automatizador.",
+"k": [
+"Velocidade de abertura ou fechamento alta demais.",
+"Embreagem mal ajustada.",
+"Portão mais pesado que o limite."
+],
+"v": [
+"Contar piscadas.",
+"Não ficar acionando.",
+"Ver trilho ou obstáculo por fora.",
+"Anotar se bate no batente."
+],
+"e": "Instalador confere ajustes VL.AB/VL.FC e peso do portão, em kg, contra o limite do automatizador.",
+"q": "Sempre com 6x: ajuste e dimensionamento são do instalador.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Rossi",
+"ti": "Portão eletrônico (central)",
+"mo": "Rossi central W NITRO",
+"c": "LED ST/ENCODER piscando 7x",
+"s": "Baixa tensão na rede local que alimenta a central.",
+"k": [
+"Rede local com tensão baixa.",
+"Seletor 127/220V em posição errada para a rede.",
+"Queda de tensão na instalação."
+],
+"v": [
+"Contar piscadas.",
+"Ver disjuntor ligado.",
+"Ver se luzes da casa estão fracas.",
+"Não abrir a central."
+],
+"e": "O eletricista mede a tensão de entrada da central, em Vca, e confere seletor 127/220V com a rede local.",
+"q": "Se a tensão estiver normal e o código voltar.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Rossi",
+"ti": "Portão eletrônico (central)",
+"mo": "Rossi central W NITRO",
+"c": "LED FA, FF e ST piscando juntos",
+"s": "Falha crítica na central do portão.",
+"k": [
+"Defeito interno da central.",
+"Causa externa não indicada no manual."
+],
+"v": [
+"Anotar os três LEDs piscando.",
+"Desligar no disjuntor.",
+"Manter pessoas longe.",
+"Não abrir a central."
+],
+"e": "O eletricista só mede a alimentação de entrada, em Vca (127/220 conforme seletor); placa: assistência.",
+"q": "Sempre: manual manda contatar a assistência técnica.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Intelbras",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "Intelbras DNB 1,5 kVA TW e DNB 3 kVA TW",
+"c": "Aviso 1",
+"s": "Tensão de bateria baixa: bateria com pouca carga.",
+"k": [
+"Nobreak em modo bateria sem rede.",
+"Bateria descarregada após uso.",
+"Bateria velha ou defeituosa."
+],
+"v": [
+"Anotar código.",
+"Conferir tomada e disjuntor.",
+"Deixar carregar 24 horas ligado na rede.",
+"Reduzir cargas."
+],
+"e": "O eletricista mede a tensão da tomada de entrada, comparando com etiqueta 120 V ou 220 V do modelo.",
+"q": "Se voltar após 24 horas de carga na rede.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Intelbras",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "Intelbras DNB 1,5 kVA TW e DNB 3 kVA TW",
+"c": "Aviso 2",
+"s": "Sobrecarga: carga ligada na saída acima da capacidade do nobreak.",
+"k": [
+"Equipamentos demais na saída.",
+"Equipamento com motor ou aquecimento ligado.",
+"Carga total acima do especificado."
+],
+"v": [
+"Anotar código.",
+"Desligar e retirar cargas em excesso.",
+"Religar com menos carga.",
+"Não abrir o nobreak."
+],
+"e": "Somar potência das cargas, em W: limite 1.350 W (1,5 kVA) ou 2.700 W (3 kVA) do manual.",
+"q": "Se voltar com carga dentro do limite.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Intelbras",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "Intelbras DNB 1,5 kVA TW e DNB 3 kVA TW",
+"c": "Aviso 3",
+"s": "Bateria desconectada: nobreak não reconhece a bateria.",
+"k": [
+"Bateria interna desconectada.",
+"Bateria danificada ou velha.",
+"Módulo externo mal conectado, se houver."
+],
+"v": [
+"Anotar código.",
+"Conferir cabo do módulo externo, se houver, sem abrir.",
+"Conferir tomada ou disjuntor.",
+"Não abrir."
+],
+"e": "O eletricista só mede a tensão da tomada, contra a etiqueta; bateria interna: assistência Intelbras.",
+"q": "Sempre com aviso 3 se não houver módulo externo solto.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Intelbras",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "Intelbras DNB 1,5 kVA TW e DNB 3 kVA TW",
+"c": "Aviso 5",
+"s": "Ventilador bloqueado: ventilação do nobreak obstruída.",
+"k": [
+"Objeto bloqueando entrada ou saída de ar.",
+"Nobreak encostado na parede.",
+"Poeira nas grades de ventilação."
+],
+"v": [
+"Anotar código.",
+"Liberar espaço ao redor.",
+"Limpar grades por fora, desligado.",
+"Não introduzir objetos."
+],
+"e": "O eletricista confere carga total, em W, e temperatura do local; ventilador interno: assistência.",
+"q": "Se voltar com ventilação livre e limpa por fora.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Intelbras",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "Intelbras DNB 1,5 kVA TW e DNB 3 kVA TW",
+"c": "Aviso 6",
+"s": "Falha no carregador: carregador interno não carrega a bateria normalmente.",
+"k": [
+"Carregador interno com defeito.",
+"Bateria velha.",
+"Causa externa não indicada no manual."
+],
+"v": [
+"Anotar código e bipe.",
+"Conferir tomada e disjuntor.",
+"Deixar ligado na rede.",
+"Não abrir o nobreak."
+],
+"e": "O eletricista mede a tensão da tomada, contra a etiqueta 120/220 V; carregador interno: assistência.",
+"q": "Sempre com aviso 6: manual manda contatar suporte Intelbras.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Intelbras",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "Intelbras City Pro EVE 0074CP 7,4 kW",
+"c": "LED vermelho aceso constante",
+"s": "Falha no relé de potência da estação de recarga.",
+"k": [
+"Relé de potência interno com defeito.",
+"Causa externa não indicada no manual."
+],
+"v": [
+"Anotar LED.",
+"Parar a recarga.",
+"Reiniciar a estação uma vez pelo disjuntor.",
+"Não abrir a estação."
+],
+"e": "O eletricista qualificado só mede a tensão de alimentação (100 a 240 V); relé interno: suporte técnico.",
+"q": "Se persistir após reiniciar: acionar suporte técnico.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Intelbras",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "Intelbras City Pro EVE 0074CP 7,4 kW",
+"c": "LED vermelho pisca 1 vez e pausa",
+"s": "Fuga de corrente detectada durante a recarga.",
+"k": [
+"Fuga de corrente no cabo ou conector.",
+"Umidade ou dano visível no cabo.",
+"Fuga no veículo conectado."
+],
+"v": [
+"Conte as piscadas.",
+"Pare a recarga.",
+"Olhe se o cabo ou o conector está danificado ou molhado, sem tocar.",
+"Desligue o disjuntor do carregador e não religue: fuga de corrente dá choque."
+],
+"e": "O eletricista qualificado testa isolação ou aterramento do circuito desligado; não medir dentro da estação.",
+"q": "Se persistir após reiniciar: acionar suporte técnico.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Intelbras",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "Intelbras City Pro EVE 0074CP 7,4 kW",
+"c": "LED vermelho pisca 2 vezes e pausa",
+"s": "Falha de CP: comunicação entre estação e veículo falhou.",
+"k": [
+"Conector mal encaixado no veículo.",
+"Cabo de recarga danificado.",
+"Veículo não respondeu à estação."
+],
+"v": [
+"Contar piscadas.",
+"Desconectar com segurança.",
+"Reconectar o cabo firme.",
+"Reiniciar a sessão uma vez."
+],
+"e": "O eletricista qualificado confere cabo ou conector por fora e tensão de alimentação (100 a 240 V).",
+"q": "Se voltar com conector bem encaixado e outro veículo.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Intelbras",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "Intelbras City Pro EVE 0074CP 7,4 kW",
+"c": "LED vermelho pisca 3 vezes e pausa",
+"s": "Sobrecorrente: corrente acima do permitido na recarga.",
+"k": [
+"Veículo pedindo corrente acima do ajuste.",
+"Instalação ou cabo subdimensionado.",
+"Defeito no veículo ou cabo."
+],
+"v": [
+"Contar piscadas.",
+"Parar a recarga.",
+"Conferir ajuste de corrente no app, se souber.",
+"Não religar repetido."
+],
+"e": "O eletricista qualificado mede corrente do circuito, em A (máximo 32 A do manual), e confere cabo ou disjuntor.",
+"q": "Se voltar com ajuste e veículo dentro do limite.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Intelbras",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "Intelbras City Pro EVE 0074CP 7,4 kW",
+"c": "LED amarelo aceso constante",
+"s": "Falha de aterramento da estação de recarga.",
+"k": [
+"Condutor de proteção (terra) desconectado.",
+"Aterramento da instalação deficiente.",
+"Ligação terra errada na entrada."
+],
+"v": [
+"Anotar LED.",
+"Não carregar.",
+"Desligar no disjuntor.",
+"Não abrir a estação nem mexer no terra."
+],
+"e": "O eletricista qualificado mede continuidade ou resistência do aterramento, em Ω, e tensão F-N-T na entrada.",
+"q": "Sempre com falha de aterramento: risco de choque.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Electrolux",
+"ti": "Cooktop de indução",
+"mo": "Electrolux IE3LP 220 V",
+"c": "C1",
+"s": "Alta temperatura no produto; aquecimento suspenso por proteção.",
+"k": [
+"Panela vazia ou inadequada.",
+"Orifícios de ventilação obstruídos.",
+"Nicho sem circulação de ar."
+],
+"v": [
+"Desligar e retirar a panela.",
+"Liberar ventilação ao redor.",
+"Aguardar vidro esfriar.",
+"Religar uma vez."
+],
+"e": "O eletricista mede a tensão de alimentação, em V: manual indica 202 a 231 V para 220 V nominal.",
+"q": "Se C1 persistir após esfriar e liberar ventilação.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Electrolux",
+"ti": "Cooktop de indução",
+"mo": "Electrolux IE3LP 220 V",
+"c": "C2",
+"s": "Ventilador de resfriamento obstruído por sujeira ou travado.",
+"k": [
+"Sujeira no ventilador.",
+"Ventilador travado.",
+"Causa interna não detalhada."
+],
+"v": [
+"Anotar código.",
+"Desligar no disjuntor.",
+"Ver se ventilação externa está livre.",
+"Não abrir."
+],
+"e": "O eletricista só mede a tensão de alimentação (202 a 231 V); ventilador interno: assistência Electrolux.",
+"q": "Sempre com C2: manual manda contatar o Serviço Autorizado.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Electrolux",
+"ti": "Cooktop de indução",
+"mo": "Electrolux IE3LP 220 V",
+"c": "EL",
+"s": "Tensão de alimentação da residência abaixo do recomendado.",
+"k": [
+"Queda de tensão da rede.",
+"Ligação em tensão errada.",
+"Instalação com mau contato."
+],
+"v": [
+"Anotar código.",
+"Desligar o cooktop.",
+"Ver se luzes da casa estão fracas.",
+"Conferir disjuntor."
+],
+"e": "O eletricista qualificado mede a tensão no ponto de alimentação, em V: mínimo 202 V do manual.",
+"q": "Se a tensão estiver normal e EL voltar.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Electrolux",
+"ti": "Cooktop de indução",
+"mo": "Electrolux IE3LP 220 V",
+"c": "EH",
+"s": "Tensão de alimentação da residência acima do recomendado.",
+"k": [
+"Sobretensão da rede.",
+"Ligação em tensão errada.",
+"Neutro com problema na instalação."
+],
+"v": [
+"Anotar código.",
+"Desligar no disjuntor e não usar.",
+"Avisar concessionária se luzes fortes.",
+"Não religar repetido."
+],
+"e": "O eletricista qualificado mede a tensão no ponto de alimentação, em V: máximo 231 V do manual.",
+"q": "Se a tensão estiver normal e EH voltar; sobretensão é risco.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Midea",
+"ti": "Cooktop de indução",
+"mo": "Midea CFBE42 220 V",
+"c": "E1",
+"s": "Falha no sensor de temperatura da placa cerâmica, circuito aberto.",
+"k": [
+"Sensor aberto.",
+"Mau contato interno.",
+"Placa eletrônica. Manual não detalha: causas internas."
+],
+"v": [
+"Anotar código.",
+"Desligar no disjuntor alguns minutos.",
+"Religar uma vez.",
+"Não abrir."
+],
+"e": "O eletricista só mede a tensão de alimentação (220 V nominal); sensor interno: SAC Midea.",
+"q": "Se E1 persistir após religar uma vez.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Midea",
+"ti": "Cooktop de indução",
+"mo": "Midea CFBE42 220 V",
+"c": "E2",
+"s": "Falha no sensor de temperatura da placa cerâmica, curto-circuito.",
+"k": [
+"Sensor em curto.",
+"Umidade interna.",
+"Placa eletrônica. Manual não detalha: causas internas."
+],
+"v": [
+"Anotar código.",
+"Desligar no disjuntor.",
+"Secar painel por fora.",
+"Religar uma vez."
+],
+"e": "O eletricista só mede a tensão de alimentação (220 V nominal); sensor interno: SAC Midea.",
+"q": "Se E2 persistir após religar uma vez.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Midea",
+"ti": "Cooktop de indução",
+"mo": "Midea CFBE42 220 V",
+"c": "E3",
+"s": "Falha no sensor de temperatura do IGBT, circuito aberto.",
+"k": [
+"Sensor do IGBT aberto.",
+"Mau contato interno.",
+"Placa de potência. Causas internas."
+],
+"v": [
+"Anotar código.",
+"Desligar e aguardar esfriar.",
+"Conferir ventilação externa livre.",
+"Religar uma vez."
+],
+"e": "O eletricista só mede a tensão de alimentação (220 V nominal); IGBT interno: SAC Midea.",
+"q": "Se E3 persistir após esfriar e religar.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Midea",
+"ti": "Cooktop de indução",
+"mo": "Midea CFBE42 220 V",
+"c": "EU",
+"s": "Erro de comunicação interna do cooktop.",
+"k": [
+"Falha de comunicação entre placas.",
+"Mau contato interno.",
+"Causa externa."
+],
+"v": [
+"Anotar código.",
+"Desligar no disjuntor alguns minutos.",
+"Religar uma vez.",
+"Não abrir."
+],
+"e": "O eletricista só mede a tensão de alimentação (220 V nominal); comunicação interna: SAC Midea.",
+"q": "Se EU persistir após religar uma vez.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Midea",
+"ti": "Cooktop de indução",
+"mo": "Midea CFBE42 220 V",
+"c": "EF",
+"s": "Erro de vazamento: água detectada na área de operação.",
+"k": [
+"Água derramada sobre o painel.",
+"Panela transbordando.",
+"Umidade na área de operação."
+],
+"v": [
+"Desligar o cooktop.",
+"Limpar e secar a área.",
+"Aguardar secar.",
+"Religar uma vez."
+],
+"e": "O eletricista confere aterramento e DR do circuito, sem abrir o cooktop; vazamento interno: SAC Midea.",
+"q": "Se EF voltar com área seca e limpa.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Tramontina",
+"ti": "Cooktop de indução",
+"mo": "Tramontina Slim Slider Bridge 4EI 90, ref. 94722/222, 220 V",
+"c": "ER 03",
+"s": "Objeto, sujeira ou recipiente sobre painel, ou teclas pressionadas juntas por tempo prolongado.",
+"k": [
+"Objeto ou sujeira no painel.",
+"Recipiente sobre comandos.",
+"Mais de uma tecla pressionada."
+],
+"v": [
+"Retirar objeto do painel.",
+"Limpar e secar comandos.",
+"Religar normalmente uma vez."
+],
+"e": "Não precisa medir: se persistir, eletricista mede a tensão de alimentação (220 V ±5%).",
+"q": "Se ER 03 voltar com painel limpo e livre.",
+"u": true,
+"ux": "Após retirar objeto e limpar painel."
+},
+{
+"ma": "Tramontina",
+"ti": "Cooktop de indução",
+"mo": "Tramontina Slim Slider Bridge 4EI 90, ref. 94722/222, 220 V",
+"c": "E1",
+"s": "Temperatura da mesa vitrocerâmica está alta.",
+"k": [
+"Uso prolongado em potência alta.",
+"Panela vazia ou inadequada.",
+"Ventilação do móvel insuficiente."
+],
+"v": [
+"Desligar e retirar panela.",
+"Aguardar resfriar.",
+"Conferir ventilação do móvel.",
+"Religar uma vez."
+],
+"e": "O eletricista mede a tensão de alimentação (220 V ±5%), e confere ventilação do nicho por fora.",
+"q": "Se E1 voltar logo após resfriar e religar.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Tramontina",
+"ti": "Cooktop de indução",
+"mo": "Tramontina Slim Slider Bridge 4EI 90, ref. 94722/222, 220 V",
+"c": "E3",
+"s": "Tensão de entrada está muito alta para o cooktop.",
+"k": [
+"Sobretensão da rede.",
+"Ligação em tensão incompatível.",
+"Neutro com problema na instalação."
+],
+"v": [
+"Anotar código.",
+"Desligar no disjuntor e não usar.",
+"Conferir se tensão da casa é 220 V.",
+"Não religar repetido."
+],
+"e": "O eletricista mede a tensão de entrada, em V: manual indica 220 V ±5%, ou seja até 231 V.",
+"q": "Se tensão estiver dentro da faixa e E3 voltar.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Tramontina",
+"ti": "Cooktop de indução",
+"mo": "Tramontina Slim Slider Bridge 4EI 90, ref. 94722/222, 220 V",
+"c": "E5",
+"s": "Falha no sensor de temperatura da área de aquecimento.",
+"k": [
+"Sensor de temperatura com falha.",
+"Mau contato interno.",
+"Placa eletrônica. Causas internas."
+],
+"v": [
+"Anotar código e área.",
+"Desligar no disjuntor.",
+"Aguardar esfriar.",
+"Religar uma vez."
+],
+"e": "O eletricista só mede a tensão de alimentação (220 V ±5%); sensor interno: Serviço Autorizado.",
+"q": "Se E5 persistir: manual manda contatar Serviço Autorizado.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Tramontina",
+"ti": "Cooktop de indução",
+"mo": "Tramontina Slim Slider Bridge 4EI 90, ref. 94722/222, 220 V",
+"c": "F1",
+"s": "Falha na conexão entre placa do display e placa principal da esquerda.",
+"k": [
+"Conexão interna com falha.",
+"Placa do display.",
+"Placa principal. Causas internas."
+],
+"v": [
+"Anotar código.",
+"Desligar no disjuntor alguns minutos.",
+"Religar uma vez.",
+"Não abrir."
+],
+"e": "O eletricista só mede a tensão de alimentação (220 V ±5%); placas internas: Serviço Autorizado.",
+"q": "Se F1 persistir: manual manda contatar Serviço Autorizado.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Komeco",
+"ti": "Aquecedor de água a gás",
+"mo": "Komeco KO 26EX externo, GLP ou GN",
+"c": "E0",
+"s": "Falha na ventoinha ou obstrução da exaustão.",
+"k": [
+"Duto de exaustão obstruído.",
+"Ventoinha com falha.",
+"Terminal de exaustão bloqueado por fora."
+],
+"v": [
+"Fechar torneira quente.",
+"Olhar obstrução externa do terminal.",
+"Ventilar ambiente.",
+"Não abrir aparelho."
+],
+"e": "O eletricista só mede a tensão da tomada (bivolt 127/220 V); ventoinha e gás: assistência credenciada Komeco.",
+"q": "Sempre se E0 voltar; exaustão obstruída é risco de monóxido.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Komeco",
+"ti": "Aquecedor de água a gás",
+"mo": "Komeco KO 26EX externo, GLP ou GN",
+"c": "E1",
+"s": "Falha no sensor de temperatura de entrada ou saída de água.",
+"k": [
+"Sensor de temperatura com falha.",
+"Mau contato interno.",
+"Placa eletrônica. Causas internas."
+],
+"v": [
+"Fechar torneira quente.",
+"Anotar código.",
+"Conferir água e energia por fora.",
+"Não abrir."
+],
+"e": "O eletricista só mede a tensão da tomada (bivolt 127/220 V); sensor interno: assistência credenciada Komeco.",
+"q": "Sempre com E1, após conferir água e energia.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Komeco",
+"ti": "Aquecedor de água a gás",
+"mo": "Komeco KO 26EX externo, GLP ou GN",
+"c": "E2",
+"s": "Falta de gás para o aquecedor funcionar.",
+"k": [
+"Registro de gás fechado.",
+"Botijão vazio ou rede sem gás.",
+"Pressão de gás insuficiente."
+],
+"v": [
+"Conferir registro de gás aberto.",
+"Conferir botijão ou fornecimento.",
+"Se cheiro de gás, fechar registro e ventilar.",
+"Não insistir."
+],
+"e": "Não medir gás: eletricista só mede a tensão da tomada; pressão de gás é assistência credenciada.",
+"q": "Se E2 voltar com gás confirmado e sem cheiro.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Komeco",
+"ti": "Aquecedor de água a gás",
+"mo": "Komeco KO 26EX externo, GLP ou GN",
+"c": "E5",
+"s": "Superaquecimento do trocador de calor.",
+"k": [
+"Vazão de água muito baixa.",
+"Temperatura programada muito alta.",
+"Trocador com problema interno."
+],
+"v": [
+"Fechar torneira quente e aguardar esfriar.",
+"Reduzir temperatura programada.",
+"Abrir mais vazão.",
+"Não usar se repetir."
+],
+"e": "O eletricista só mede a tensão da tomada (bivolt 127/220 V); trocador e gás: assistência credenciada Komeco.",
+"q": "Se E5 voltar com vazão e temperatura normais.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Komeco",
+"ti": "Aquecedor de água a gás",
+"mo": "Komeco KO 26EX externo, GLP ou GN",
+"c": "E7",
+"s": "Erro na válvula de gás do aquecedor.",
+"k": [
+"Válvula de gás com falha.",
+"Comando eletrônico da válvula.",
+"Causa externa."
+],
+"v": [
+"Fechar torneira quente.",
+"Fechar registro de gás.",
+"Ventilar se houver cheiro.",
+"Não abrir nem religar repetido."
+],
+"e": "Não medir gás nem válvula: eletricista só mede a tensão da tomada; válvula é assistência credenciada.",
+"q": "Sempre com E7: chamar assistência credenciada Komeco.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Lorenzetti",
+"ti": "Chuveiro elétrico digital",
+"mo": "Lorenzetti Acqua Century Digital 127/220 V",
+"c": "E1",
+"s": "Temperatura da água passou de 58 °C; aquecimento desativado por segurança.",
+"k": [
+"Água de entrada já quente, de aquecedor solar ou gás.",
+"Vazão muito baixa.",
+"Potência selecionada alta demais."
+],
+"v": [
+"Fechar registro e aguardar esfriar.",
+"Aumentar vazão de água.",
+"Reduzir temperatura no painel.",
+"Reativar uma vez."
+],
+"e": "O eletricista mede a tensão do circuito exclusivo, e confere DR de 30 mA e aterramento, sem abrir.",
+"q": "Se E1 voltar com água fria de entrada e vazão normal.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Garen",
+"ti": "Portão eletrônico (central)",
+"mo": "Garen central TSi PRO",
+"c": "Ea",
+"s": "Erro de encoder: central não lê a posição ou movimento do motor.",
+"k": [
+"Cabo ou conector do encoder solto ou danificado.",
+"Encoder com falha.",
+"Motor travado ou portão pesado."
+],
+"v": [
+"Afastar pessoas do portão.",
+"Não forçar a folha.",
+"Desligar disjuntor do portão.",
+"Anotar Ea."
+],
+"e": "O eletricista mede só alimentação no quadro, conforme etiqueta 127/220 V; encoder ou motor: instalador ou assistência, sem abrir central.",
+"q": "Se Ea voltar após desligar e religar uma vez: chamar instalador ou assistência Garen.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Garen",
+"ti": "Portão eletrônico (central)",
+"mo": "Garen central TSi PRO",
+"c": "Eb",
+"s": "Sensor tamper acionado: central detectou abertura ou violação da caixa.",
+"k": [
+"Tampa da caixa aberta ou mal fechada.",
+"Sensor tamper desajustado.",
+"Fiação do sensor com mau contato."
+],
+"v": [
+"Não mexer dentro da central.",
+"Ver por fora se tampa está fechada.",
+"Desligar disjuntor.",
+"Anotar Eb."
+],
+"e": "O eletricista mede só alimentação no quadro, conforme etiqueta; tamper interno: instalador ou assistência, sem abrir central.",
+"q": "Se Eb continuar com tampa fechada por fora: chamar instalador ou assistência Garen.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Garen",
+"ti": "Portão eletrônico (central)",
+"mo": "Garen central TSi PRO",
+"c": "Ec",
+"s": "Relé ou sensor térmico acionado: proteção de temperatura do motor ou central atuou.",
+"k": [
+"Portão pesado ou travando forçando motor.",
+"Uso repetido sem pausa.",
+"Relé térmico ou motor com falha."
+],
+"v": [
+"Parar de comandar o portão.",
+"Afastar pessoas.",
+"Ver obstáculo visível sem forçar.",
+"Aguardar esfriar."
+],
+"e": "O eletricista mede a alimentação no quadro, e corrente externa do motor com alicate, em A, comparando etiqueta; interno: assistência.",
+"q": "Se Ec voltar após esfriar ou portão estiver pesado: chamar instalador ou assistência Garen.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Garen",
+"ti": "Portão eletrônico (central)",
+"mo": "Garen central TSi PRO",
+"c": "Ed",
+"s": "Erro do sensor de temperatura da central.",
+"k": [
+"Sensor de temperatura com falha.",
+"Mau contato interno.",
+"Central superaquecida por ventilação bloqueada."
+],
+"v": [
+"Não comandar repetido.",
+"Ver se caixa está no sol ou abafada, por fora.",
+"Desligar disjuntor.",
+"Anotar Ed."
+],
+"e": "O eletricista mede só alimentação no quadro, conforme etiqueta; sensor interno: instalador ou assistência, sem abrir central.",
+"q": "Se Ed voltar com caixa ventilada e fria: chamar instalador ou assistência Garen.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "SMS",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "SMS Mirage MR1000S/MR2000S/MR3000S 220 V",
+"c": "14",
+"s": "Curto-circuito no inversor interno do nobreak.",
+"k": [
+"Falha interna do inversor.",
+"Curto na saída ou carga ligada.",
+"Placa de potência danificada."
+],
+"v": [
+"Desligar cargas.",
+"Desligar nobreak pelo painel conforme manual.",
+"Desconectar cabo da tomada.",
+"Não abrir, bateria tem energia."
+],
+"e": "O eletricista mede só tensão da tomada de entrada, comparando etiqueta 220 V; inversor interno: assistência SMS, sem abrir.",
+"q": "Sempre com 14: chamar assistência SMS; não religar repetido.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "SMS",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "SMS Mirage MR1000S/MR2000S/MR3000S 220 V",
+"c": "27",
+"s": "Tensão alta na bateria interna do nobreak.",
+"k": [
+"Bateria no fim da vida.",
+"Carregador interno com falha.",
+"Módulo de baterias incompatível."
+],
+"v": [
+"Desligar nobreak pelo painel conforme manual.",
+"Desconectar cabo da tomada.",
+"Não abrir nem trocar bateria por conta."
+],
+"e": "O eletricista mede só tensão da tomada de entrada, comparando etiqueta 220 V; bateria ou carregador internos: assistência SMS.",
+"q": "Sempre com 27: chamar assistência SMS após desligar e desconectar.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "SMS",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "SMS Mirage MR1000S/MR2000S/MR3000S 220 V",
+"c": "41",
+"s": "Temperatura alta interna do nobreak.",
+"k": [
+"Saídas de ar obstruídas.",
+"Ambiente quente ou abafado.",
+"Ventilador interno com falha."
+],
+"v": [
+"Retirar objeto que bloqueia ventilação externa.",
+"Reduzir cargas.",
+"Aguardar esfriar.",
+"Anotar se 41 voltar."
+],
+"e": "O eletricista mede só tensão da tomada de entrada, comparando etiqueta 220 V; ventilador interno: assistência SMS, sem abrir.",
+"q": "Se 41 voltar com ventilação livre e ambiente fresco: chamar assistência SMS.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "SMS",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "SMS Mirage MR1000S/MR2000S/MR3000S 220 V",
+"c": "43",
+"s": "Sobrecarga: carga ligada acima da potência do nobreak.",
+"k": [
+"Equipamentos demais na saída.",
+"Carga com pico alto.",
+"Nobreak menor que a carga."
+],
+"v": [
+"Retirar excesso de carga da saída.",
+"Deixar só o essencial.",
+"Ver se 43 some.",
+"Não ligar motor ou forno."
+],
+"e": "O eletricista mede a tensão da tomada, e corrente externa da carga com alicate, em A, comparando etiqueta; interno: assistência.",
+"q": "Se 43 continuar com carga abaixo da etiqueta: chamar assistência SMS.",
+"u": true,
+"ux": "Após retirar excesso e código sumir."
+},
+{
+"ma": "ABB",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "ABB Terra AC wallbox portfólio IEC",
+"c": "0x0002",
+"s": "Corrente residual detectada: fuga de corrente para terra no circuito de carga.",
+"k": [
+"Fuga no cabo ou veículo.",
+"Umidade ou dano no conector.",
+"Falha interna de detecção."
+],
+"v": [
+"Não tocar cabo ou conector danificado ou molhado.",
+"Desligar disjuntor do carregador.",
+"Anotar código.",
+"Não religar repetido."
+],
+"e": "O eletricista qualificado mede só alimentação e terra no quadro; fuga dentro do wallbox ou veículo: assistência ABB, sem abrir.",
+"q": "Sempre com 0x0002: chamar assistência ABB ou eletricista qualificado.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "ABB",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "ABB Terra AC wallbox portfólio IEC",
+"c": "0x0004",
+"s": "PE em falta ou neutro e fase trocados na alimentação.",
+"k": [
+"Terra (PE) não ligado ou rompido.",
+"Fase e neutro invertidos.",
+"Ligação errada no quadro."
+],
+"v": [
+"Não usar o carregador.",
+"Desligar disjuntor do carregador.",
+"Anotar código.",
+"Não abrir wallbox."
+],
+"e": "O eletricista qualificado confere no quadro fase, neutro e terra, conforme etiqueta; ligação interna: assistência ou instalador qualificado.",
+"q": "Sempre com 0x0004: chamar eletricista qualificado ou assistência ABB.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "ABB",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "ABB Terra AC wallbox portfólio IEC",
+"c": "0x0008",
+"s": "Sobretensão: tensão de alimentação acima do limite do carregador.",
+"k": [
+"Rede alta na rua.",
+"Ligação em tensão errada.",
+"Neutro com mau contato elevando tensão."
+],
+"v": [
+"Desligar disjuntor do carregador.",
+"Anotar código e horário.",
+"Não religar repetido.",
+"Ver se outros aparelhos afetados."
+],
+"e": "O eletricista mede a tensão de alimentação no quadro, comparando com etiqueta; fora da faixa, não religar.",
+"q": "Se 0x0008 voltar com tensão normal no quadro: chamar assistência ABB.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "ABB",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "ABB Terra AC wallbox portfólio IEC",
+"c": "0x0010",
+"s": "Subtensão: tensão de alimentação abaixo do limite do carregador.",
+"k": [
+"Rede baixa ou queda de energia.",
+"Cabo longo ou fino com queda de tensão.",
+"Mau contato na alimentação."
+],
+"v": [
+"Anotar código e horário.",
+"Ver se há energia normal na casa.",
+"Aguardar rede normalizar.",
+"Não religar repetido."
+],
+"e": "O eletricista mede a tensão de alimentação no quadro, comparando com etiqueta; mau contato interno: assistência ou instalador.",
+"q": "Se 0x0010 voltar com tensão normal no quadro: chamar assistência ABB.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Komeco",
+"ti": "Ar-condicionado split",
+"mo": "Komeco split high-wall linhas LX-HX",
+"c": "E1",
+"s": "Falha no sensor de temperatura do condensador (unidade externa).",
+"k": [
+"Sensor desconectado, aberto ou em curto.",
+"Sensor descalibrado.",
+"Placa principal não reconhece sensor."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar.",
+"Não abrir unidades."
+],
+"e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta, tolerância ±5% do manual.",
+"q": "Se E1 voltar após reset de 5 minutos: chamar assistência Komeco.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Komeco",
+"ti": "Ar-condicionado split",
+"mo": "Komeco split high-wall linhas LX-HX",
+"c": "E2",
+"s": "Falha no sensor de temperatura ambiente.",
+"k": [
+"Sensor desconectado, aberto ou em curto.",
+"Sensor descalibrado.",
+"Placa principal não reconhece sensor."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Religar uma vez.",
+"Anotar código se voltar.",
+"Não abrir unidades."
+],
+"e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta, tolerância ±5% do manual.",
+"q": "Se E2 voltar após reset de 5 minutos: chamar assistência Komeco.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Komeco",
+"ti": "Ar-condicionado split",
+"mo": "Komeco split high-wall linhas LX-HX",
+"c": "E3",
+"s": "Falha no sensor de temperatura do evaporador (unidade interna).",
+"k": [
+"Sensor desconectado, aberto ou em curto.",
+"Sensor descalibrado.",
+"Placa principal não reconhece sensor."
+],
+"v": [
+"Desligar disjuntor 5 minutos.",
+"Limpar filtro.",
+"Religar uma vez.",
+"Anotar código se voltar."
+],
+"e": "Só a assistência técnica mexe em sensor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta, tolerância ±5% do manual.",
+"q": "Se E3 voltar após reset e filtro limpo: chamar assistência Komeco.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Komeco",
+"ti": "Ar-condicionado split",
+"mo": "Komeco split high-wall linhas LX-HX",
+"c": "E5",
+"s": "Falha no motor ventilador da unidade interna.",
+"k": [
+"Turbina travada ou pesada.",
+"Motor ventilador com baixa rotação.",
+"Placa não recebe sinal de rotação."
+],
+"v": [
+"Desligar no controle e no disjuntor.",
+"Ver obstrução visível sem abrir.",
+"Religar uma vez.",
+"Anotar ruído."
+],
+"e": "Só a assistência técnica mexe em motor ou placa. O eletricista só mede a alimentação no quadro conforme etiqueta, tolerância ±5% do manual.",
+"q": "Se E5 voltar, fizer ruído ou turbina não girar: chamar assistência Komeco.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "GoodWe",
+"ti": "Inversor solar",
+"mo": "GoodWe série MT G2 GW30KLV-MT/GW35KLV-MT/GW50KLV-MT",
+"c": "03",
+"s": "Falha Fac: frequência da rede fora do limite do inversor.",
+"k": [
+"Rede instável ou fora da faixa.",
+"Ligação CA com mau contato.",
+"Configuração de país ou rede errada."
+],
+"v": [
+"Anotar código e horário.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar rede normalizar.",
+"Não abrir inversor."
+],
+"e": "O eletricista mede a tensão e frequência da rede no quadro e Hz, conforme etiqueta; configuração interna: assistência ou integrador.",
+"q": "Se 03 voltar com rede normal no quadro: chamar integrador ou assistência GoodWe.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "GoodWe",
+"ti": "Inversor solar",
+"mo": "GoodWe série MT G2 GW30KLV-MT/GW35KLV-MT/GW50KLV-MT",
+"c": "14",
+"s": "Falha de isolamento: resistência baixa entre painéis e terra.",
+"k": [
+"Cabo CC danificado encostando.",
+"Umidade ou conector molhado.",
+"Painel ou aterramento com defeito."
+],
+"v": [
+"Não tocar cabos ou conectores.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"As placas de sol geram energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em isolamento ou string. O eletricista só mede a rede no quadro conforme etiqueta, sem medir string energizada.",
+"q": "Sempre com 14: chamar integrador ou assistência GoodWe; não religar repetido.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "GoodWe",
+"ti": "Inversor solar",
+"mo": "GoodWe série MT G2 GW30KLV-MT/GW35KLV-MT/GW50KLV-MT",
+"c": "15",
+"s": "Falha do VAC: tensão da rede fora do limite do inversor.",
+"k": [
+"Rede alta ou baixa na rua.",
+"Cabo CA longo ou fino.",
+"Neutro ou terra com mau contato."
+],
+"v": [
+"Anotar código e horário.",
+"Conferir disjuntor CA externo ligado.",
+"Aguardar rede normalizar.",
+"Não abrir inversor."
+],
+"e": "O eletricista mede a tensão da rede no quadro, comparando com etiqueta 220 V trifásico; ligação interna: integrador ou assistência.",
+"q": "Se 15 voltar com tensão normal no quadro: chamar integrador ou assistência GoodWe.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "GoodWe",
+"ti": "Inversor solar",
+"mo": "GoodWe série MT G2 GW30KLV-MT/GW35KLV-MT/GW50KLV-MT",
+"c": "17",
+"s": "Sobretensão fotovoltaica: tensão dos painéis acima do limite do inversor.",
+"k": [
+"Painéis demais em série na string.",
+"Manhã fria elevando tensão.",
+"Medição ou circuito interno com falha."
+],
+"v": [
+"Não mexer na string.",
+"Desligar os disjuntores externos, CA e CC, se der para fazer com segurança.",
+"As placas de sol geram energia mesmo sem rede: chame um profissional."
+],
+"e": "Só profissional habilitado mexe em string ou MPPT. Máximo 800 V CC nos modelos LV do manual, sem medir string energizada.",
+"q": "Sempre com 17: chamar integrador ou assistência GoodWe; não religar repetido.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Rinnai",
+"ti": "Aquecedor de água a gás",
+"mo": "Rinnai REU-E170/171 FEH e REU-E210/211 FEH",
+"c": "10",
+"s": "Problema na ventoinha ou obstrução no fluxo de exaustão: o aquecedor desliga por segurança.",
+"k": [
+"Chaminé ou duto obstruído ou terminal bloqueado.",
+"Ventoinha com defeito ou conector.",
+"Vento forte retornando pela exaustão."
+],
+"v": [
+"PERIGO GÁS/CO: não insista ligando.",
+"Feche a torneira quente, veja de fora se a saída da chaminé está tampada e se o ambiente está ventilado.",
+"Cheiro de gás = feche o registro, ventile, não acenda luz ou fósforo."
+],
+"e": "O eletricista só confere tomada ou terra e tensão 127/220 V conforme chave seletora; NÃO abrir o aquecedor nem mexer em gás ou chaminé — isso é assistência credenciada Rinnai.",
+"q": "Se o 10 voltar uma vez após fechar e reabrir a torneira, ou houver cheiro de gás ou fumaça.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Rinnai",
+"ti": "Aquecedor de água a gás",
+"mo": "Rinnai REU-E170/171 FEH e REU-E210/211 FEH",
+"c": "11",
+"s": "Ao ligar não acende: falta de gás após 3 tentativas de ignição.",
+"k": [
+"Registro de gás fechado ou botijão ou rede sem gás.",
+"Tipo de gás diferente do da etiqueta.",
+"Ignição ou válvula de gás com defeito."
+],
+"v": [
+"Confira só por fora: registro de gás aberto, há gás em outro ponto, torneira quente aberta.",
+"PERIGO: se sentir cheiro de gás, pare, feche o registro, ventile e não tente reacender."
+],
+"e": "O eletricista só mede a alimentação ou terra na tomada; pressão de gás, ignição e válvula só com técnico credenciado em gás, nunca abrir o aparelho.",
+"q": "Se houver gás e registro aberto e mesmo assim o 11 repetir.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Rinnai",
+"ti": "Aquecedor de água a gás",
+"mo": "Rinnai REU-E170/171 FEH e REU-E210/211 FEH",
+"c": "12",
+"s": "Em uso desliga por falta de gás: a chama apaga durante o banho ou uso.",
+"k": [
+"Gás acabando ou pressão caindo com outros aparelhos ligados.",
+"Registro parcialmente fechado.",
+"Sensor de chama ou válvula falhando."
+],
+"v": [
+"Veja se outro aparelho a gás também apaga e se o registro está totalmente aberto.",
+"Não fique religando várias vezes.",
+"Cheiro de gás = registro fechado e ambiente ventilado."
+],
+"e": "O eletricista não mede gás: só alimentação ou terra externa. Pressão e estanqueidade da rede de gás são do credenciado ou concessionária.",
+"q": "Se o 12 voltar com gás normal, ou apagar sempre no mesmo tempo de uso.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Rinnai",
+"ti": "Aquecedor de água a gás",
+"mo": "Rinnai REU-E170/171 FEH e REU-E210/211 FEH",
+"c": "14",
+"s": "Fusível rompido ou termostato de segurança aberto: proteção térmica atuou.",
+"k": [
+"Superaquecimento do trocador.",
+"Pouca vazão de água com temperatura alta.",
+"Termostato ou fusível térmico aberto por defeito."
+],
+"v": [
+"Não tente usar: feche a torneira quente, deixe esfriar e anote se a água estava saindo muito quente ou com pouca vazão.",
+"Não abra a tampa para trocar fusível."
+],
+"e": "O eletricista só confere tomada ou terra sem abrir o aquecedor; fusível ou termostato internos e causa do superaquecimento são da assistência credenciada.",
+"q": "Sempre que o 14 aparecer; é proteção térmica, não reset de usuário.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Rinnai",
+"ti": "Aquecedor de água a gás",
+"mo": "Rinnai REU-E170/171 FEH e REU-E210/211 FEH",
+"c": "16",
+"s": "Alta temperatura da água, acima de 97 °C: risco de queimadura e dano ao trocador.",
+"k": [
+"Vazão de água muito baixa para a potência.",
+"Sensor ou modulação de chama descontrolada.",
+"Incrustação no trocador."
+],
+"v": [
+"PERIGO QUEIMADURA: feche a torneira quente com cuidado, não abra chuveiro para testar na pele e deixe esfriar.",
+"Confira se a vazão estava fraca."
+],
+"e": "O eletricista só mede a alimentação ou terra externa; modulação, sensor e trocador só com assistência credenciada Rinnai.",
+"q": "Se o 16 aparecer uma vez, mesmo que depois volte ao normal.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Schneider",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "Schneider Altistart 22 (ATS22)",
+"c": "OCF",
+"s": "Sobrecorrente do motor: a corrente passou do limite ajustado (OId/OIt) em regime.",
+"k": [
+"Motor travado ou sobrecarga mecânica.",
+"Ajuste In/OId errado para o motor.",
+"Curto ou fuga no cabo ou motor."
+],
+"v": [
+"Não fique resetando: anote se a máquina travou, fazia barulho ou cheiro de queimado e desligue o comando.",
+"Veja por fora se a carga está presa."
+],
+"e": "O eletricista qualificado, com quadro desenergizado para inspeção, mede a tensão das fases e confere ajustes In/UIn com a placa do motor; isolamento do motor só com instrumento e procedimento seguro.",
+"q": "Se o OCF voltar sem causa mecânica clara ou houver cheiro ou aquecimento.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Schneider",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "Schneider Altistart 22 (ATS22)",
+"c": "OHF",
+"s": "Superaquecimento detectado na soft-starter: temperatura interna acima do limite.",
+"k": [
+"Ventilação do painel obstruída ou poeira.",
+"Partidas seguidas em pouco tempo.",
+"Soft-starter subdimensionada ou ventilador parado."
+],
+"v": [
+"PERIGO SUPERAQUECIMENTO: não religue quente.",
+"Veja por fora se as grades do painel estão tampadas e se houve muitas partidas seguidas.",
+"Espere esfriar."
+],
+"e": "O eletricista confere ventilação, temperatura do painel e dimensionamento x corrente do motor, sem abrir a soft-starter; troca ou reparo interno é assistência Schneider.",
+"q": "Se o OHF voltar após esfriar e limpar a ventilação externa do painel.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Schneider",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "Schneider Altistart 22 (ATS22)",
+"c": "GrdF",
+"s": "Corrente de fuga para a terra detectada na saída ou motor.",
+"k": [
+"Isolamento do motor ou cabo danificado.",
+"Umidade dentro do motor ou caixa de ligação.",
+"Ajuste Grdd/Grdt incompatível."
+],
+"v": [
+"PERIGO FUGA/CHOQUE: não resete para insistir, não toque em carcaça metálica descalço ou molhado e desligue o disjuntor do circuito."
+],
+"e": "O eletricista qualificado mede, desenergizado, isolamento motor ou cabo e continuidade do terra; nunca anular a proteção de fuga para voltar a rodar.",
+"q": "Sempre, antes de nova partida, se a fuga não for umidade externa evidente já corrigida.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Schneider",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "Schneider Altistart 22 (ATS22)",
+"c": "PHF",
+"s": "Perda de uma fase da rede de alimentação.",
+"k": [
+"Fusível ou disjuntor de uma fase aberto.",
+"Mau contato em contator ou borne.",
+"Falta de fase da concessionária."
+],
+"v": [
+"Veja se outras máquinas trifásicas também pararam e se algum disjuntor caiu.",
+"Não tente partir o motor monofásico, ele pode queimar."
+],
+"e": "O eletricista mede a tensão fase-fase na entrada da soft-starter e confere fusíveis ou contator; corrigir mau contato só desenergizado.",
+"q": "Se as três fases estiverem presentes na entrada e o PHF persistir.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Schneider",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "Schneider Altistart 22 (ATS22)",
+"c": "USF",
+"s": "Subtensão ou ausência de tensão de rede para partir ou rodar.",
+"k": [
+"Rede baixa ou desligada.",
+"Contator, fusível ou disjuntor aberto entre rede e soft-starter.",
+"Ajuste Ubd/Ubt fora da rede real."
+],
+"v": [
+"Confira se há energia no local e se o disjuntor do quadro está ligado.",
+"Anote se foi queda geral.",
+"Não force partidas repetidas com rede fraca."
+],
+"e": "O eletricista mede a tensão na entrada e confere dispositivos de seccionamento; ajuste de parâmetros só por profissional que conhece a aplicação.",
+"q": "Se a tensão medida estiver normal e estável e o USF continuar.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Brastemp",
+"ti": "Lavadora de roupas frontal",
+"mo": "Brastemp BNF15ASANA frontal 15 kg 127 V",
+"c": "Sd / SUD",
+"s": "Excesso de espuma: a lavadora entra em rotina de redução de espuma.",
+"k": [
+"Sabão em excesso ou inadequado para frontal.",
+"Sabão caseiro ou orgânico que espuma muito.",
+"Resíduo de sabão de lavagens anteriores."
+],
+"v": [
+"Deixe a rotina terminar sem abrir a porta à força.",
+"Na próxima, reduza o sabão e use o indicado para frontal.",
+"Se vazar espuma, desligue da tomada com mãos secas."
+],
+"e": "O eletricista só confere tomada ou terra se houver vazamento perto de parte elétrica; espuma em si não é defeito elétrico.",
+"q": "Se Sd/SUD repetir mesmo com pouco sabão correto, ou houver vazamento.",
+"u": true,
+"ux": "Deixando a rotina de redução de espuma terminar."
+},
+{
+"ma": "Brastemp",
+"ti": "Lavadora de roupas frontal",
+"mo": "Brastemp BNF15ASANA frontal 15 kg 127 V",
+"c": "Lo FL / F8 E1",
+"s": "Erro no fornecimento de água: entra pouca ou nenhuma água (display alterna Lo/FL ou F8/E1; também F08/E01).",
+"k": [
+"Torneiras quente ou fria fechadas.",
+"Mangueira dobrada ou tela da válvula entupida.",
+"Válvula de entrada com defeito."
+],
+"v": [
+"Confira as duas torneiras abertas, mangueiras sem dobra e se há água na casa.",
+"Feche a torneira antes de soltar qualquer mangueira."
+],
+"e": "O eletricista mede 127 V na tomada (faixa do manual 106–132 V) e terra; válvula interna e placa são assistência Brastemp, não abrir a máquina.",
+"q": "Se houver água e torneiras abertas e o código voltar após reiniciar o ciclo.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Brastemp",
+"ti": "Lavadora de roupas frontal",
+"mo": "Brastemp BNF15ASANA frontal 15 kg 127 V",
+"c": "F9 E1",
+"s": "Erro no sistema de bomba de drenagem: não drena direito (também F09/E01).",
+"k": [
+"Mangueira de drenagem dobrada ou entupida ou alta demais.",
+"Objeto ou moeda na bomba ou filtro.",
+"Bomba de drenagem com defeito."
+],
+"v": [
+"Veja por fora a mangueira de saída sem dobra e o ralo livre.",
+"Não force a porta com água dentro.",
+"O manual diz que ela drena por 8 min com porta travada."
+],
+"e": "O eletricista só confere alimentação ou terra e se há vazamento; bomba interna só assistência, principalmente com água dentro.",
+"q": "Se, após a drenagem de 8 min e reinício, o F9 E1 voltar.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Brastemp",
+"ti": "Lavadora de roupas frontal",
+"mo": "Brastemp BNF15ASANA frontal 15 kg 127 V",
+"c": "F5 E2",
+"s": "A porta não trava no início do ciclo (também F05/E02).",
+"k": [
+"Porta mal fechada ou roupa presa na vedação.",
+"Trava da porta com defeito.",
+"Objeto no cesto impedindo o fechamento."
+],
+"v": [
+"Cancele pelo Ligar/Desligar, abra, tire roupa presa na borracha e feche firme até o clique.",
+"Não force a porta nem segure com peso."
+],
+"e": "O eletricista só mede tomada ou terra; trava e placa são assistência — nunca anular trava de porta de lavadora frontal.",
+"q": "Se a porta fechar livre e mesmo assim não travar em nova tentativa.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Brastemp",
+"ti": "Lavadora de roupas frontal",
+"mo": "Brastemp BNF15ASANA frontal 15 kg 127 V",
+"c": "rL",
+"s": "Carga detectada no cesto durante o ciclo Limpar a Lavadora: esse ciclo é sem roupa.",
+"k": [
+"Roupa esquecida dentro.",
+"Peça pequena presa no cesto.",
+"Sensor de carga lendo errado (raro)."
+],
+"v": [
+"Retire as peças do cesto e reinicie o Limpar a Lavadora vazio, como manda o manual."
+],
+"e": "O eletricista não precisa medir nada se for só roupa esquecida; se repetir vazia, é sensor ou placa de assistência.",
+"q": "Se rL voltar com o cesto comprovadamente vazio.",
+"u": true,
+"ux": "Após retirar a carga e reiniciar o ciclo vazio."
+},
+{
+"ma": "NHS",
+"ti": "Nobreak line-interactive senoidal",
+"mo": "NHS Compact Plus 4 Senoidal 1000VA e 1400VA bivolt",
+"c": "LED atenção piscando 1x",
+"s": "Tensão da rede elétrica baixa ou ausente: nobreak em bateria ou sem rede válida.",
+"k": [
+"Falta de energia ou rede muito baixa.",
+"Fusível de entrada aberto.",
+"Plugue ou tomada sem contato."
+],
+"v": [
+"Veja se há luz no local, plugue firme e se o LED volta ao normal quando a rede retorna.",
+"Salve o trabalho, a autonomia é curta."
+],
+"e": "O eletricista mede a tensão na tomada (120/220 V conforme modelo) e terra; NÃO abrir o nobreak — bateria interna continua energizada mesmo fora da tomada.",
+"q": "Se houver rede normal na tomada e o 1x persistir, ou fusível abrir de novo.",
+"u": false,
+"ux": "Só o tempo de salvar e desligar com segurança."
+},
+{
+"ma": "NHS",
+"ti": "Nobreak line-interactive senoidal",
+"mo": "NHS Compact Plus 4 Senoidal 1000VA e 1400VA bivolt",
+"c": "LED atenção piscando 2x",
+"s": "Nobreak sem carga nas tomadas de saída.",
+"k": [
+"Equipamentos desligados ou fora das tomadas do nobreak.",
+"Sensor de carga mínima atuando.",
+"Cabo de saída solto."
+],
+"v": [
+"Confira se o computador ou roteador está ligado nas tomadas de saída do nobreak, não na tomada comum.",
+"Não ligue carga pesada só para testar."
+],
+"e": "O eletricista confere se há tensão de saída com carga conhecida leve e terra da tomada; não abrir o nobreak.",
+"q": "Se houver carga ligada nas saídas e o 2x continuar.",
+"u": true,
+"ux": "Se for só ausência de carga; corrija a ligação."
+},
+{
+"ma": "NHS",
+"ti": "Nobreak line-interactive senoidal",
+"mo": "NHS Compact Plus 4 Senoidal 1000VA e 1400VA bivolt",
+"c": "LED atenção piscando 3x",
+"s": "Tensão da rede elétrica alta para o nobreak.",
+"k": [
+"Rede acima da faixa do modelo.",
+"Nobreak 120 V ligado em 220 V ou seleção errada.",
+"Neutro com problema elevando a tensão."
+],
+"v": [
+"Desligue cargas sensíveis se a luz estiver forte ou piscando e confira a etiqueta de tensão do nobreak x tomada.",
+"Não troque de tomada no escuro sem saber a tensão."
+],
+"e": "O eletricista mede a tensão fase-neutro e terra na tomada e confere neutro do quadro; sobretensão repetida é caso de concessionária ou instalação.",
+"q": "Se a tensão medida estiver normal e o 3x persistir, ou se repetir todo dia.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "NHS",
+"ti": "Nobreak line-interactive senoidal",
+"mo": "NHS Compact Plus 4 Senoidal 1000VA e 1400VA bivolt",
+"c": "LED atenção piscando 4x",
+"s": "Excesso de carga nas tomadas de saída (sincronizado com a campainha).",
+"k": [
+"Equipamento pesado demais para 1000/1400VA.",
+"Impressora laser, aquecedor ou motor ligado no nobreak.",
+"Curto em um equipamento da saída."
+],
+"v": [
+"PERIGO SOBRECARGA: retire o excesso de carga na hora, deixe só o essencial e veja se o apito para.",
+"Cheiro de queimado = desligue tudo da tomada."
+],
+"e": "O eletricista soma a potência das cargas x etiqueta do nobreak e mede corrente de saída sem abrir o aparelho; curto em carga deve ser isolado um a um.",
+"q": "Se o 4x voltar com carga leve e conhecida, ou houver aquecimento ou cheiro.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "NHS",
+"ti": "Nobreak line-interactive senoidal",
+"mo": "NHS Compact Plus 4 Senoidal 1000VA e 1400VA bivolt",
+"c": "LED atenção piscando 5x",
+"s": "Bateria descarregada; LED atenção aceso direto indica bateria sem autonomia.",
+"k": [
+"Ficou muito tempo em bateria.",
+"Bateria velha ou sem capacidade.",
+"Nobreak desligado da rede por mais de 3 meses."
+],
+"v": [
+"Deixe ligado na rede para recarregar (manual pede 12 h na instalação) sem carga pesada.",
+"Se a autonomia continuar quase zero, a bateria provavelmente acabou."
+],
+"e": "O eletricista só confere rede ou terra na entrada; troca de bateria interna é assistência NHS — não abrir, há energia armazenada e risco de curto.",
+"q": "Se após recarga completa o 5x/aceso voltar ou desligar em segundos sem rede.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "WEG",
+"ti": "Carregador de carro elétrico portátil (modo 2)",
+"mo": "WEG WEMOB-EASY portátil modo 2",
+"c": "LED vermelho grupo fonte doméstica 1 piscada",
+"s": "Sem terra de proteção (PE) ou inversão fase ou neutro na tomada.",
+"k": [
+"Tomada sem PE ligado ou rompido.",
+"Fase e neutro invertidos em rede monofásica.",
+"Tomada degradada."
+],
+"v": [
+"PERIGO FUGA/CHOQUE: não carregue e nunca desative o monitoramento de terra para insistir.",
+"Anote ícone ou piscadas e use só outra tomada aterrada conhecida."
+],
+"e": "O eletricista qualificado mede no quadro ou tomada tensão e confere PE, fase e neutro; não abrir o carregador.",
+"q": "Sempre antes de novo uso naquela tomada; se repetir em tomada aterrada correta, assistência WEG.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "WEG",
+"ti": "Carregador de carro elétrico portátil (modo 2)",
+"mo": "WEG WEMOB-EASY portátil modo 2",
+"c": "LED vermelho grupo fonte doméstica 2 piscadas",
+"s": "Subtensão: tensão de alimentação abaixo do limite (manual cita verificar abaixo de 90 VCA).",
+"k": [
+"Rede baixa ou sobrecarregada.",
+"Cabo fino ou longo com queda.",
+"Mau contato na tomada."
+],
+"v": [
+"Pare a recarga pelo veículo, desligue outras cargas pesadas e anote horário.",
+"Não use extensão ou adaptador."
+],
+"e": "O eletricista mede a tensão da tomada com e sem carga e confere bitola ou mau contato; comparar etiqueta 100–240 V.",
+"q": "Se voltar com tensão normal medida ou houver aquecimento da tomada.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "WEG",
+"ti": "Carregador de carro elétrico portátil (modo 2)",
+"mo": "WEG WEMOB-EASY portátil modo 2",
+"c": "LED vermelho grupo fonte doméstica 3 piscadas",
+"s": "Sobretensão: tensão de alimentação acima do limite (manual cita verificar acima de 280 VCA).",
+"k": [
+"Rede alta da concessionária.",
+"Neutro com mau contato elevando tensão.",
+"Ligação em tensão errada."
+],
+"v": [
+"Desconecte após encerrar pelo veículo, anote código ou horário e não religue repetido."
+],
+"e": "O eletricista mede a tensão fase-neutro/fase-fase e neutro-terra no quadro; fora da etiqueta, acionar concessionária.",
+"q": "Se voltar com tensão normal no quadro ou repetir em horários diferentes.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "WEG",
+"ti": "Carregador de carro elétrico portátil (modo 2)",
+"mo": "WEG WEMOB-EASY portátil modo 2",
+"c": "LED vermelho grupo veículo 1 piscada",
+"s": "Corrente de fuga à terra detectada (RCM 6 mA CC / 30 mA CA do manual).",
+"k": [
+"Isolação do cabo ou plugue danificada ou úmida ou suja.",
+"Falha de isolação do veículo ou bateria molhada.",
+"Conector com água ou detritos."
+],
+"v": [
+"PERIGO FUGA/CHOQUE: não toque cabo ou conector molhado ou danificado, encerre pelo veículo, desligue o disjuntor e não insista."
+],
+"e": "O eletricista qualificado só confere alimentação/PE no quadro; fuga no cabo ou veículo é assistência WEG/concessionária do VE, sem abrir o carregador.",
+"q": "Sempre com esta piscada, antes de nova recarga.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "APC",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "APC Smart-UPS RC SRC1000/2000/3000 VA XLI/XLICH/XLI-CC 220/230/240 Vca",
+"c": "LEDs Bypass + Overload acesos, alarme contínuo",
+"s": "Sobrecarga: carga acima da máxima; nobreak em bypass e sem bateria se a rede cair.",
+"k": [
+"Equipamentos demais ou pesados na saída.",
+"Impressora laser, motor ou aquecedor.",
+"Nobreak menor que a carga."
+],
+"v": [
+"PERIGO SOBRECARGA: retire já o não essencial até o alarme parar.",
+"Não abra o nobreak nem meça inversor."
+],
+"e": "O eletricista soma W/VA das cargas x etiqueta e mede só tensão de entrada e corrente externa em A; interno é assistência APC.",
+"q": "Se continuar com carga abaixo da etiqueta ou disjuntor de entrada desarmar.",
+"u": false,
+"ux": "Só após retirar excesso e alarme sumir."
+},
+{
+"ma": "APC",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "APC Smart-UPS RC SRC1000/2000/3000 VA XLI/XLICH/XLI-CC 220/230/240 Vca",
+"c": "LED Fault aceso",
+"s": "Falha interna do nobreak detectada.",
+"k": [
+"Falha interna de potência ou controle.",
+"Dano após surto ou sobrecarga.",
+"Ventilação obstruída agravando."
+],
+"v": [
+"Não tente usar: desligue cargas com segurança, desligue o nobreak pelo painel e desconecte da tomada.",
+"Não abra (bateria interna energiza)."
+],
+"e": "O eletricista só mede a tensão ou terra da tomada; falha interna e bateria são assistência APC, nunca medir inversor.",
+"q": "Sempre com Fault aceso.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "APC",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "APC Smart-UPS RC SRC1000/2000/3000 VA XLI/XLICH/XLI-CC 220/230/240 Vca",
+"c": "LED Battery Fault aceso (bipes curtos 1 min, repete 5 h)",
+"s": "Falha no autoteste da bateria: bateria fraca ou fim de vida ou desconectada (piscando = desconectada).",
+"k": [
+"Bateria no fim da vida.",
+"Descarregada após queda longa.",
+"Conector ou módulo de bateria mal encaixado."
+],
+"v": [
+"Deixe recarregar 24 h na rede e faça autoteste pelo botão Test conforme manual.",
+"Salve trabalho, autonomia não é confiável."
+],
+"e": "O eletricista só confere rede ou terra na entrada; troca ou teste de bateria interna é assistência APC, sem abrir nem medir inversor.",
+"q": "Se após 24 h e autoteste o LED voltar, ou piscar indicando desconectada.",
+"u": false,
+"ux": "Só para salvar e desligar."
+},
+{
+"ma": "TS Shara",
+"ti": "Nobreak line-interactive senoidal",
+"mo": "TS Shara UPS Gamer",
+"c": "Problema 1: LED de rede não acende",
+"s": "Nobreak sem rede válida na entrada ou circuit breaker desarmado.",
+"k": [
+"Tomada sem energia ou defeituosa.",
+"Circuit breaker desarmado por sobrecarga.",
+"Plugue mal encaixado ou adaptador."
+],
+"v": [
+"Teste em outra tomada conhecida sem benjamim ou estabilizador.",
+"Se o breaker desarmou, espere 1 min e rearme uma vez só, sem excesso de carga."
+],
+"e": "O eletricista mede a tensão da tomada (115/220 conforme etiqueta) e terra; se breaker redesarmar, investigar sobrecarga externa, sem abrir o nobreak.",
+"q": "Se houver rede normal e LED continuar apagado, ou breaker desarmar de novo.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "TS Shara",
+"ti": "Nobreak line-interactive senoidal",
+"mo": "TS Shara UPS Gamer",
+"c": "Problema 4: entra em modo Bateria sem falta aparente de rede",
+"s": "Nobreak percebendo instabilidade ou mau contato da rede e protegendo a carga.",
+"k": [
+"Pequenas falhas da rede.",
+"Mau contato em disjuntor, emenda ou tomada.",
+"Estabilizador, benjamim ou adaptador na entrada."
+],
+"v": [
+"Ligue direto na tomada, retire adaptadores ou estabilizador e anote se coincide com outro aparelho ligando.",
+"Não abra o nobreak."
+],
+"e": "O eletricista mede a tensão, procura mau contato ou aquecimento no circuito e confere terra; interno ou inversor é assistência TS Shara.",
+"q": "Se repetir com rede estável medida e ligação direta, ou houver cheiro ou aquecimento.",
+"u": true,
+"ux": "Se for instabilidade breve; investigar se repetir."
+},
+{
+"ma": "Bosch",
+"ti": "Aquecedor de água a gás",
+"mo": "Bosch 2400E NG/LP",
+"c": "E9",
+"s": "Limitador de temperatura abriu por superaquecimento (dispara a 104 °C no manual).",
+"k": [
+"Trocador de calor sujo ou incrustado.",
+"Vazão baixa com chama alta.",
+"Conexão ou limitador com defeito."
+],
+"v": [
+"PERIGO SUPERAQUECIMENTO/QUEIMADURA: feche a torneira quente, não resete para insistir e nunca anule o limitador.",
+"Anote se a água saiu muito quente."
+],
+"e": "O eletricista só confere alimentação ou terra externa; limitador, trocador e gás são técnico de gás ou assistência Bosch, sem abrir placa nem medir gás.",
+"q": "Sempre que E9 aparecer, mesmo uma vez.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Bosch",
+"ti": "Aquecedor de água a gás",
+"mo": "Bosch 2400E NG/LP",
+"c": "EA",
+"s": "Sem ionização no tempo de segurança: não detectou chama após 3 tentativas de ignição.",
+"k": [
+"Sem gás ou pressão errada ou ar na tubulação.",
+"Terminal de exaustão bloqueado.",
+"Eletrodo de ionização ou terra com falha."
+],
+"v": [
+"PERIGO GÁS/CO: se houver cheiro de gás, feche o registro, ventile e saia.",
+"Sem cheiro, confira só registro aberto e saída da chaminé livre por fora, sem insistir ligando."
+],
+"e": "O eletricista só mede a alimentação ou terra externa; pressão de gás, eletrodo e válvula só técnico de gás ou assistência Bosch.",
+"q": "Se houver gás e registro aberto e EA repetir, ou qualquer cheiro de gás.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Electrolux",
+"ti": "Geladeira frost free",
+"mo": "Electrolux DF52/DF52X/DFW52/DW52X 127 ou 220 V",
+"c": "E1",
+"s": "Tensão errada: produto 127 V ligado em tomada 220 V.",
+"k": [
+"Tomada 220 V em geladeira 127 V.",
+"Mudança de casa ou circuito sem conferir.",
+"Etiqueta trocada ou ilegível."
+],
+"v": [
+"Desligue da tomada na hora e não religue ali.",
+"Confira a etiqueta de tensão antes de qualquer novo teste."
+],
+"e": "O eletricista mede a tensão da tomada e terra e identifica o circuito; se já ligou em 220 V, placa ou compressor só assistência Electrolux, sem abrir placa.",
+"q": "Sempre após E1, antes de religar, e se não gelar na tensão correta.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Electrolux",
+"ti": "Geladeira frost free",
+"mo": "Electrolux DF52/DF52X/DFW52/DW52X 127 ou 220 V",
+"c": "E4",
+"s": "Erro do sensor de degelo.",
+"k": [
+"Sensor de degelo aberto ou curto ou mau contato.",
+"Gelo excessivo no evaporador.",
+"Placa não lê o sensor."
+],
+"v": [
+"Mantenha portas fechadas, anote se forma gelo visível e se a parte de baixo esquenta.",
+"Desligar 5 min e religar uma vez só."
+],
+"e": "O eletricista só mede a alimentação ou terra na tomada conforme etiqueta; sensor ou placa e degelo interno são assistência Electrolux.",
+"q": "Se E4 voltar após religar uma vez ou a temperatura subir.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Samsung",
+"ti": "Lava-louças",
+"mo": "Samsung lava-louças série DW9000F",
+"c": "LC",
+"s": "Verificação de vazamento: proteção contra vazamento atuou.",
+"k": [
+"Vazamento em mangueira, conexão ou base.",
+"Excesso de espuma transbordando.",
+"Sensor de vazamento molhado ou com defeito."
+],
+"v": [
+"Feche a válvula de água, desligue o disjuntor da lava-louças e não pise em piso molhado perto de tomada.",
+"Não anule a proteção."
+],
+"e": "O eletricista só confere alimentação ou terra com piso seco e disjuntor desligado para inspeção externa; vazamento interno ou sensor é assistência Samsung ou instalador.",
+"q": "Sempre com LC, mesmo sem água visível.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Samsung",
+"ti": "Lava-louças",
+"mo": "Samsung lava-louças série DW9000F",
+"c": "4C",
+"s": "Verificação de abastecimento: entra pouca ou nenhuma água.",
+"k": [
+"Válvula ou torneira fechada ou falta de água.",
+"Mangueira de entrada dobrada ou entupida.",
+"Pressão baixa ou válvula interna com defeito."
+],
+"v": [
+"Confira torneira aberta, água na casa e mangueira sem dobra por fora.",
+"Feche a torneira antes de mexer em conexão."
+],
+"e": "O eletricista mede a tensão ou terra na tomada conforme etiqueta; válvula interna ou placa é assistência Samsung.",
+"q": "Se houver água e torneira aberta e 4C voltar em novo ciclo.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Komeco",
+"ti": "Pressurizador (controlador de pressão)",
+"mo": "Komeco pressostato eletrônico digital PS1500D (AC 127–220 V, máx. 1500 W)",
+"c": "OL",
+"s": "Sobrecarga de corrente da bomba detectada; controlador desliga a bomba.",
+"k": [
+"Bomba travada ou pesada ou maior que o ajuste.",
+"Ajuste F3 abaixo da corrente real.",
+"Curto ou fuga no motor ou cabo."
+],
+"v": [
+"PERIGO SOBRECARGA: desligue o disjuntor, não fique resetando e veja por fora vazamento ou cheiro de queimado.",
+"Nunca anule a proteção."
+],
+"e": "O eletricista qualificado mede a tensão e corrente da bomba em A com alicate externo, comparando etiqueta ou ajuste 5–30 A; motor interno é assistência.",
+"q": "Se OL voltar com corrente dentro da etiqueta ou houver aquecimento ou cheiro.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Komeco",
+"ti": "Pressurizador (controlador de pressão)",
+"mo": "Komeco pressostato eletrônico digital PS1500D (AC 127–220 V, máx. 1500 W)",
+"c": "OP",
+"s": "Sobrepressão: pressão da tubulação atingiu 9 bar (90 mca) e desligou após 3 s.",
+"k": [
+"Registro fechado ou bomba forte demais para a rede.",
+"Pressão de parada mal ajustada.",
+"Válvula de retenção ou tubulação obstruída."
+],
+"v": [
+"Feche o registro geral se houver vazamento, não abra torneira de repente perto do rosto e anote a pressão do display.",
+"Não anule a proteção."
+],
+"e": "O eletricista ou o encanador confere pressão em bar, ajuste e dimensionamento bomba x tubulação; parte interna do controlador é assistência Komeco.",
+"q": "Se OP repetir ou houver vazamento ou estalo na tubulação.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Komeco",
+"ti": "Pressurizador (controlador de pressão)",
+"mo": "Komeco pressostato eletrônico digital PS1500D (AC 127–220 V, máx. 1500 W)",
+"c": "PE",
+"s": "Anomalia do sensor: fio de conexão do sensor solto ou mal conectado.",
+"k": [
+"Conector do sensor solto ou oxidado.",
+"Cabo do sensor danificado.",
+"Sensor de pressão com defeito."
+],
+"v": [
+"Desligue o disjuntor antes de tocar em cabo molhado.",
+"Confira só por fora se há cabo visivelmente solto ou danificado, sem abrir o controlador."
+],
+"e": "O eletricista confere alimentação ou terra com circuito desenergizado para inspeção externa; sensor ou placa internos são assistência Komeco.",
+"q": "Se PE continuar após desligar ou religar uma vez com cabos externos íntegros.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "ABB",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "ABB PSTX30…PSTX1250",
+"c": "P0Fxx",
+"s": "Sobrecarga eletrônica: corrente do motor alta demais por tempo suficiente (EOL).",
+"k": [
+"Carga mecânica pesada ou travada.",
+"Ie/classe de sobrecarga mal ajustados.",
+"Limite de corrente baixo ou rampa longa demais."
+],
+"v": [
+"Não fique resetando: anote se a máquina travou, fez ruído ou cheiro de queimado e desligue o comando."
+],
+"e": "O eletricista qualificado mede a tensão das fases e corrente em A, confere Ie x placa do motor; ajuste de parâmetro só qualificado, sem anular proteção.",
+"q": "Se P0Fxx voltar sem causa mecânica clara ou houver aquecimento.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "ABB",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "ABB PSTX30…PSTX1250",
+"c": "P15xx",
+"s": "Fuga para a terra detectada na saída ou motor (soma das correntes diferente de zero).",
+"k": [
+"Isolamento do motor ou cabo danificado.",
+"Umidade na caixa de ligação do motor.",
+"Falha grave do motor."
+],
+"v": [
+"PERIGO FUGA/CHOQUE: não resete para insistir, não toque carcaça metálica descalço ou molhado e desligue o seccionador."
+],
+"e": "O eletricista qualificado, desenergizado, mede isolamento motor ou cabo e continuidade do terra; nunca anular a proteção de fuga.",
+"q": "Sempre antes de nova partida se a causa não for umidade externa já corrigida e seca.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Lorenzetti",
+"ti": "Chuveiro elétrico digital",
+"mo": "Lorenzetti Acqua Century Digital 127/220 V",
+"c": "E3",
+"s": "Código de situação adversa do modelo digital; manual manda retirar e recolocar o espalhador e, se persistir, avaliação do Serviço Autorizado Lorenzetti.",
+"k": [
+"Espalhador mal encaixado.",
+"Sujeira ou obstrução no espalhador.",
+"Falha interna se voltar após recolocar."
+],
+"v": [
+"Desligue o produto e o disjuntor, retire e recoloque o espalhador conforme item 5.2 do manual, religue o disjuntor e teste uma vez.",
+"Nunca abra a parte elétrica molhado."
+],
+"e": "O eletricista mede a tensão do circuito (127 ou 220 conforme etiqueta), terra e DR de 30 mA; parte interna é assistência Lorenzetti.",
+"q": "Se E3 continuar após recolocar o espalhador uma vez.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Brastemp",
+"ti": "Forno multifuncional com micro-ondas",
+"mo": "Brastemp BMR31 220 V",
+"c": "F4E1 (MW CAVITY TEMP SENSOR)",
+"s": "Falha no sensor de temperatura da cavidade.",
+"k": [
+"Sensor da cavidade com defeito.",
+"Mau contato ou fiação interna.",
+"Placa não lê o sensor."
+],
+"v": [
+"Anote o código, desligue da tomada e não insista usando.",
+"Não abra o forno (micro-ondas)."
+],
+"e": "O eletricista só mede a alimentação ou terra na tomada (220 V, faixa 198 a 242 V do manual); sensor ou placa são Rede Autorizada Brastemp.",
+"q": "Sempre com F4E1 no visor, informando o erro.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Brastemp",
+"ti": "Forno multifuncional com micro-ondas",
+"mo": "Brastemp BMR31 220 V",
+"c": "F2E1 (KEYBOARD)",
+"s": "Falha no painel touch e/ou no botão OK/LIGAR.",
+"k": [
+"Painel touch com defeito ou umidade ou gordura.",
+"Botão OK/LIGAR travado.",
+"Placa de comando."
+],
+"v": [
+"Limpe o painel só por fora com pano seco, desligue da tomada 10 minutos e religue uma vez.",
+"Não abra o forno."
+],
+"e": "O eletricista só mede a alimentação ou terra na tomada (220 V, faixa 198 a 242 V); painel ou placa são Rede Autorizada Brastemp.",
+"q": "Se F2E1 voltar após religar uma vez.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Grundfos",
+"ti": "Pressurizador (bomba de pressurização)",
+"mo": "Grundfos SCALA2",
+"c": "Luz indicadora 4",
+"s": "Funcionamento a seco ou falta de água; bomba para e o reset desta falha é manual.",
+"k": [
+"Caixa ou reservatório vazio ou registro fechado.",
+"Entrada obstruída/ar na sucção.",
+"Vazamento grande esvaziando a linha."
+],
+"v": [
+"Confira água no reservatório e registros abertos por fora.",
+"Só aperte Reset depois de a água voltar, sem ficar resetando a seco."
+],
+"e": "O eletricista ou o encanador confere alimentação conforme etiqueta, pressão em bar e sucção; parte interna é assistência Grundfos.",
+"q": "Se voltar com água e registros abertos, ou houver vazamento.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Grundfos",
+"ti": "Pressurizador (bomba de pressurização)",
+"mo": "Grundfos SCALA2",
+"c": "Luz indicadora 3",
+"s": "Vazamento no sistema detectado pela bomba.",
+"k": [
+"Vazamento em tubulação ou conexão.",
+"Torneira ou caixa acoplada vazando.",
+"Válvula de retenção deixando a pressão cair."
+],
+"v": [
+"Feche o registro geral se houver água vazando, procure vazamento visível e anote se a bomba liga sem ninguém usar água.",
+"Não anule a proteção."
+],
+"e": "O eletricista ou o encanador confere pressão em bar, queda de pressão com tudo fechado e alimentação; parte interna é assistência Grundfos.",
+"q": "Se repetir sem vazamento visível ou a bomba ciclar sem uso.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Lorenzetti",
+"ti": "Aquecedor de água a gás",
+"mo": "Lorenzetti LZ 3700 D GN ou GLP",
+"c": "E2",
+"s": "Circuito de exaustão parcialmente obstruído, exaustor danificado ou chaminé mal dimensionada.",
+"k": [
+"Chaminé ou duto obstruído ou mal dimensionado.",
+"Exaustor com defeito.",
+"Ventilação do ambiente insuficiente."
+],
+"v": [
+"PERIGO GÁS/CO: feche registros de água e gás, retire o plugue e não insista ligando.",
+"Se houver cheiro de gás, ventile e saia."
+],
+"e": "O eletricista só confere alimentação ou terra externa (127/220 bivolt); exaustão, exaustor e gás são Serviço Autorizado Lorenzetti ou técnico de gás, sem medir gás.",
+"q": "Sempre com E2, antes de novo uso.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Lorenzetti",
+"ti": "Aquecedor de água a gás",
+"mo": "Lorenzetti LZ 3700 D GN ou GLP",
+"c": "E5",
+"s": "Aquecimento excessivo da água; aquecedor desliga durante o uso.",
+"k": [
+"Potência ou temperatura selecionada alta demais para a vazão.",
+"Vazão baixa.",
+"Mistura com muita água fria ou desequilíbrio hidráulico."
+],
+"v": [
+"Feche a torneira quente, reduza a potência ou temperatura selecionada e abra de novo uma vez.",
+"PERIGO SUPERAQUECIMENTO: cuidado com água muito quente e nunca anule o limitador."
+],
+"e": "O eletricista só confere alimentação ou terra externa (127/220 bivolt); limitador, sensores e gás são Serviço Autorizado Lorenzetti.",
+"q": "Se E5 voltar com potência reduzida ou a água sair excessivamente quente.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "PPA",
+"ti": "Portão eletrônico (central)",
+"mo": "PPA central Agility Híbrida P08272 rev.0 12/2022, fora de programação (JPROG aberto)",
+"c": "LED SF aceso",
+"s": "Fotocélula de fechamento obstruída.",
+"k": [
+"Objeto, pessoa ou vegetação na frente da fotocélula.",
+"Lente suja ou desalinhada.",
+"Fiação ou sensor com defeito."
+],
+"v": [
+"Retire a obstrução visível, limpe as lentes por fora e não force o fechamento.",
+"Nunca anule a fotocélula."
+],
+"e": "Eletricista ou instalador mede a alimentação da central (100 a 230 V do manual) e sinal da fotocélula; placa é assistência PPA.",
+"q": "Se SF continuar aceso sem obstrução e com lentes limpas.",
+"u": false,
+"ux": "Para fechar; só após liberar a fotocélula."
+},
+{
+"ma": "PPA",
+"ti": "Portão eletrônico (central)",
+"mo": "PPA central Agility Híbrida P08272 rev.0 12/2022, fora de programação (JPROG aberto)",
+"c": "LED MEM piscando",
+"s": "Memória ausente ou com defeito; central entra em modo de funcionamento básico.",
+"k": [
+"Memória EEPROM destacável ausente ou mal encaixada.",
+"Memória com defeito.",
+"Placa da central."
+],
+"v": [
+"Anote o comportamento e não abra a central.",
+"Controles podem não responder como antes no modo básico."
+],
+"e": "Eletricista ou instalador mede a alimentação (100 a 230 V) e confere a memória com a central desenergizada; placa ou memória são assistência PPA.",
+"q": "Sempre com MEM piscando, antes de regravar controles.",
+"u": false,
+"ux": "Só modo básico até assistência."
+},
+{
+"ma": "Brastemp",
+"ti": "Geladeira frost free",
+"mo": "Brastemp BRZ49BB/BRZ49BR e BRR49BR",
+"c": "F:6 (autoteste)",
+"s": "Problema no sensor de degelo indicado no autoteste.",
+"k": [
+"Sensor de degelo aberto ou curto ou mau contato.",
+"Fiação ou conector do sensor.",
+"Módulo não lê o sensor."
+],
+"v": [
+"Mantenha portas fechadas, anote gelo visível e se a parte de baixo esquenta.",
+"Não desmonte a capa do evaporador."
+],
+"e": "O eletricista só mede a alimentação ou terra na tomada conforme etiqueta; sensor ou módulo e degelo interno são assistência Brastemp, sem abrir placa.",
+"q": "Se F:6 aparecer no autoteste ou a temperatura subir.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Electrolux",
+"ti": "Lavadora de roupas frontal / lava e seca",
+"mo": "Electrolux LFB12/LFC12/LSB12/LSC12",
+"c": "EH0",
+"s": "Suprimento de energia elétrica instável.",
+"k": [
+"Oscilação ou queda de tensão da rede.",
+"Mau contato em tomada ou disjuntor.",
+"Circuito compartilhado sobrecarregado."
+],
+"v": [
+"Aguarde a energia normalizar, não use benjamim ou extensão e anote se outras luzes piscam junto."
+],
+"e": "O eletricista mede a tensão na tomada (127 V: 117 a 133 V; 220 V: 202 a 231 V do manual) e terra.",
+"q": "Se EH0 voltar com rede estável medida ou houver aquecimento na tomada.",
+"u": false,
+"ux": "Até a rede normalizar."
+},
+{
+"ma": "Electrolux",
+"ti": "Lavadora de roupas frontal / lava e seca",
+"mo": "Electrolux LFB12/LFC12/LSB12/LSC12",
+"c": "E20",
+"s": "Não drena ou não centrifuga: problema na saída de água ou bomba de drenagem.",
+"k": [
+"Mangueira de saída dobrada ou torcida.",
+"Filtro da bomba de drenagem entupido.",
+"Bomba de drenagem com defeito."
+],
+"v": [
+"Confira a mangueira por fora sem dobra e limpe o filtro da bomba conforme manual, com a máquina desligada da tomada.",
+"Cuidado com água quente residual."
+],
+"e": "O eletricista mede a tensão ou terra na tomada conforme etiqueta; bomba interna ou placa é Serviço Autorizado Electrolux.",
+"q": "Se E20 voltar com mangueira livre e filtro limpo.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "LG",
+"ti": "Lava-louças",
+"mo": "LG: lava-louças do guia oficial de códigos",
+"c": "AE",
+"s": "Vazamento detectado ou enchimento excessivo; máquina drena para proteger aparelho e piso.",
+"k": [
+"Vazamento em mangueira, conexão ou base.",
+"Excesso de espuma por detergente inadequado.",
+"Máquina desnivelada ou porta desalinhada."
+],
+"v": [
+"Feche a válvula de água, desligue o disjuntor e não pise em piso molhado perto de tomada.",
+"Nunca anule a proteção contra vazamento."
+],
+"e": "O eletricista só confere alimentação ou terra com piso seco conforme etiqueta; vazamento interno ou sensor é assistência LG/instalador.",
+"q": "Sempre com AE, mesmo sem água visível no piso.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Fischer",
+"ti": "Cooktop de indução",
+"mo": "Fischer 4Q Smartzone por indução 220 V (29850-71205)",
+"c": "E1",
+"s": "Proteção contra variação de tensão: tensão abaixo do especificado para o produto.",
+"k": [
+"Tensão da rede baixa ou oscilando.",
+"Circuito subdimensionado com queda sob carga.",
+"Mau contato em disjuntor ou conexão."
+],
+"v": [
+"Desligue o disjuntor por alguns minutos e só religue quando a tensão normalizar.",
+"Anote se acontece com outros aparelhos ligados."
+],
+"e": "O eletricista mede a tensão do circuito (220 V) sob carga e confere disjuntor de 32 A e conexões; parte interna é assistência Fischer.",
+"q": "Se E1 persistir com tensão normal medida.",
+"u": false,
+"ux": "Até a tensão normalizar."
+},
+{
+"ma": "Fischer",
+"ti": "Cooktop de indução",
+"mo": "Fischer 4Q Smartzone por indução 220 V (29850-71205)",
+"c": "E3",
+"s": "Excesso de temperatura na área de cocção.",
+"k": [
+"Panela inadequada ou potência excessiva desperdiçando calor.",
+"Panela vazia ou seca sobre a zona.",
+"Ventilação ou cooler obstruído."
+],
+"v": [
+"PERIGO SUPERAQUECIMENTO: desligue a zona, afaste inflamáveis e aguarde esfriar mantendo o cooktop ligado à rede para o cooler funcionar, conforme manual."
+],
+"e": "O eletricista confere alimentação ou terra (220 V) e ventilação do nicho; sensor ou cooler internos são assistência Fischer.",
+"q": "Se E3 voltar com panela adequada e potência normal.",
+"u": false,
+"ux": "Até esfriar."
+},
+{
+"ma": "ABB",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "ABB Terra AC wallbox NA 40/80 A",
+"c": "0x0020",
+"s": "Sobrecorrente: sobrecarga no lado do veículo elétrico.",
+"k": [
+"Veículo pedindo mais que o ajustado.",
+"Cabo ou conector mal encaixado ou danificado.",
+"Ajuste de corrente incompatível com circuito ou veículo."
+],
+"v": [
+"PERIGO SOBRECARGA: encerre a recarga pelo veículo, desligue o disjuntor e não insista.",
+"Não toque cabo ou conector danificado ou molhado."
+],
+"e": "O eletricista qualificado mede a tensão e corrente externa em A no quadro e confere ajuste x circuito; interno ou veículo é assistência ABB/concessionária, sem abrir o wallbox.",
+"q": "Sempre com 0x0020, antes de nova recarga.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Ragtech",
+"ti": "Nobreak line-interactive",
+"mo": "Ragtech One Up Nitro 1400 VA",
+"c": "E15",
+"s": "Sobrecarga: potência consumida pelos equipamentos conectados acima de 100%.",
+"k": [
+"Equipamentos demais ou pesados na saída.",
+"Impressora laser, motor ou aquecedor.",
+"Nobreak menor que a carga."
+],
+"v": [
+"PERIGO SOBRECARGA: retire já o não essencial até o alarme parar.",
+"Não abra o nobreak nem meça inversor."
+],
+"e": "O eletricista soma W/VA das cargas x etiqueta e mede só tensão de entrada e corrente externa em A; interno é assistência Ragtech.",
+"q": "Se continuar com carga abaixo da etiqueta.",
+"u": false,
+"ux": "Só após retirar o excesso."
+},
+{
+"ma": "Eaton",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "Eaton 9PX 700-3000 RT/GRT",
+"c": "Sobrecarga de energia (LED ativo, sinal contínuo)",
+"s": "Requisitos de potência excedem a capacidade do UPS (acima de 100% da potência nominal).",
+"k": [
+"Carga acima da capacidade.",
+"Equipamento com pico de partida.",
+"UPS menor que a carga."
+],
+"v": [
+"PERIGO SOBRECARGA: remova equipamento da saída até o alarme parar.",
+"Pode passar a bypass ou encerrar se a carga aumentar, não abra o UPS."
+],
+"e": "O eletricista soma W/VA das cargas x etiqueta e mede só tensão de entrada; interno ou bateria é assistência Eaton, nunca medir inversor.",
+"q": "Se continuar com carga abaixo da etiqueta ou passar a bypass.",
+"u": false,
+"ux": "Só após retirar o excesso."
+},
+{
+"ma": "Siemens",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "Siemens SIRIUS 3RW30/3RW40",
+"c": "Bypass overload (sobrecarga em bypass)",
+"s": "Corrente maior que 3,5 x Ie da soft-starter por mais de 60 ms em bypass, por exemplo motor bloqueado.",
+"k": [
+"Motor ou carga travada ou pesada demais.",
+"Soft-starter subdimensionada para o motor.",
+"Curto ou falta no motor ou cabo."
+],
+"v": [
+"Não fique resetando: anote ruído, travamento e cheiro de queimado e desligue o comando.",
+"Nunca anule a proteção."
+],
+"e": "O eletricista qualificado mede a tensão das fases e corrente em A, confere Ie x placa do motor e dimensionamento; ajuste só qualificado.",
+"q": "Se voltar sem causa mecânica clara ou houver aquecimento.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Yaskawa",
+"ti": "Inversor de frequência",
+"mo": "Yaskawa GA500",
+"c": "GF",
+"s": "Falha de terra (ground fault) detectada na saída ou motor.",
+"k": [
+"Isolamento do motor ou cabo danificado.",
+"Umidade na caixa de ligação do motor.",
+"Falha grave do motor."
+],
+"v": [
+"PERIGO FUGA/CHOQUE: não resete para insistir, não toque carcaça metálica descalço ou molhado e desligue o seccionador."
+],
+"e": "O eletricista qualificado, desenergizado e com espera do barramento, mede isolamento motor ou cabo e continuidade do terra; nunca anular a proteção de fuga nem medir inversor energizado.",
+"q": "Sempre antes de nova partida se a causa não for umidade externa já corrigida e seca.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Hisense",
+"ti": "Ar-condicionado split inverter",
+"mo": "Hisense Expert Pro DC Inverter AS-10/13/18/24UW4R",
+"c": "13 (Error 13)",
+"s": "Proteção de alta temperatura da linha de descarga do compressor atuou.",
+"k": [
+"Carga de refrigerante baixa.",
+"Sensor de descarga com defeito.",
+"Condensadora sem ventilação ou filtro sujo."
+],
+"v": [
+"Desligue pelo controle, confira filtro e entradas ou saídas de ar livres por fora e não insista religando.",
+"Não abra unidades."
+],
+"e": "O eletricista só mede a alimentação ou terra no quadro conforme etiqueta; refrigerante, sensor ou placa são assistência autorizada Hisense.",
+"q": "Sempre com Error 13, informando o código.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Hisense",
+"ti": "Ar-condicionado split inverter",
+"mo": "Hisense Expert Pro DC Inverter AS-10/13/18/24UW4R",
+"c": "15 (Error 15)",
+"s": "Proteção de sobrecarga térmica do compressor atuou.",
+"k": [
+"Carga de refrigerante baixa.",
+"Circuito do sensor de temperatura aberto.",
+"Superaquecimento do compressor."
+],
+"v": [
+"PERIGO SUPERAQUECIMENTO: desligue pelo controle, aguarde esfriar e não fique religando.",
+"Confira ventilação externa livre."
+],
+"e": "O eletricista só mede a alimentação ou terra no quadro conforme etiqueta; compressor, sensor ou placa são assistência autorizada Hisense.",
+"q": "Sempre com Error 15, antes de novo uso prolongado.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "APsystems",
+"ti": "Microinversor solar",
+"mo": "APsystems DS3-L/DS3 (730/880 VA)",
+"c": "LED vermelho fixo (GFDI)",
+"s": "Erro GFDI: fuga para a terra detectada no lado CC/fotovoltaico; LED fica vermelho e ECU continua reportando.",
+"k": [
+"Isolamento de módulo ou cabo CC danificado.",
+"Umidade em conector.",
+"Falha de aterramento do arranjo."
+],
+"v": [
+"PERIGO FUGA/CHOQUE: não suba no telhado, não toque cabos ou conectores e desligue o disjuntor CA do sistema solar.",
+"Nunca anule a proteção GFDI."
+],
+"e": "Eletricista ou instalador solar qualificado, com CA desligado primeiro, mede isolamento CC e continuidade do terra; nunca desconectar CC sob carga nem abrir microinversor.",
+"q": "Sempre com LED vermelho fixo/GFDI, suporte técnico APsystems ou instalador.",
+"u": false,
+"ux": "Este microinversor."
+},
+{
+"ma": "APsystems",
+"ti": "Microinversor solar",
+"mo": "APsystems DS3-L/DS3 (730/880 VA)",
+"c": "LED vermelho piscando lento (5 s)",
+"s": "Microinversor não está produzindo energia.",
+"k": [
+"Sem sol ou noite ou módulo sombreado ou sujo.",
+"Disjuntor CA do solar desligado ou desarmado.",
+"Conexão CA e CC ou microinversor com defeito."
+],
+"v": [
+"Confira de dia, pelo aplicativo ECU/EMA e o disjuntor CA identificado.",
+"Não suba no telhado nem toque cabos."
+],
+"e": "Eletricista ou instalador solar mede a tensão CA da rede no quadro e confere disjuntor ou terra; CC e microinversor só profissional qualificado, sem abrir.",
+"q": "Se piscar vermelho lento em pleno sol com disjuntor CA ligado.",
+"u": false,
+"ux": "Sem produção neste microinversor."
+},
+{
+"ma": "Mitsubishi",
+"ti": "Inversor de frequência",
+"mo": "Mitsubishi FR-D700/E700/F700/A700",
+"c": "E.OC[]",
+"s": "Sobrecorrente: corrente de saída atingiu ou passou 200% da nominal ou temperatura dos circuitos principais subiu rápido; []=1 aceleração, 2 constante, 3 desaceleração.",
+"k": [
+"Curto ou fuga na saída ou motor.",
+"Inércia ou carga excessiva ou rampas curtas demais.",
+"Motor maior que o inversor ou refrigeração insuficiente."
+],
+"v": [
+"Não fique resetando: anote o número entre colchetes, ruído, travamento ou cheiro e desligue o comando.",
+"Nunca anule a proteção."
+],
+"e": "O eletricista qualificado mede a tensão das fases e corrente em A, confere motor x inversor; desenergizado e com espera de 15 min do barramento para isolamento, sem abrir placa.",
+"q": "Se E.OC voltar sem causa mecânica clara ou houver aquecimento ou cheiro.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Mitsubishi",
+"ti": "Inversor de frequência",
+"mo": "Mitsubishi FR-D700/E700/F700/A700",
+"c": "E.OV[]",
+"s": "Sobretensão: tensão do conversor subiu demais por energia regenerativa e passou do limite; []=1 aceleração, 2 constante, 3 desaceleração.",
+"k": [
+"Tempo de desaceleração curto demais ou carga regenerativa.",
+"Sobretensão da rede.",
+"Falta unidade ou resistor de frenagem quando necessário."
+],
+"v": [
+"Anote o número entre colchetes e se acontece ao parar.",
+"Não fique resetando nem altere parâmetro sem profissional."
+],
+"e": "O eletricista qualificado mede a tensão da rede nas fases e confere desaceleração ou frenagem do projeto; ajuste só profissional, sem medir barramento CC por conta própria.",
+"q": "Se E.OV voltar com rede normal ou ao desacelerar sempre.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Danfoss",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "Danfoss VLT MCD 201/202/500",
+"c": "2 (código de disparo)",
+"s": "Sobrecarga do motor (trip por sobrecarga).",
+"k": [
+"Carga mecânica pesada ou travada.",
+"Ajuste de corrente ou proteção incompatível com o motor.",
+"Partidas frequentes aquecendo o motor."
+],
+"v": [
+"Não fique resetando: anote travamento, ruído e cheiro de queimado e desligue o comando.",
+"Nunca anule a proteção."
+],
+"e": "O eletricista qualificado mede a tensão das fases e corrente em A, confere ajuste x placa do motor; parâmetro só profissional.",
+"q": "Se o código 2 voltar sem causa mecânica clara ou houver aquecimento.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Danfoss",
+"ti": "Soft-starter (chave de partida suave)",
+"mo": "Danfoss VLT MCD 201/202/500",
+"c": "10 (código de disparo)",
+"s": "Sobretemperatura do dissipador de calor da soft-starter.",
+"k": [
+"Ventilação do painel obstruída ou ambiente quente.",
+"Partidas frequentes ou rampa longa.",
+"Soft-starter subdimensionada."
+],
+"v": [
+"PERIGO SUPERAQUECIMENTO: desligue o comando, aguarde esfriar e confira por fora se o painel está abafado.",
+"Não abra a soft-starter."
+],
+"e": "O eletricista qualificado mede a tensão, corrente em A e temperatura ou ventilação do painel, confere dimensionamento x motor; interno é assistência Danfoss.",
+"q": "Se o código 10 voltar após esfriar e com ventilação livre.",
+"u": false,
+"ux": "Até esfriar."
+},
+{
+"ma": "Nice",
+"ti": "Portão eletrônico (central)",
+"mo": "Nice CP4010F/CP4020F rev.09, alimentação 90-240 VCA",
+"c": "Fotocélula acionada (portão não fecha/reabre)",
+"s": "Com fechamento por fotocélula habilitado: algo em frente ao sensor mantém o portão aberto; se acionada fechando, o portão reabre.",
+"k": [
+"Objeto, pessoa ou vegetação na frente da fotocélula.",
+"Lente suja ou desalinhada.",
+"Fotocélula ou fiação com defeito."
+],
+"v": [
+"Retire a obstrução visível, limpe as lentes por fora e não force o fechamento.",
+"Nunca anule a fotocélula (uso obrigatório no manual)."
+],
+"e": "Eletricista ou instalador mede a alimentação da central (90-240 VCA) e saída 12 VCC/700 mA da fotocélula e sinal FTC; placa é assistência Nice.",
+"q": "Se continuar sem obstrução e com lentes limpas ou alinhadas.",
+"u": false,
+"ux": "Para fechar; só após liberar a fotocélula."
+},
+{
+"ma": "Nice",
+"ti": "Portão eletrônico (central)",
+"mo": "Nice CP4010F/CP4020F rev.09, alimentação 90-240 VCA",
+"c": "Falha de fim de curso (motor desliga no percurso)",
+"s": "Após a desaceleração, se o tempo estourar sem encontrar o fim de curso, a central entende falha de fim de curso e desliga o motor para evitar superaquecimento.",
+"k": [
+"Fim de curso magnético ou mecânico não aciona ou invertido.",
+"Percurso aprendido errado.",
+"Portão pesado ou travando antes do fim."
+],
+"v": [
+"Não fique acionando repetido: anote onde para e se há obstáculo ou trilho sujo visível.",
+"Não abra a central."
+],
+"e": "Eletricista ou instalador mede a alimentação (90-240 VCA), LEDs de fim de curso e acionamento FCA/FCF com ímã ou manual conforme manual; placa é assistência Nice.",
+"q": "Se parar sempre antes do fim sem obstáculo ou o LED de fim de curso não acender.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Midea",
+"ti": "Lavadora de roupas (top load)",
+"mo": "Midea MLTW45M4BWW",
+"c": "E1",
+"s": "Enchimento demorado demais: mais de 30 min no nível baixo, 45 min no médio ou 60 min no alto.",
+"k": [
+"Tampa aberta.",
+"Vazamento ou pouca ou sem água na entrada.",
+"Registro fechado ou pressão baixa ou filtro de entrada obstruído."
+],
+"v": [
+"Confira tampa fechada, registro de água aberto, vazamento visível e mangueira sem dobra por fora.",
+"Não abra a máquina."
+],
+"e": "O eletricista só mede a tensão ou terra na tomada conforme etiqueta; válvula de entrada, sensor ou placa são serviço Midea.",
+"q": "Se E1 voltar com tampa fechada, água normal e sem vazamento.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Samsung",
+"ti": "Geladeira (french door)",
+"mo": "Samsung RFG297HDBP/HDPN/HDRS/HDWP/XAA",
+"c": "21E (FZ FAN ERROR)",
+"s": "Motor do ventilador do freezer lido como não conectado ou parado.",
+"k": [
+"Ventilador bloqueado por gelo.",
+"Fiação ou conector do ventilador.",
+"Motor do ventilador ou placa principal."
+],
+"v": [
+"Mantenha portas fechadas, anote gelo visível e subida de temperatura.",
+"Não desmonte capa do evaporador nem entre em modo forçado."
+],
+"e": "O eletricista só mede a alimentação ou terra na tomada conforme etiqueta; ventilador ou placa e degelo interno são assistência Samsung.",
+"q": "Se 21E aparecer no autodiagnóstico ou a temperatura do freezer subir.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Samsung",
+"ti": "Geladeira (french door)",
+"mo": "Samsung RFG297HDBP/HDPN/HDRS/HDWP/XAA",
+"c": "22E (R FAN ERROR)",
+"s": "Motor do ventilador do refrigerador lido como não conectado ou parado.",
+"k": [
+"Ventilador bloqueado por gelo.",
+"Fiação ou conector do ventilador.",
+"Motor do ventilador ou placa principal."
+],
+"v": [
+"Mantenha portas fechadas, anote gelo visível e se a parte de baixo esquenta.",
+"Não desmonte a capa do evaporador."
+],
+"e": "O eletricista só mede a alimentação ou terra na tomada conforme etiqueta; ventilador ou placa e degelo interno são assistência Samsung.",
+"q": "Se 22E aparecer no autodiagnóstico ou a temperatura subir.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Brastemp",
+"ti": "Cooktop de indução",
+"mo": "Brastemp BDJ77ABBNA/BDJ77BEBNA/BDJ31AEBNA/BDJ60BEBNA 220 V",
+"c": "F0E7",
+"s": "Conexão com a rede elétrica errada, fora do diagrama de ligação do manual.",
+"k": [
+"Ligação fase-neutro/fase-fase trocada.",
+"Terra ausente ou errado.",
+"Tensão incompatível com o produto 220 V."
+],
+"v": [
+"Desligue o disjuntor e não use o cooktop.",
+"Não abra o produto nem troque fios por conta própria."
+],
+"e": "O eletricista mede a tensão do circuito (220 V fase-neutro ou fase-fase conforme diagrama), terra e conexões na caixa externa; parte interna é Rede de Serviços Brastemp.",
+"q": "Sempre com F0E7, antes de novo uso; se persistir após correção da ligação, assistência Brastemp.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Brastemp",
+"ti": "Cooktop de indução",
+"mo": "Brastemp BDJ77ABBNA/BDJ77BEBNA/BDJ31AEBNA/BDJ60BEBNA 220 V",
+"c": "F0EA",
+"s": "Painel de controle desligou por temperaturas internas muito elevadas da parte eletrônica.",
+"k": [
+"Ventilação do nicho insuficiente ou aberturas bloqueadas.",
+"Uso prolongado em potência alta.",
+"Instalação fora do especificado."
+],
+"v": [
+"PERIGO SUPERAQUECIMENTO: aguarde alguns minutos até esfriar, afaste inflamáveis e confira aberturas de ventilação livres por fora."
+],
+"e": "O eletricista confere alimentação ou terra (220 V) e ventilação ou distâncias do nicho; eletrônica interna é Rede de Serviços Brastemp.",
+"q": "Se F0EA voltar com ventilação livre e uso normal.",
+"u": false,
+"ux": "Até esfriar."
+},
+{
+"ma": "Electrolux",
+"ti": "Forno elétrico de embutir",
+"mo": "Electrolux EOC6631TOX",
+"c": "F102",
+"s": "Porta não totalmente fechada ou bloqueio da porta avariado.",
+"k": [
+"Porta mal fechada ou objeto prendendo.",
+"Bloqueio da porta com defeito.",
+"Sensor da trava não reconhece fechamento."
+],
+"v": [
+"Feche totalmente a porta, desligue no disjuntor e religue uma vez conforme manual.",
+"Não force a trava nem abra o forno."
+],
+"e": "O eletricista só mede a alimentação ou terra do circuito conforme etiqueta; trava ou placa são assistência Electrolux.",
+"q": "Se F102 voltar após fechar a porta e religar uma vez.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Vertiv",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "Vertiv Liebert GXT RT+ 1000-3000 VA/900-2700 W 110/127 V",
+"c": "43 (Excesso de carga)",
+"s": "Falha por excesso de carga: com sobrecarga na saída, o UPS é desligado automaticamente.",
+"k": [
+"Cargas acima da capacidade VA/W.",
+"Impressora laser, motor ou aquecedor na saída.",
+"UPS menor que a carga."
+],
+"v": [
+"PERIGO SOBRECARGA: retire já o não essencial da saída e só religue após reduzir a carga.",
+"Não abra o nobreak nem meça inversor ou bateria."
+],
+"e": "O eletricista soma W/VA das cargas x etiqueta e mede só tensão de entrada e corrente externa em A; interno ou bateria é assistência Vertiv.",
+"q": "Se o código 43 voltar com carga abaixo da etiqueta.",
+"u": false,
+"ux": "Só após retirar o excesso."
+},
+{
+"ma": "Vertiv",
+"ti": "Nobreak online (dupla conversão)",
+"mo": "Vertiv Liebert GXT RT+ 1000-3000 VA/900-2700 W 110/127 V",
+"c": "14 (Curto-circuito de saída do inversor)",
+"s": "Curto-circuito na saída do UPS; ele é desligado automaticamente.",
+"k": [
+"Equipamento conectado em curto.",
+"Cabo de saída danificado/em curto.",
+"Falha interna do inversor."
+],
+"v": [
+"PERIGO SOBRECARGA/CURTO: desligue e retire as cargas da saída, não religue com tudo conectado e não abra o nobreak."
+],
+"e": "Eletricista, com cargas desconectadas, confere cabos externos e mede só tensão de entrada; saída, inversor ou bateria são assistência Vertiv, nunca medir inversor.",
+"q": "Sempre com código 14, antes de religar com cargas.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Schneider",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "Schneider EVlink residencial EV230WS (HMI 8 segmentos)",
+"c": "Segmento 7 vermelho (Ground fault detected)",
+"s": "Fuga para a terra detectada durante a recarga.",
+"k": [
+"Umidade ou sujeira no conector.",
+"Fuga no cabo ou veículo.",
+"Aterramento ou proteção com defeito."
+],
+"v": [
+"PERIGO FUGA/CHOQUE: encerre a recarga, desligue o disjuntor e só desconecte ou reconecte o veículo conforme fabricante se estiver seco e sem dano visível.",
+"Nunca anule a proteção."
+],
+"e": "O eletricista qualificado mede a tensão, continuidade do terra e fuga externa no quadro; interno do wallbox ou veículo é assistência Schneider ou veículo.",
+"q": "Se o segmento 7 voltar após reconectar uma vez ou houver umidade ou dano.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Schneider",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "Schneider EVlink residencial EV230WS (HMI 8 segmentos)",
+"c": "Segmento 2 vermelho (Supply voltage error)",
+"s": "Erro de tensão de alimentação do carregador.",
+"k": [
+"Tensão L1-L2 fora de 208-240 VCA.",
+"Queda ou mau contato no circuito.",
+"Ligação errada do circuito dedicado."
+],
+"v": [
+"Encerre a recarga e desligue o disjuntor de alimentação.",
+"Não insista nem abra o wallbox."
+],
+"e": "O eletricista qualificado mede a tensão L1-L2 (208 a 240 VCA do fabricante), terra e conexões no quadro; interno é assistência Schneider.",
+"q": "Se o segmento 2 voltar com tensão medida dentro de 208-240 VCA.",
+"u": false,
+"ux": "Até a tensão normalizar."
+},
+{
+"ma": "Tesla",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "Tesla Gen 3 Wall Connector (1PNA)",
+"c": "LED vermelho 1 piscada (pausa e repete)",
+"s": "Interrupção por falta à terra: corrente por caminho inseguro, carregamento desativado.",
+"k": [
+"Dano ou água no conector, cabo ou porta do veículo.",
+"Fuga para terra.",
+"Terra ligado direto a condutor do circuito."
+],
+"v": [
+"Pare o carregamento, inspecione por fora cabo, conector ou porta do veículo e sinais de água.",
+"Não carregue se houver dano ou umidade."
+],
+"e": "O eletricista mede a alimentação ou terra no quadro conforme etiqueta e confere se terra não está ligado a condutor; não abrir o wallbox, placa é assistência Tesla.",
+"q": "Se 1 piscada voltar sem dano ou água visível, ou houver dano no cabo ou conector.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Tesla",
+"ti": "Carregador de carro elétrico (wallbox)",
+"mo": "Tesla Gen 3 Wall Connector (1PNA)",
+"c": "LED vermelho 2 piscadas (pausa e repete)",
+"s": "Falha de garantia de terra: alta resistência de aterramento detectada, carregamento desativado.",
+"k": [
+"Terra mal ligado ou frouxo.",
+"Falta ligação terra-neutro no quadro principal.",
+"Conexão frouxa em caixa ou quadro."
+],
+"v": [
+"Não carregue.",
+"Confira por fora se o disjuntor está ligado e anote as 2 piscadas.",
+"Não abra o wallbox."
+],
+"e": "O eletricista mede a tensão fase, neutro ou terra no quadro e continuidade do terra, conferindo a ligação terra-neutro do quadro principal; nunca anular a proteção de terra.",
+"q": "Se 2 piscadas persistirem com terra conferido no quadro.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "DAB",
+"ti": "Pressurizador (bomba de pressurização)",
+"mo": "DAB E.sybox",
+"c": "BL",
+"s": "Bloqueio por falta de água: a bomba parou para não trabalhar a seco.",
+"k": [
+"Caixa ou reservatório sem água.",
+"Registro fechado ou sucção obstruída.",
+"Ar na tubulação ou perda de escorva."
+],
+"v": [
+"Confira nível de água do reservatório, registro de entrada aberto e vazamento visível.",
+"Não force religamentos repetidos sem água."
+],
+"e": "O eletricista só mede a tensão ou terra da alimentação conforme etiqueta; parte hidráulica ou sensor é instalador ou assistência DAB.",
+"q": "Se BL voltar com água normal, registro aberto e sem vazamento.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "DAB",
+"ti": "Pressurizador (bomba de pressurização)",
+"mo": "DAB E.sybox",
+"c": "PB",
+"s": "Bloqueio por tensão de alimentação fora das especificações.",
+"k": [
+"Tensão da rede alta ou baixa demais.",
+"Queda de tensão no circuito.",
+"Ligação em tensão errada."
+],
+"v": [
+"Desligue no disjuntor, anote PB e se outras cargas da casa estão fracas ou fortes.",
+"Não insista religando."
+],
+"e": "O eletricista mede a tensão fase, neutro ou terra no quadro e na alimentação conforme etiqueta; inversor interno não se abre nem se mede por conta própria.",
+"q": "Se PB voltar com tensão normal medida no quadro.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Enphase",
+"ti": "Microinversor solar",
+"mo": "Enphase IQ8MC/IQ8AC/IQ8HC/IQ8X",
+"c": "LED vermelho piscando",
+"s": "Rede CA ausente ou fora das especificações: o microinversor não está injetando normalmente.",
+"k": [
+"Falta de rede ou disjuntor CA desligado.",
+"Tensão ou frequência da rede fora da faixa.",
+"Circuito CA interrompido."
+],
+"v": [
+"Confira por fora disjuntores CA ligados e se há energia na casa.",
+"Anote o LED, não suba no telhado nem toque em cabos ou conectores."
+],
+"e": "Eletricista ou instalador solar mede a tensão CA no quadro conforme projeto ou etiqueta; não abrir nem medir o microinversor, isso é instalador Enphase.",
+"q": "Se piscar vermelho com rede normal e disjuntores ligados.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Enphase",
+"ti": "Microinversor solar",
+"mo": "Enphase IQ8MC/IQ8AC/IQ8HC/IQ8X",
+"c": "LED vermelho contínuo",
+"s": "Baixa resistência CC – Desligamento: isolamento entre entradas FV e terra abaixo de ~7 kΩ, produção interrompida (fuga).",
+"k": [
+"Isolamento do módulo defeituoso.",
+"Fiação ou conector danificado.",
+"Entrada de umidade."
+],
+"v": [
+"Não toque em cabos, conectores ou módulos.",
+"Anote o LED contínuo e chame o instalador, pois há suspeita de fuga para terra."
+],
+"e": "O eletricista só mede a tensão CA no quadro; resistência de isolamento CC/módulo é instalador solar qualificado, nunca anular essa proteção.",
+"q": "Sempre com LED vermelho contínuo, informando o código ao instalador/Enphase.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "SolarEdge",
+"ti": "Inversor solar",
+"mo": "SolarEdge residencial monofásico (prefixo 2)",
+"c": "2x19",
+"s": "Arranjo FV não isolado corretamente da terra (falha de isolamento ou fuga).",
+"k": [
+"Isolamento de string ou módulo defeituoso.",
+"Cabo ou conector danificado ou com umidade.",
+"Fuga para terra na instalação FV."
+],
+"v": [
+"Não toque em cabos CC, conectores ou estrutura.",
+"Anote 2x19 e não fique religando o inversor."
+],
+"e": "O eletricista só mede a tensão CA/terra no quadro; isolamento da string é instalador FV certificado, não abrir o inversor nem anular a proteção.",
+"q": "Sempre com 2x19, para instalador certificado corrigir a string antes de reconectar.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "SolarEdge",
+"ti": "Inversor solar",
+"mo": "SolarEdge residencial monofásico (prefixo 2)",
+"c": "2x1F",
+"s": "Tensão da rede acima do limite do país configurado; inversor limita ou desconecta.",
+"k": [
+"Tensão da concessionária alta.",
+"País configurado errado.",
+"Cabo CA subdimensionado ou distância longa elevando a tensão no inversor."
+],
+"v": [
+"Anote 2x1F e o horário.",
+"Confira por fora disjuntor ligado e não altere parâmetros nem religue repetidamente."
+],
+"e": "Eletricista ou instalador mede a tensão CA no quadro e no ponto de conexão conforme projeto; ajuste de parâmetro só instalador autorizado ou concessionária.",
+"q": "Se 2x1F voltar com tensão normal ou todo dia no mesmo horário.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Bosch",
+"ti": "Lava-louças",
+"mo": "Bosch: lava-louças com autodiagnóstico",
+"c": "E24 / F24",
+"s": "Uma causa possível é bomba bloqueada; a máquina não drena corretamente.",
+"k": [
+"Objeto ou resíduo bloqueando a bomba.",
+"Filtro sujo.",
+"Mangueira de drenagem dobrada ou obstruída."
+],
+"v": [
+"Desligue, feche a torneira de entrada, confira filtro acessível e mangueira sem dobra por fora.",
+"Não abra a máquina nem force a bomba."
+],
+"e": "O eletricista só mede a tensão ou terra da tomada conforme etiqueta; bomba ou placa são assistência Bosch.",
+"q": "Se E24/F24 voltar após filtro e mangueira conferidos, com torneira fechada e máquina desligada.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Bosch",
+"ti": "Lava-louças",
+"mo": "Bosch: lava-louças com autodiagnóstico",
+"c": "Símbolo de torneira no display",
+"s": "Problema de entrada de água detectado pelo autodiagnóstico.",
+"k": [
+"Mangueira de entrada dobrada ou bloqueada.",
+"Pressão de água baixa (referência do fabricante: ~10 L/min na torneira aberta).",
+"Filtro da entrada/AquaStop obstruído."
+],
+"v": [
+"Confira torneira aberta, mangueira sem dobra por fora e pressão em outro ponto.",
+"Feche a torneira antes de mexer em filtro acessível, sem abrir a máquina."
+],
+"e": "O eletricista só mede a tensão ou terra da tomada conforme etiqueta; válvula/AquaStop ou placa são assistência Bosch, pressão baixa é encanador.",
+"q": "Se o símbolo voltar com pressão normal, mangueira livre e filtro limpo.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Toshiba",
+"ti": "Ar-condicionado split inverter",
+"mo": "Toshiba RAC-09G3CVRGR-HK inverter",
+"c": "E1",
+"s": "Erro de comunicação entre unidade interna e externa.",
+"k": [
+"Cabo de interligação interrompido ou mau contato.",
+"Unidade externa sem alimentação.",
+"Placa interna ou externa."
+],
+"v": [
+"Desligue pelo controle, confira disjuntor ligado e anote E1.",
+"Religue uma vez e não abra unidades nem mexa em cabos."
+],
+"e": "O eletricista só mede a alimentação ou terra no quadro conforme etiqueta; interligação ou placa são assistência Toshiba.",
+"q": "Se E1 voltar após religar uma vez.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Toshiba",
+"ti": "Ar-condicionado split inverter",
+"mo": "Toshiba RAC-09G3CVRGR-HK inverter",
+"c": "EC",
+"s": "Detecção de vazamento de refrigerante (gás).",
+"k": [
+"Vazamento de refrigerante na tubulação ou conexões.",
+"Carga baixa por fuga.",
+"Sensor de detecção com defeito."
+],
+"v": [
+"Desligue o aparelho, ventile o ambiente, não religue para testar e não abra unidades nem procure vazamento com chama ou ferramenta."
+],
+"e": "O eletricista só mede a alimentação ou terra no quadro conforme etiqueta; refrigerante é assistência autorizada, nunca completar gás sem achar e corrigir a fuga.",
+"q": "Sempre com EC, informando suspeita de vazamento de gás.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "APC",
+"ti": "Nobreak line-interactive",
+"mo": "APC Back-UPS RS BR1000G",
+"c": "F01 (System Fault)",
+"s": "Sobrecarga em modo bateria: carga acima do que o nobreak suporta sem rede.",
+"k": [
+"Equipamentos demais nas tomadas de bateria.",
+"Carga com pico alto.",
+"Curto ou sobrecarga na carga ligada."
+],
+"v": [
+"Desligue o nobreak, retire equipamentos não essenciais das tomadas de bateria e anote F01.",
+"Não abra o nobreak."
+],
+"e": "O eletricista mede a tensão da rede e soma a carga em W/VA conforme etiqueta; bateria ou placa interna não se abrem nem se medem por conta própria.",
+"q": "Se F01 voltar com carga reduzida dentro da etiqueta.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "APC",
+"ti": "Nobreak line-interactive",
+"mo": "APC Back-UPS RS BR1000G",
+"c": "F02 (System Fault)",
+"s": "Curto-circuito na saída em modo bateria.",
+"k": [
+"Equipamento ligado em curto.",
+"Cabo ou extensão danificado na saída.",
+"Falha interna do nobreak."
+],
+"v": [
+"Desligue o nobreak da tomada, desconecte as cargas das tomadas de bateria e não religue com as mesmas cargas.",
+"Procure dano visível em cabos."
+],
+"e": "O eletricista mede a tensão ou terra da tomada e confere as cargas desligadas; não abrir o nobreak, curto interno é assistência APC/Schneider.",
+"q": "Sempre com F02 após retirar as cargas, informando o código.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Consul",
+"ti": "Lavadora de roupas (top load)",
+"mo": "Consul CWS12AB/CWE13AB",
+"c": "F1E6",
+"s": "Sobretensão registrada pela lavadora.",
+"k": [
+"Lavadora ligada em tensão errada (127/220 V trocado).",
+"Sobretensão da rede.",
+"Placa de potência."
+],
+"v": [
+"Confira a tensão da etiqueta do cabo e desligue da tomada se estiver em tensão errada.",
+"Não religue para testar em tensão maior."
+],
+"e": "O eletricista mede a tensão da tomada e confere se é 127 ou 220 V conforme etiqueta; placa é assistência Consul.",
+"q": "Se F1E6 voltar com tensão correta medida na tomada.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Consul",
+"ti": "Lavadora de roupas (top load)",
+"mo": "Consul CWS12AB/CWE13AB",
+"c": "F8E1",
+"s": "Enchimento demorado demais.",
+"k": [
+"Torneira fechada ou pressão baixa.",
+"Mangueira de entrada dobrada ou filtro obstruído.",
+"Válvula de entrada ou mangueira do pressostato com problema."
+],
+"v": [
+"Confira torneira aberta, pressão em outro ponto, mangueira sem dobra e vazamento visível por fora.",
+"Não abra a lavadora."
+],
+"e": "O eletricista só mede a tensão ou terra da tomada conforme etiqueta; válvula, pressostato ou placa são assistência Consul.",
+"q": "Se F8E1 voltar com água e pressão normais.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Rowa",
+"ti": "Pressurizador (bomba de pressurização)",
+"mo": "Rowa com pressostato eletrônico",
+"c": "LED vermelho piscando (pressostato eletrônico)",
+"s": "Falha ao fechar os consumos: pressão máxima registrada incorretamente e pressão acima do máximo permitido.",
+"k": [
+"Registro de pressão máxima feito sem água ou com ar.",
+"Escorva incompleta.",
+"Pressão da instalação acima do ajuste."
+],
+"v": [
+"Feche os pontos de consumo, desligue da tomada por ~1 minuto conforme manual e religue uma vez.",
+"Se voltar, desligue e não force ciclos."
+],
+"e": "O eletricista só mede a tensão ou terra da alimentação conforme etiqueta; regulagem ou pressostato é instalador ou assistência Rowa.",
+"q": "Se o LED vermelho piscando voltar após desligar 1 minuto e religar uma vez.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Rowa",
+"ti": "Pressurizador (bomba de pressurização)",
+"mo": "Rowa com pressostato eletrônico",
+"c": "Falta de água (autoproteção, pressostato eletrônico)",
+"s": "Equipamento se autoprotege por falta de água e tenta de novo após 5 minutos verificando se há água.",
+"k": [
+"Reservatório sem água.",
+"Registro de entrada fechado.",
+"Sucção obstruída ou perda de escorva."
+],
+"v": [
+"Confira nível do reservatório e registro de entrada aberto.",
+"Aguarde a nova tentativa de 5 minutos sem abrir o equipamento."
+],
+"e": "O eletricista só mede a tensão ou terra da alimentação conforme etiqueta; parte hidráulica é instalador ou assistência Rowa.",
+"q": "Se não voltar a pressurizar com água normal no reservatório.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Hydra",
+"ti": "Chuveiro elétrico",
+"mo": "Hydra Smart Eletrônica/Smart Multitemperatura 127 V 5.500 W ou 220 V 6.400/7.500 W",
+"c": "Não aquece",
+"s": "Chuveiro abre água mas não aquece.",
+"k": [
+"Disjuntor desarmado ou com problema ou amperagem errada.",
+"Fases invertidas ou ligação incorreta.",
+"Pouca pressão de água.",
+"Resistência queimada."
+],
+"v": [
+"Confira posição de temperatura, pressão ou fluxo de água e se o disjuntor desarmou.",
+"Não abra o chuveiro nem religue disjuntor repetidamente se desarmar."
+],
+"e": "O eletricista mede a tensão do circuito conforme etiqueta (127 V 5.500 W disjuntor 50 A; 220 V 6.400 W 32 A; 220 V 7.500 W 40 A) e confere fiação ou terra; resistência só com energia desligada por profissional.",
+"q": "Se não aquecer com disjuntor, tensão e pressão corretos.",
+"u": false,
+"ux": ""
+},
+{
+"ma": "Hydra",
+"ti": "Chuveiro elétrico",
+"mo": "Hydra Smart Eletrônica/Smart Multitemperatura 127 V 5.500 W ou 220 V 6.400/7.500 W",
+"c": "DR desarmado",
+"s": "Disjuntor Diferencial Residual desarmou durante o uso (suspeita de fuga para terra).",
+"k": [
+"Aterramento inadequado ou fora da NBR 5410.",
+"Mais de um aparelho no mesmo circuito.",
+"Fuga de corrente no chuveiro ou instalação."
+],
+"v": [
+"Feche o registro, não use o chuveiro e não fique religando o DR.",
+"Nunca anular DR nem terra para voltar a usar."
+],
+"e": "O eletricista mede a tensão ou terra, confere circuito exclusivo, aterramento e fuga com instrumento adequado; só religar após achar e corrigir a causa.",
+"q": "Sempre que o DR desarmar de novo ao ligar o chuveiro.",
+"u": false,
+"ux": ""
 }
 ],
 "C": [
