@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json,re,html
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0051','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0052','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -305,7 +305,7 @@ pag('como-funciona/index.html','Como o Qual Fio calcula o orçamento','De onde v
 <p>A caixa da página inicial funciona sem conta. Montar circuitos e orçamentos é livre até 20/02/2027; depois será preciso ter cadastro, que é grátis. Guardar orçamento, pôr logo, clientes e agenda já pedem conta. Sem conta, o orçamento fica só no seu aparelho. Guardamos seu nome, usuário, e-mail, celular se você informar, os orçamentos que você mandar guardar, os dados e o logo da sua empresa, seus clientes e sua agenda. A senha fica embaralhada. Só você vê seus clientes no site. O administrador do site tem acesso à planilha onde tudo fica guardado. Não vendemos nem repassamos esses dados.</p>
 <p>Cadastre só o que precisa para atender o cliente, e avise a ele que você guarda esses dados.</p>
 <p>O texto da descrição é lido no seu aparelho. Ele não sai daí e não passa por inteligência artificial. Não escreva nome, endereço nem documento do cliente nele. Para apagar tudo, entre em <a href="../conta/dados/">Minha conta</a> e use Excluir conta. Isso apaga também empresa, clientes, agenda e orçamentos.</p>
-<h2>Outros sites nossos</h2><p>Fazemos também sites de estudo, currículo e direitos. Estão reunidos no <a href="https://estudaevai.com.br/">Estuda e Vai</a>.</p>
+<h2>Nosso coletivo</h2><p><a href="https://estudaevai.com.br/">Mais sites</a></p>
 <h2 id="contato">Contato</h2>
 <form id="fcont" class="form"><div><label for="cnome">Nome</label><input id="cnome" autocomplete="name" maxlength="80" required></div><div><label for="cmail">E-mail</label><input id="cmail" type="email" autocomplete="email" maxlength="80" required></div><div><label for="cmsg">Mensagem</label><textarea id="cmsg" rows="5" maxlength="2000" required></textarea></div><div class="pote" aria-hidden="true"><label for="csite">Não preencha</label><input id="csite" tabindex="-1" autocomplete="off"></div><button class="botao">Enviar</button><p class="msg" id="mcont" role="status"></p></form></div>''',(),'../')
 pag('404.html','Página não encontrada no Qual Fio','Página não encontrada','<div class="meio sec"><h1>Esta página não existe</h1><p>O endereço pode ter mudado. Volte ao início e faça seu orçamento.</p><p><a class="botao" href="./">Ir para o início</a></p></div>',(),'',False,f'<base href="{BASE}">')
