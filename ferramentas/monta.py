@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json,re,html
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0053','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0054','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -9,7 +9,7 @@ SEMOP=''.join(f'<option value="sem:{b}">{b}</option>' for b in _D[1])
 TIT='Qual Fio? Orçamento de instalação elétrica'
 DES='Descreva a instalação e receba a lista de material, com bitola, disjuntor e preço médio pesquisado no Google. Grátis para eletricistas.'
 NAV=[('Trabalhar',[('','Início'),('projeto/','Orçar'),('defeito/','Defeito'),('aparelhos/','Qual fio para cada aparelho'),('simulador/','Simulador de circuitos'),('tabelas/','Tabelas e calculadoras'),('montagens/','Montagens prontas')]),
- ('Aprender e consultar',[('erros/','Códigos de erro'),('comprar/','Comprar certo'),('manual-ferramentas/','Ferramentas: manual e manutenção'),('epi/','EPI e curso grátis'),('simbolos/','Símbolos da planta'),('quem-pode-fazer/','Quem pode fazer')]),
+ ('Aprender e consultar',[('erros/','Códigos de erro'),('conserto/','Conserto passo a passo'),('comprar/','Comprar certo'),('manual-ferramentas/','Ferramentas: manual e manutenção'),('epi/','EPI e curso grátis'),('simbolos/','Símbolos da planta'),('quem-pode-fazer/','Quem pode fazer')]),
  ('Meu negócio',[('negocio/','Meu negócio'),('documentos/','Recibo, contrato e relatório'),('preco-da-hora/','Preço da sua hora'),('mei/','MEI para eletricista')]),
  ('O site',[('busca/','Buscar no site'),('como-funciona/','Como funciona')])]
 _menu=lambda raiz:''.join(f'<li class="gr">{g}</li>'+''.join(f'<li><a href="{raiz+a or "./"}">{b}</a></li>' for a,b in l) for g,l in NAV)
