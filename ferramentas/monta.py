@@ -1,7 +1,7 @@
 """Monta as páginas. Se o domínio ou a versão mudar, troque aqui e rode: python3 ferramentas/monta.py"""
 import os,json,re,html
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SITE='https://qualfio.com.br/';BASE='/';VS,VP='0052','0009';NOME='Qual Fio?'
+SITE='https://qualfio.com.br/';BASE='/';VS,VP='0053','0009';NOME='Qual Fio?'
 import subprocess,json
 _D=json.loads(subprocess.check_output(['node','-e',"const d=require('./distribuidoras.js');console.log(JSON.stringify([Object.entries(d.FC_DIS).map(([k,v])=>[k,v.n+' ('+v.uf+')']),d.FC_SEM]))"]))
 DISOP=''.join(f'<option value="{a}">{b}</option>' for a,b in sorted(_D[0],key=lambda x:x[1]))
@@ -100,7 +100,7 @@ etapa(0,'Orçar','O painel completo, o que entra nele e o modo de instalação.'
 <form id="fmuda"><label for="muda">Mudar o projeto</label><textarea id="muda" rows="2" maxlength="600" placeholder="Exemplo: tira a fritadeira e põe mais 2 ar-condicionado de 12000 BTU"></textarea><div class="acoes"><button class="botao">Mudar</button><button type="button" class="botao claro" id="pvolta" hidden>Desfazer</button></div><p class="msg" id="mmuda" role="status"></p></form>
 <h2>O que entra no painel</h2><ol class="circ" id="plist"></ol>
 <ul class="pav" id="pav"></ul>
-<h2>Modo de instalação</h2><ol class="inst" id="pinst"></ol><p><a href="../ligar/">Ver o que vai em cada borne, circuito por circuito</a></p>''')
+<h2>Modo de instalação</h2><ol class="inst" id="pinst"></ol><p><a href="../ligar/">Ver o que vai em cada borne, circuito por circuito</a></p><p><a href="../demanda/">Ver a demanda e dividir as fases</a></p>''')
 etapa(1,'Circuitos','Monte os circuitos da instalação e veja disjuntor e cabo de cada um, pela NBR 5410.',f'''<p class="msg" id="mler" role="status"></p>
 <p id="ex">Isto é um exemplo de casa pequena. <button type="button" class="liga" id="limpa">Começar do zero</button></p>
 <ol class="circ" id="circ"></ol><datalist id="locais">{''.join(f'<option value="{l}">' for l in LOCAIS)}</datalist>
@@ -115,7 +115,7 @@ etapa(2,'Caixa de luz e entrada','Escolha a distribuidora e veja disjuntor geral
 <div><label for="k_duto">Eletroduto</label><select id="k_duto">{op(('emb','Embutido (corrugado)'),('apa','Aparente (PVC rígido)'))}</select></div>
 </div>
 <div style="margin-top:12px"><label class="ver"><input type="checkbox" id="k_quadro"> Incluir o quadro de disjuntores</label><label class="ver"><input type="checkbox" id="k_qext"> Quadro de sobrepor, por fora da parede</label><label class="ver"><input type="checkbox" id="k_padrao"> Incluir o padrão de entrada (caixa do medidor e aterramento)</label><label class="ver"><input type="checkbox" id="k_lamp"> Incluir plafon e lâmpada nos pontos de luz</label></div>
-<p id="ventr"></p><p class="alerta" id="acx" role="status"></p>
+<p id="ventr"></p><p class="nimp"><a href="../demanda/">Ver a demanda e dividir as fases</a></p><p class="alerta" id="acx" role="status"></p>
 <div class="dist" id="dist" role="status" hidden></div>
 <p class="dica" id="dica">O padrão de entrada muda conforme a distribuidora. Escolha a sua acima para ver o que ela pede.</p>''',False)
 etapa(3,'Como ligar','O que vai em cada borne, a ordem da montagem e o que nunca fazer em cada circuito.','''<p>Toque no quadro ou num circuito para abrir. Serviço em eletricidade é para profissional qualificado.</p>

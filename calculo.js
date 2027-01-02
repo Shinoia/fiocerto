@@ -63,9 +63,10 @@ function T_nome(c){return c.tipo==='mot'?'Motor trifásico':'Equipamento trifás
 function nb(b){return String(b).replace('.',',')}
 function dem(p){p/=1000;var T=[.86,.75,.66,.59,.52,.45,.4,.35,.31,.27];return p<=0?0:T[Math.min(9,Math.ceil(p)-1)]*(p>10?.24/.27:1)}
 var FE=[1,1,.84,.76,.7,.65,.6,.57,.54,.52];
+/* a: luz e tomadas; b: aparelhos; comércio liga quase tudo junto */
+function demanda(o,cs){var a=0,b=0,n=0;o.circ.forEach(function(c,i){if(/^(luz|tom|coz)$/.test(c.tipo))a+=cs[i].S;else{b+=cs[i].S;n+=c.qtd}});var com=o.uso==='com',x=n?FE[Math.min(10,n)-1]:1;return{a:a,b:b,n:n,com:com,fa:com?1:dem(a),fb:com?Math.max(.7,x):x}}
 function geral(o,cs){
- var a=0,b=0,n=0;o.circ.forEach(function(c,i){if(/^(luz|tom|coz)$/.test(c.tipo))a+=cs[i].S;else{b+=cs[i].S;n+=c.qtd}});
- var com=o.uso==='com',S=com?a+b*Math.max(.7,n?FE[Math.min(10,n)-1]:1):a*dem(a)+b*(n?FE[Math.min(10,n)-1]:1), /* comércio liga quase tudo junto */
+ var d=demanda(o,cs),a=d.a,b=d.b,n=d.n,com=d.com,S=a*d.fa+b*d.fb,
   f=+o.fases,V=o.rede==='220'?[220,380,658][f-1]:[127,220,381][f-1],I=S/V,
   maior=Math.max.apply(null,[0].concat(cs.map(function(c){return c.dj}))),nor=CAT(o.dis,o.rede,f,(a+b)/1000,S/1000,I,maior),nc=nor&&nor.c&&nor.c.dj<=125?nor.c:null,dj=+o.geral||(nc?nc.dj:0)||DJ.filter(function(d){return d>=I&&d>=maior&&d>=32})[0]||(com?[150,175,200,225,250].filter(function(d){return d>=I})[0]:0)||(com?250:125),k=0,BG=BIT.concat([70,95,120]),tab=f===3?IZ3.concat([171,207,239]):IZ2.concat([192,232,269]);
  while(k<BG.length-1&&(tab[k]<dj||BG[k]<6))k++;
@@ -135,5 +136,5 @@ function materiais(o){
  return{circ:cs,geral:ge,quadro:q,lista:lista}}
 function exemplo(){var o={rede:'127',fases:2,geral:0,quadro:true,qext:false,dr:'ger',ramal:10,padrao:false,duto:'emb',lamp:false,extra:[],circ:[]},p=function(t,x){var c=novo(t);for(var k in x)c[k]=x[k];o.circ.push(c)};
  p('luz',{qtd:8,inter:6,local:'Casa toda'});p('tom',{nome:'Tomadas da sala e quartos',local:'Sala e quartos',qtd:10,dist:14});p('coz',{qtd:4,dist:9});p('chu',{dist:12});p('ar',{nome:'Ar-condicionado',local:'Quarto',dist:15});return o}
-G.FC={BIT:BIT,DJ:DJ,TIPOS:TIPOS,novo:novo,circuito:circuito,materiais:materiais,exemplo:exemplo,nb:nb,LOCAIS:LOCAIS,tri:tri,CURTO:CURTO,etiqueta:etiqueta};G.FC_IZ={b:BIT,i2:IZ2,i3:IZ3};
+G.FC={demanda:demanda,BIT:BIT,DJ:DJ,TIPOS:TIPOS,novo:novo,circuito:circuito,materiais:materiais,exemplo:exemplo,nb:nb,LOCAIS:LOCAIS,tri:tri,CURTO:CURTO,etiqueta:etiqueta};G.FC_IZ={b:BIT,i2:IZ2,i3:IZ3};
 })(typeof window==='undefined'?module.exports:window);

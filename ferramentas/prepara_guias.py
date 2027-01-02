@@ -33,7 +33,7 @@ def mede(t):
     t=re.sub(r'(O eletricista só mede a alimentação no quadro) conforme etiqueta, em V\b',r'\1 e compara com a tensão da etiqueta',t)
     t=re.sub(r',? em V(?=[,;. ])','',t)
     return sent(t)
-VAZA={'LED vermelho pisca 1 vez e pausa':['Conte as piscadas.','Pare a recarga.','Olhe se o cabo ou o conector está danificado ou molhado, sem tocar.','Desligue o disjuntor do carregador e não religue: fuga de corrente dá choque.']}
+VAZA={'LED vermelho pisca 1 vez e pausa':['Conte as piscadas.','Pare a recarga.','Olhe se o cabo ou o conector está danificado ou molhado, sem tocar.','Reinicie a estação uma vez, como manda o manual.','Voltou a piscar: desligue o disjuntor do carregador e chame a assistência. Fuga de corrente dá choque.']}
 for r in L('ERROS')[1:N]:
     assert r[-1]=='PRONTO'
     m=re.sub(r'\s*(,? ?do manual.*|,? ?do guia.*|,? ?da (página|tabela|lista|folha).*|; ?confira.*|; código.*|\(manual .*|\(IOM.*|; outro modelo.*|, controle ARC.*|, não vale .*|, só ne.*)$','',r[3]);m=re.sub(r'\s*(,? ?do manual.*|,? ?do boletim.*|; ?confira.*|,? ?confira.*)$','',m).replace('***','').replace('**','')

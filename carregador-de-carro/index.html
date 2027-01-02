@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carregador de carro elétrico: tempo, custo, cabo e disjuntor | Qual Fio?</title>
+<meta name="description" content="Calcule o tempo de recarga, o gasto por mês, o cabo e o disjuntor do carregador e veja se a entrada da casa aguenta.">
+
+<meta name="theme-color" content="#ff7a29">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Qual Fio?"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Carregador de carro elétrico: tempo, custo, cabo e disjuntor | Qual Fio?"><meta property="og:description" content="Calcule o tempo de recarga, o gasto por mês, o cabo e o disjuntor do carregador e veja se a entrada da casa aguenta."><meta property="og:url" content="https://qualfio.com.br/carregador-de-carro/">
+<meta property="og:image" content="https://qualfio.com.br/og-qual-fio.png"><meta property="og:image:secure_url" content="https://qualfio.com.br/og-qual-fio.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Qual Fio? Orçamento de instalação elétrica">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://qualfio.com.br/carregador-de-carro/">
+<link rel="icon" href="../icones/icone.svg" type="image/svg+xml"><link rel="icon" href="../icones/icone-192.png" sizes="192x192"><link rel="apple-touch-icon" href="../icones/icone-180.png"><link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../estilo.css?v=0053">
+<script src="../kit.js?v=0053"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="meio"><a class="marca" href="../"><img src="../logo.svg" alt="" width="44" height="44">Qual Fio?</a><nav aria-label="Principal"><details class="mnav"><summary>Menu</summary><ul><li class="gr">Trabalhar</li><li><a href="../">Início</a></li><li><a href="../projeto/">Orçar</a></li><li><a href="../defeito/">Defeito</a></li><li><a href="../aparelhos/">Qual fio para cada aparelho</a></li><li><a href="../simulador/">Simulador de circuitos</a></li><li><a href="../tabelas/">Tabelas e calculadoras</a></li><li><a href="../montagens/">Montagens prontas</a></li><li class="gr">Aprender e consultar</li><li><a href="../erros/">Códigos de erro</a></li><li><a href="../comprar/">Comprar certo</a></li><li><a href="../manual-ferramentas/">Ferramentas: manual e manutenção</a></li><li><a href="../epi/">EPI e curso grátis</a></li><li><a href="../simbolos/">Símbolos da planta</a></li><li><a href="../quem-pode-fazer/">Quem pode fazer</a></li><li class="gr">Meu negócio</li><li><a href="../negocio/">Meu negócio</a></li><li><a href="../documentos/">Recibo, contrato e relatório</a></li><li><a href="../preco-da-hora/">Preço da sua hora</a></li><li><a href="../mei/">MEI para eletricista</a></li><li class="gr">O site</li><li><a href="../busca/">Buscar no site</a></li><li><a href="../como-funciona/">Como funciona</a></li></ul></details><a href="../conta/" id="lconta">Entrar</a></nav></div></header>
+<main id="conteudo">
+<div class="meio sec texto"><h1>Carregador de carro elétrico</h1>
+<form id="fcar"><h2>Recarga</h2><div class="campos"><div><label for="cw">Carregador</label><select id="cw"><option value="3700">3,7 kW (16 A)</option><option value="7400" selected>7,4 kW (32 A)</option></select></div><div><label for="cb">Bateria do carro (kWh)</label><input id="cb" inputmode="decimal" value="45"></div><div><label for="c1">De (%)</label><input id="c1" inputmode="decimal" value="20"></div><div><label for="c2">Até (%)</label><input id="c2" inputmode="decimal" value="80"></div></div><p class="msg" id="ct" role="status"></p>
+<h2>Gasto</h2><div class="campos"><div><label for="ck">Quilômetros por dia</label><input id="ck" inputmode="decimal" value="40"></div><div><label for="cc">Consumo do carro (kWh em 100 km)</label><input id="cc" inputmode="decimal" value="16"></div><div><label for="cp">Preço do kWh (R$)</label><input id="cp" inputmode="decimal" value="1,00"></div></div><p class="msg" id="cm" role="status"></p><p class="dica">A conta desconta 10% de perda na recarga. Carro com carregador interno menor que o da parede demora mais: vale o menor dos dois.</p>
+<h2>Cabo e disjuntor</h2><div class="campos"><div><label for="cd">Metros do quadro ao carregador</label><input id="cd" inputmode="decimal" value="15"></div></div><div id="cci" role="status"></div><p class="dica">Ligado em 220 V. Se o manual do carregador pedir cabo ou disjuntor maior, siga o manual.</p>
+<h2>A entrada aguenta?</h2><p id="cpro" hidden>Números tirados do seu projeto. Se ele já tem o carregador, desconte.</p><div class="campos"><div><label for="cg">Disjuntor geral (A)</label><input id="cg" inputmode="decimal" value="50"></div><div><label for="cu">Corrente da casa na hora da recarga (A)</label><input id="cu" inputmode="decimal" value="20"></div></div><div id="cen" role="status"></div></form><script type="application/json" id="dutos">{"1.5": "20 mm", "2.5": "20 mm", "4": "20 mm", "6": "20 mm", "10": "25 mm"}</script>
+<div class="acoes nimp"><a class="botao" id="app" href="../projeto/">Pôr no meu projeto</a><button type="button" class="botao claro" onclick="print()">Imprimir</button></div>
+<h2>Proteção</h2><ul><li><b>DR:</b> 30 mA, do tipo que o manual pede. Com detecção de 6 mA em corrente contínua no carregador, costuma ser tipo A. Sem ela, avalie o tipo B com um projetista.</li><li><b>DPS:</b> classe II no quadro.</li><li><b>Terra:</b> sem terra bom o carregador não funciona e acusa erro. Nunca desative esse aviso.</li><li><b>Circuito só dele:</b> sem extensão, sem adaptador e sem tomada no caminho.</li></ul>
+<h2>Em condomínio</h2><p>Leve ao síndico, antes de instalar:</p><ol><li>Modelo e potência do carregador, com o manual.</li><li>De onde sai a energia: do seu medidor ou da área comum com medição separada.</li><li>Conta de carga do prédio, feita por profissional, já prevendo outros moradores.</li><li>Projeto, ART ou TRT e o caminho do cabo pela garagem.</li><li>Regras do corpo de bombeiros do seu estado para recarga em garagem.</li></ol><p>Energia da área comum com medidor separado: valor a pagar = kWh do medidor × preço do kWh da conta do condomínio.</p>
+<p class="dica">Carregador trifásico, de 11 ou 22 kW, pede projeto. O aparelho mostra erro? Veja <a href="../erros/">códigos de erro</a>.</p></div>
+</main>
+<footer><div class="meio">
+<p>O cálculo ajuda a orçar. Projeto e execução são de profissional habilitado.</p>
+<nav aria-label="Rodapé"><a href="../">Início</a><a href="../simulador/">Simulador</a><a href="../como-funciona/">Como funciona</a><a href="../como-funciona/#dados">Seus dados</a><a href="../como-funciona/#contato">Contato</a></nav>
+<span class="versao">Si v053 - Pla v009</span>
+</div></footer>
+<nav class="atalhos" aria-label="Atalhos"><a href="../">Início</a><a href="../projeto/">Orçar</a><a href="../defeito/">Defeito</a><a href="../tabelas/">Contas</a><a href="../busca/">Buscar</a></nav>
+<script src="../config.js?v=0053"></script><script src="../comum.js?v=0053"></script><script src="../montagem.js?v=0053"></script><script src="../distribuidoras.js?v=0053"></script><script src="../calculo.js?v=0053"></script><script src="../carro.js?v=0053"></script>
+</body>
+</html>

@@ -56,12 +56,13 @@ for a,s,cs in zip(_AP,_as,_calc):
 <h2>Erro mais comum</h2><p>{_h(erro)}</p><p class="dica">Potências típicas: vale a etiqueta do seu aparelho. Se o manual pedir cabo ou disjuntor diferente, siga o manual. Conta pela NBR 5410.</p>''',('montagem.js','distribuidoras.js','calculo.js','aparelho.js'),2)
     _IX.append([f'{n}: qual fio e disjuntor',f'aparelhos/{s}/','Aparelho',kw])
 _o('aparelhos/','Qual fio e disjuntor usar em cada aparelho',f'{len(_AP)} aparelhos com cabo, disjuntor, DR e tomada prontos: chuveiro, ar-condicionado, cooktop, forno, bomba, carregador de carro e mais.','<h1>Qual fio para cada aparelho</h1><p>Escolha o aparelho. A resposta já vem pronta, e você ajusta pela distância.</p><ul class="lk duas">'+''.join(f'<li><a href="{s}/">{_h(a[0])}</a></li>' for a,s in zip(_AP,_as))+'</ul><p>Não achou? Escreva a potência na <a href="../">página inicial</a>.</p>')
+exec(open('ferramentas/paginas_contas.py').read())
 # índice da busca
 _X=json.loads(subprocess.check_output(['node','-e','''const S=require('./simulador.js').FC_SIM,E=require('./equipamentos.js').FC_FICHAS,M=require('./manual.js').FC_MAN,P=require('./epi.js').FC_EPI;console.log(JSON.stringify({S:Object.entries(S.C).map(([k,v])=>[v.t,k]),E:E.map(f=>f.t),M:M.D.map(d=>[d[0]+' '+d[2],d[6],d[1],d[5]]),P:P.E.map(e=>[e.n,e.i]),T:M.T.map(t=>[t.t,t.i])}))''']))
 for g,l in NAV:
     for a,b in l:
         if a and a!='busca/':_IX.append([b,a,'Página',''])
-_IX+=[[t,f'tabelas/{s}/','Tabela',d] for s,t,d in TABS]
+_IX+=[[t,f'tabelas/{s}/','Tabela',d] for s,t,d in TABS]+[[t,a,'Página',d] for a,t,d in FERR]
 _IX+=[[f'{m} {e["c"]}: {e["s"]}',f'erros/{_sl(m)}/#{e["id"]}','Código de erro','erro código '+e['ti']] for m,l in _EM.items() for e in l]
 _IX+=[['Comprar: '+c['n'],'comprar/#'+i,'Comprar certo','falso original selo'] for c,i in zip(_Z['C'],_ids)]
 _IX+=[[q,'comprar/#q-'+_sl(q)[:50],'Comprar certo',''] for q in _DD]+[[q,'mei/#'+_sl(q)[:50],'MEI','mei'] for q,_,_ in _mq]+[[r[0],'quem-pode-fazer/#'+_sl(r[0].split('(')[0]),'Quem pode fazer','art trt'] for r in _Z['Q']]
