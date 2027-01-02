@@ -87,16 +87,16 @@
 ],
 [
 "Filtro de reposição",
-"Cat"
+"Código VF30"
 ],
 [
 "Outras informações",
-"Pode ser usado por mais de 30 minutos sem afetar bateria de carro carregada e em boas condições. Vf30."
+"Pode ser usado por mais de 30 minutos sem afetar bateria de carro carregada e em boas condições."
 ]
 ],
 "m": [
 "Filtros reutilizáveis: limpar regularmente, lavar em água morna com sabão e secar antes de recolocar.",
-"Substituir a cada 6–9 meses e quando gastos/danificados (cat.",
+"Troque os filtros a cada 6 a 9 meses, e quando gastos ou danificados. Código VF30.",
 "Nunca usar sem os filtros."
 ],
 "c": 0,
@@ -1240,10 +1240,6 @@
 "17 kg"
 ],
 [
-"Lâmina de reposição",
-"Cat"
-],
-[
 "Outras informações",
 "A6243."
 ]
@@ -1251,7 +1247,7 @@
 "m": [
 "Retirar regularmente grama e sujeira da lâmina.",
 "No início da temporada verificar o estado da lâmina.",
-"Sem corte, afiar ou substituir (cat.",
+"Sem corte, afiar ou substituir, pelo código da lâmina no manual.",
 "Não retirar o rotor por motivo algum."
 ],
 "c": 2,
@@ -3855,7 +3851,7 @@
 "d": [
 [
 "Alimentação",
-"220 V"
+"220–240 V"
 ],
 [
 "Potência",
@@ -14944,7 +14940,7 @@
 ],
 [
 "Peso sem bateria",
-"1,1 kg"
+"1,2 kg"
 ]
 ],
 "m": [],
@@ -15065,7 +15061,7 @@
 "co": [
 [
 "Filtro hepa/microfiltro",
-"CÓDIGO:"
+"Kit FES15: 1 filtro do motor e 1 HEPA. Troque a cada 6 meses"
 ]
 ],
 "f": "https://images.colombo.com.br/produtos/918050/918050_1782741835227.pdf",
@@ -15102,7 +15098,7 @@
 "co": [
 [
 "Filtro hepa/microfiltro",
-"CÓDIGO:"
+"Kit FES15 no STK14 e STK14W; kit FES16 no STK14B e STK15. Troque a cada 6 meses"
 ]
 ],
 "f": "https://images.colombo.com.br/produtos/919551/919551_1793802325450.pdf",
@@ -23202,7 +23198,7 @@
 ],
 [
 "Gy 16VC/VCS e gy 161VCS",
-"30 L, 1600 W (800 W na GY 16VCS), 20 kPa, cabo 5 m, 7,2 kg, filtro HEPA e dreno no tanque"
+"30 L, 20 kPa, cabo 5 m, 7,2 kg, filtro HEPA e dreno no tanque. GY 16VC: 1600 W. GY 16VCS: 800 W. GY 161VCS: 1380 W"
 ],
 [
 "Ruído",
@@ -27482,7 +27478,7 @@
 ],
 [
 "Bateria",
-"28 A/h, mín. 230 CCA, caixa U1R"
+"28 Ah, mín. 230 CCA, caixa U1R"
 ],
 [
 "Torque parafuso da lâmina",
@@ -27534,7 +27530,7 @@
 ],
 [
 "Bateria",
-"28 A/h, mín. 230 CCA, caixa U1R"
+"28 Ah, mín. 230 CCA, caixa U1R"
 ],
 [
 "Torque parafuso da lâmina",
@@ -36665,20 +36661,20 @@
 "Bateria M18 18 V CC"
 ],
 [
-"Retenção por pino",
-"Modo 1 0-1.200 rpm/1.700 impactos/min"
+"Encaixe",
+"2762 e 2763: 1/2 pol. 2764: 3/4 pol. 2765: sextavado de 7/16 pol. (11 mm)"
 ],
 [
-"Anel de fricção",
-"Modo 1 0-450 rpm/450 impactos/min"
+"Modo 1 do 2762, 2764 e 2765",
+"0-1.200 rpm e 1.700 impactos/min"
 ],
 [
-"2765-059 hexagonal 11 mm (7/16 pol.)",
-"Mesmos valores do 2762-059"
+"Modo 1 do 2763",
+"0-450 rpm e 450 impactos/min"
 ],
 [
-"Outras informações",
-"2762-059 ENCAIXE 1/2 pol. Modo 2 0-1.700 rpm/2.300 impactos/min. 2763-059 ENCAIXE 1/2 pol. Modo 2 0-1.700 rpm/2.300 impactos/min. 2764-059 ENCAIXE 3/4 pol."
+"Modo 2 dos quatro",
+"0-1.700 rpm e 2.300 impactos/min"
 ]
 ],
 "m": [],
@@ -46738,11 +46734,11 @@
 ],
 [
 "1200W",
-"Reservatório 50 L · Potência 1200 W · Corrente 9,5 A/127 V e 5,5 A/220 V · Dimensões 850×490×415 mm · Peso 14,5 kg"
+"Reservatório 50 L (volume sem cabeçote e filtro) · Potência 1200 W · Corrente 9,5 A/127 V e 5,5 A/220 V · Dimensões 850×490×415 mm · Peso 14,5 kg"
 ],
 [
 "2000W",
-"Reservatório 70 L · Potência 2000 W · Corrente 16 A/127 V e 9,1 A/220 V · Dimensões 850×550×540 mm · Peso 21,0 kg (volume sem cabeçote e filtro)"
+"Reservatório 70 L (volume sem cabeçote e filtro) · Potência 2000 W · Corrente 16 A/127 V e 9,1 A/220 V · Dimensões 850×550×540 mm · Peso 21,0 kg"
 ]
 ],
 "m": [
@@ -50619,7 +50615,7 @@
 "d": [
 [
 "Alimentação",
-"127 V/220 V~60Hz"
+"Versão do Brasil: 127 V ou 220 V, 60 Hz. O manual também traz versões de outros países"
 ],
 [
 "Potência",
@@ -51054,7 +51050,7 @@
 ]
 ],
 "m": [
-"Troca de lâmina (fig.",
+"Troca de lâmina.",
 "Q-U), duas lâminas no cabeçote.",
 "Reafiar no máximo 3 mm abaixo do tamanho original.",
 "Ajustar a profundidade para cerca de 75 mm para desinstalar."
@@ -51112,7 +51108,7 @@
 ]
 ],
 "m": [
-"Troca da correia de transmissão (fig.",
+"Troca da correia de transmissão.",
 "Lâminas reversíveis, duas no tambor."
 ],
 "c": 0,
@@ -57085,7 +57081,7 @@
 "co": [
 [
 "Óleo",
-"Tipo no manual, você mesmo troca nas primeiras 20 h/1 mês e depois a cada 100 h/6 meses"
+"O manual não traz o tipo do óleo: pergunte à assistência. Troca nas primeiras 20 h ou 1 mês, depois a cada 100 h ou 6 meses"
 ],
 [
 "Filtro de ar",
@@ -57171,7 +57167,7 @@
 "co": [
 [
 "Óleo",
-"Tipo no manual, você mesmo troca nas primeiras 20 h/1 mês e depois a cada 100 h/6 meses"
+"O manual não traz o tipo do óleo: pergunte à assistência. Troca nas primeiras 20 h ou 1 mês, depois a cada 100 h ou 6 meses"
 ],
 [
 "Filtro de ar",
@@ -57257,7 +57253,7 @@
 "co": [
 [
 "Óleo",
-"Tipo no manual, você mesmo troca nas primeiras 20 h/1 mês e depois a cada 100 h/6 meses"
+"O manual não traz o tipo do óleo: pergunte à assistência. Troca nas primeiras 20 h ou 1 mês, depois a cada 100 h ou 6 meses"
 ],
 [
 "Filtro de ar",

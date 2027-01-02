@@ -220,7 +220,7 @@
 "Religar uma vez.",
 "Anotar código se voltar."
 ],
-"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se EH 00 voltar após reset de 2 minutos.",
 "u": false
 },
@@ -240,7 +240,7 @@
 "Religar uma vez.",
 "Anotar código se voltar."
 ],
-"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se voltar, ou logo após instalação ou mudança.",
 "u": false
 },
@@ -260,7 +260,7 @@
 "Religar uma vez.",
 "Anotar código se voltar."
 ],
-"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se EH 02 voltar após reset de 2 minutos.",
 "u": false
 },
@@ -281,7 +281,7 @@
 "Ver obstrução visível sem abrir.",
 "Religar uma vez."
 ],
-"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se voltar, fizer ruído ou não ventilar.",
 "u": false
 },
@@ -301,7 +301,7 @@
 "Religar uma vez.",
 "Anotar código se voltar."
 ],
-"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se EH 60 voltar após reset de 2 minutos.",
 "u": false
 },
@@ -321,7 +321,7 @@
 "Esperar, religar uma vez.",
 "Anotar código se voltar."
 ],
-"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se E101 voltar, ou logo após instalação.",
 "u": false
 },
@@ -341,7 +341,7 @@
 "Esperar, religar uma vez.",
 "Anotar código se voltar."
 ],
-"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se E121 voltar após religar uma vez.",
 "u": false
 },
@@ -362,7 +362,7 @@
 "Ver obstrução visível sem abrir.",
 "Religar uma vez."
 ],
-"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se voltar, fizer ruído ou não ventilar.",
 "u": false
 },
@@ -382,7 +382,7 @@
 "Esperar, religar uma vez.",
 "Anotar código se voltar."
 ],
-"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Se E162 voltar após religar uma vez.",
 "u": false
 },
@@ -403,7 +403,7 @@
 "Não religar.",
 "Chame um profissional."
 ],
-"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro conforme etiqueta, em V.",
+"e": "Só a assistência técnica mexe em placa, sensor ou gás. O eletricista só mede a alimentação no quadro e compara com a tensão da etiqueta.",
 "q": "Chamar assistência sempre; não usar com E554.",
 "u": false
 },
@@ -1550,7 +1550,7 @@
 "ti": "Ar-condicionado split inverter",
 "mo": "Agratto Eco Inverter EICS/EICST 9/12/18/24/30FR4",
 "c": "E0",
-"s": "Falha na comunicação entre unidade interna e externa (interna e externa).",
+"s": "Falha na comunicação entre unidade interna e externa.",
 "k": [
 "Cabo interligação solto ou invertido.",
 "Alimentação instável.",
@@ -2044,6 +2044,38 @@
 "foge": "desbitolado, alumínio cobreado, CCA, sem Inmetro, bitola comercial, 300V para circuito fixo"
 },
 {
+"n": "DR (IDR, interruptor diferencial residual)",
+"onde": "Quadro, protegendo circuitos de tomadas, banheiro, cozinha, área externa e cargas indicadas.",
+"grav": "In (A), IΔn 30/300 mA, tipo AC/A/F/B, polos 2 ou 4, tensão, norma IEC/NBR 61008, botão teste T.",
+"selo": "Não achamos portaria que obrigue o selo; exigir certificado IEC/NBR 61008 do modelo exato.",
+"tipo": "30 mA pessoas; 300 mA incêndio ou seletividade, nunca substituir 30 mA. 2 polos mono ou bifásico F+N ou F+F conforme projeto; 4 polos trifásico+N.",
+"falso": "Só escreve DR sem tipo/IΔn, sem botão teste, sem norma, corrente nominal menor que disjuntor, tipo AC para eletrônica ou inversor.",
+"teste": [
+"Desligar circuito.",
+"Ligar e apertar botão T: deve desarmar.",
+"Se não desarmar, chame um profissional, não usar."
+],
+"erro": "Confundir 40 A (carga) com 30 mA (fuga); comprar 300 mA achando que protege pessoa; esquecer disjuntor junto.",
+"se": "Fuga não é vista, choque sem desligamento, ou desarme geral sem seletividade.",
+"busca": "IDR 30mA tipo A 2 polos 40A NBR NM 61008; DR tipo F/B conforme manual",
+"foge": "DR 300mA para banheiro, tipo AC para inversor, sem tipo, sem botão teste"
+},
+{
+"n": "DPS (dispositivo de proteção contra surtos)",
+"onde": "Quadro de distribuição ou entrada, entre condutores vivos e terra; classe III perto do equipamento.",
+"grav": "Classe I/II/III, Uc (V), In (kA), Imax (kA), Up (kV), norma IEC 61643-11, indicador verde ou vermelho.",
+"selo": "Não achamos portaria que obrigue o selo; exigir certificado IEC 61643-11 do modelo exato.",
+"tipo": "Sem SPDA: classe II no quadro. Com SPDA/entrada exposta: classe I ou I+II. Classe III só complemento. Uc 175 V rede 127 V F-N; 275 V rede 220 V F-N.",
+"falso": "Sem Uc/In/Imax/Up, só kA grande no anúncio, sem indicador, Uc menor que rede, promessa contra raio direto sem SPDA.",
+"teste": [
+"Olhar indicador: verde em serviço, vermelho trocar. Sem terra ou cabo longo, não protege. Instalação: chame um profissional."
+],
+"erro": "Comprar só pelo kA, Uc 175 V em rede 220 V, um DPS só para todas fases, filtro de linha como DPS do quadro.",
+"se": "DPS queima, fica sem proteção em silêncio, surto chega aos aparelhos.",
+"busca": "DPS classe II Uc 275V In 20kA Imax 40kA Up indicador IEC 61643-11",
+"foge": "protetor raio sem Uc, sem Up, 175V para 220V, filtro linha substitui DPS"
+},
+{
 "n": "Disjuntor DIN (minidisjuntor termomagnético)",
 "onde": "Quadro DIN 35 mm, um por circuito, protegendo cabo contra sobrecarga e curto.",
 "grav": "Curva + corrente (ex. C20), tensão, polos, capacidade kA em retângulo, NBR NM 60898, fabricante ou lote.",
@@ -2102,6 +2134,21 @@
 "se": "Isolação agredida por umidade ou solo, aquecimento por seção errada, falha do alimentador inteiro.",
 "busca": "cabo potência 0,6/1kV NBR 7288 cobre seção mm² certificado; baixa fumaça NBR 13248",
 "foge": "cabo 750V enterrado direto, 1kV sem norma, alumínio como cobre, desbitolado"
+},
+{
+"n": "Cabo solar (fotovoltaico CC)",
+"onde": "Lado CC: entre módulos, módulo-string box e string box-inversor; exposto a sol e intempérie.",
+"grav": "Fabricante, seção mm², 1,8 kV CC, NBR 16612, não halogenado, classe 5, cobre estanhado, metragem.",
+"selo": "Não achamos selo obrigatório para cabo solar; exigir certificado NBR 16612 do modelo.",
+"tipo": "4 ou 6 mm² conforme corrente da string, distância e projeto; preto ou vermelho para polaridade; conector compatível MC4.",
+"falso": "Cabo flexível 750 V pintado de vermelho, sem NBR 16612, sem 1,8 kV CC, cobre nu fino, capa PVC comum.",
+"teste": [
+"Peso bruto/100 m certificado: 4 mm²=6,0 kg; 6 mm²=7,8 kg. Não testar energizado: chame um profissional."
+],
+"erro": "Usar cabo 750 V ou PP no telhado; trocar conector sem ferramenta ou crimpagem certa.",
+"se": "Capa racha no UV, arco CC que não apaga fácil, perda, incêndio no telhado.",
+"busca": "cabo solar fotovoltaico NBR 16612 1,8kV CC cobre estanhado 4mm² 6mm² certificado",
+"foge": "cabo flexível 750V para painel, PP solar, sem NBR 16612, 1kV CA só"
 },
 {
 "n": "Disjuntor caixa moldada (MCCB)",
@@ -2170,6 +2217,23 @@
 "se": "Cabo ou contato aquece, derrete e incendeia; surto grande passa sem DPS do quadro; queda de tensão no aparelho.",
 "busca": "extensão 2P+T corrente total seção cabo certificada; filtro linha DPS classe III LED 10A potência máxima",
 "foge": "régua sem limite, filtro só fusível, proteção raio total, extensão enrolada usar enrolada, sem terra"
+},
+{
+"n": "Quadro de distribuição (QDC)",
+"onde": "Recebe alimentador e distribui circuitos: geral, disjuntores, DR e DPS em trilho DIN, com identificação.",
+"grav": "Fabricante ou modelo, nº módulos DIN, corrente do barramento A, tensão, IP, embutir ou sobrepor, barras neutro e terra separadas.",
+"selo": "Não achamos portaria que obrigue o selo para quadro vazio; exigir ficha IEC 61439-3 e componentes certificados à parte.",
+"tipo": "Módulos = geral + circuitos+DR (2/4 módulos)+DPS + reserva. Barramento igual ou maior que geral ou projeto. Neutro e terra em barras separadas; DR 30mA nos circuitos exigidos.",
+"falso": "Sem nº módulos ou barramento A, uma barra só para neutro + terra, sem espaço para DR/DPS/reserva, porta que não fecha, plástico frágil ou sem IP.",
+"teste": [
+"Contar módulos necessários + reserva.",
+"Conferir barramento A e barras N/PE separadas.",
+"Montagem ou ligação: chame um profissional."
+],
+"erro": "Comprar só pelo nº de disjuntores, esquecer DR/DPS/reserva e corrente do barramento; juntar neutro e terra.",
+"se": "Quadro lotado, sem DR/DPS, aquecimento de barramento, DR não protege direito, manutenção perigosa.",
+"busca": "quadro distribuição embutir módulos DIN barramento A neutro terra separados IP40 IEC 61439-3",
+"foge": "quadro sem barramento sem avisar, barra única neutro terra, sem espaço DR, caixa qualquer"
 },
 {
 "n": "Eletroduto (conduíte)",
@@ -2266,6 +2330,21 @@
 "foge": "LED watts sem lúmens, 6500K mais forte, sem Inmetro, serve dimer sem declarar, equivalência sem lm"
 },
 {
+"n": "Fonte ou driver LED e fita LED 12/24 V",
+"onde": "Fita decorativa ou sanca, prateleira e perfil; fonte converte rede CA em 12V ou 24V CC tensão constante.",
+"grav": "Fita: V, W/m, Kelvin, IP, marca de corte. Fonte: entrada V CA, saída 12/24V CC, W e A máximos, IP, fabricante ou modelo.",
+"selo": "Não achamos selo obrigatório para fita ou fonte avulsa; luminária LED completa entra na Portaria 231/2026 com transição. Exigir dados do fabricante.",
+"tipo": "Fita e fonte mesma tensão. Fonte W igual ou maior que W/m × metros × 1,2. Trecho longo: preferir 24V. Banheiro ou externo: fita e fonte com IP adequado ao local.",
+"falso": "Sem W/m, sem tensão na fita, fonte só com W de entrada, fonte corrente constante (mA) para fita comum, IP20 vendido para área molhada.",
+"teste": [
+"Conferir polaridade +/− antes de ligar; medir saída com multímetro se souber usar; ligar trecho curto: brilho uniforme, fonte sem aquecer demais nem desligar."
+],
+"erro": "Fonte 24V em fita 12V, fonte exatamente nos watts sem margem, ligar rolo inteiro enrolado, inverter polaridade, emendar fita sem respeitar corte.",
+"se": "Fita queima em segundos na tensão maior, fonte desliga ou esquenta, ponta do trecho fica fraca, LED degrada com calor no rolo.",
+"busca": "fita LED 24V W/m 3000K IP; fonte LED tensão constante 24V W A IP; driver fita LED 12V",
+"foge": "fonte universal LED sem tensão saída, driver mA para fita, fita sem W/m, IP20 para banheiro molhado"
+},
+{
 "n": "Sensor de presença e fotocélula (relé fotoelétrico)",
 "onde": "Sensor: corredor, escada, garagem. Fotocélula: fachada, jardim, muro, poste, acende ao escurecer.",
 "grav": "Fabricante ou modelo, tensão V, carga máxima W/A separada para LED, ângulo ou alcance, ajustes tempo ou luz, IP, esquema fios.",
@@ -2339,6 +2418,60 @@
 "se": "Motor zumbe sem girar, esquenta, perde força, queima enrolamento auxiliar; partida ligado direto estoura ou vaza.",
 "busca": "capacitor permanente motor µF VAC filme IEC 60252-1; capacitor partida µF VAC IEC 60252-2",
 "foge": "capacitor µF maior mais força, eletrolítico permanente, sem VAC, capacitor polarizado eletrônico, universal qualquer motor"
+},
+{
+"n": "Bateria (chumbo estacionária ou automotiva, LiFePO4 e lítio comum)",
+"onde": "Partida de veículo; reserva solar, nobreak e telecom; tração leve somente conforme manual do equipamento.",
+"grav": "Química exata, tensão nominal e máxima de carga, Ah com regime, corrente descarga, BMS no lítio, fabricante, data, polaridade.",
+"selo": "Sim automotiva chumbo: Portaria 145/2022; selo digital Portaria 715/2026, fabricação ou importação 01/07/2027, comércio 31/07/2028. Estacionária/LiFePO4: não achamos selo obrigatório.",
+"tipo": "Automotiva: partida por segundos. Estacionária chumbo: ciclos ou flutuação. LiFePO4: 3,2 V/célula, BMS e carregador LFP. Lítio comum NMC: 3,6-3,7 V/célula, BMS/carregador próprios.",
+"falso": "Só “lítio” sem química/BMS, Ah sem regime, sem tensão máxima, carcaça estufada ou trincada, automotiva sem selo, promessa universal.",
+"teste": [
+"Conferir etiqueta ou manual.",
+"Medir tensão repouso sem curto.",
+"Comparar peso ou dimensões ficha.",
+"Estufamento ou odor: parar, não abrir, profissional."
+],
+"erro": "Automotiva em solar diário; carregador chumbo com equalização em LiFePO4; somar Ah ignorando tensão, profundidade descarga e corrente BMS.",
+"se": "Vida curta, BMS desliga carga, superaquecimento, vazamento ácido, incêndio em lítio danificado; descarte errado contamina solo ou água.",
+"busca": "bateria estacionária ciclo profundo Ah regime; LiFePO4 BMS tensão máxima carregador LFP; automotiva selo Inmetro registro",
+"foge": "bateria universal, lítio sem BMS, Ah sem regime, abrir trocar células, carregador qualquer, automotiva solar"
+},
+{
+"n": "Chuveiro elétrico (ducha instantânea)",
+"onde": "Banheiro, em circuito exclusivo do quadro, com água dentro da pressão declarada e aterramento conforme manual.",
+"grav": "Fabricante ou modelo, tensão 127 ou 220 V, potência W por posição, IP, pressão mínima ou máxima, código resistência reposição, fio terra.",
+"selo": "Não precisa, pela Portaria 148/2022: Anexo III item 25 exclui chuveiros, duchas ou torneiras IEC 60335-2-35 dessa certificação; pedir manual e norma declarada.",
+"tipo": "Tensão igual à rede; potência conforme cabo, disjuntor e distância da tabela manual. Eletrônico regula gradual; multitemperatura por posições; turbo para pressão baixa declarada.",
+"falso": "Sem tensão ou potência legível, resistência sem código, terra cortado, carcaça trincada, promessa ligar em tomada ou benjamim ou mesmo fio sempre.",
+"teste": [
+"Disjuntor desligado: conferir etiqueta x quadro.",
+"Estimar pressão altura caixa.",
+"Conferir código resistência.",
+"Instalação ou troca: profissional."
+],
+"erro": "220 V em rede 127 V ou contrário; aumentar potência sem trocar cabo ou disjuntor; benjamim, emenda frouxa, sem DR/terra.",
+"se": "Resistência queima, cabo ou emenda aquece, disjuntor desarma, choque, incêndio, banho frio ou vazão fraca.",
+"busca": "chuveiro elétrico tensão potência IP24 DR terra resistência refil código pressão mínima manual",
+"foge": "bivolt qualquer fio, liga tomada, sem terra, potência maior mesmo disjuntor, resistência universal"
+},
+{
+"n": "Multímetro digital",
+"onde": "Medir tensão, corrente, resistência e continuidade; quadro ou entrada energia somente profissional qualificado, capacitado e autorizado.",
+"grav": "CAT I, II, III ou IV com tensão, IEC 61010, tensão máxima, fusível A/mA especificado, true RMS quando houver, bornes COM/VΩ/mA/A.",
+"selo": "Não achamos portaria que obrigue o selo; exigir IEC 61010, CAT gravado corpo ou pontas e laboratório independente declarado.",
+"tipo": "CAT I eletrônica protegida; II tomadas ou aparelhos; III quadro ou instalação fixa; IV entrada ou medidor. True RMS inversor, fonte chaveada, LED. Pontas mesma CAT.",
+"falso": "CAT sem tensão, só 1000 V sem CAT, ponta sem proteção dedos, fusível comum sem interrupção declarada, sem manual especificação fusível.",
+"teste": [
+"Encostar pontas: continuidade apita.",
+"Medir pilha conhecida VDC.",
+"Conferir fusível especificado manual.",
+"Nunca validar testando quadro."
+],
+"erro": "Ponta vermelha borne A medir tensão; corrente em paralelo; resistência circuito ligado; CAT II quadro; trocar fusível por comum.",
+"se": "Curto, arco, fusível inadequado não interrompe, leitura errada concluir sem tensão, choque e dano instrumento.",
+"busca": "multímetro true RMS CAT III 600V IEC 61010 fusível alta interrupção pontas CAT III",
+"foge": "1000V sem CAT, CAT I rede elétrica, fusível vidro qualquer, ponta universal, corrente paralelo"
 }
 ],
 "D": [
@@ -2421,10 +2554,34 @@
 "Cobertura 1 kV aguenta instalação fixa severa melhor que 750 V."
 ],
 [
+"Cabo 1 kV ou 750 V dentro de casa?",
+"Circuito terminal interno em eletroduto seco.",
+"450/750 V basta; 1 kV não aumenta corrente.",
+"Quem manda na corrente é seção, instalação e disjuntor."
+],
+[
+"Qual cabo no telhado solar?",
+"Trecho é CC entre módulos ou string box ou inversor.",
+"Cabo solar NBR 16612, 1,8 kV CC, 4 ou 6 mm² por projeto.",
+"Cabo comum não tem UV nem tensão CC do arranjo."
+],
+[
 "Cabo solar 4 ou 6 mm²?",
 "Distância é longa ou corrente da string é maior.",
 "Avaliar 6 mm² no projeto; não decidir só pelo preço.",
 "Seção maior reduz queda e aquecimento no CC."
+],
+[
+"DIN ou caixa moldada no geral?",
+"Geral até 125 A e Icn/Icu do DIN, na tensão de uso, cobre o curto previsto.",
+"DIN de 80, 100 ou 125 A serve; caixa moldada acima disso ou do Icu. chame um profissional.",
+"DIN existe até 125 A; quem limita é Icn/Icu na tensão, não os 63 A da portaria."
+],
+[
+"Qual Icu do caixa moldada?",
+"Anúncio só mostra Icu em 220 V e rede é 380 V.",
+"Pedir Icu/Ics em 380 V antes de comprar.",
+"Icu cai quando tensão sobe; valor errado não protege."
 ],
 [
 "IDR ou DDR num circuito só?",
@@ -2467,6 +2624,18 @@
 "Régua é 10A e aparelhos somam mais de 1.270W/127V ou 2.200W/220V.",
 "Tirar carga ou usar circuito ou ponto adequado, não régua maior na mesma tomada.",
 "Limite é do conjunto somado, não por tomada da régua."
+],
+[
+"Quantos módulos o quadro precisa?",
+"Há geral, DR, DPS e circuitos contados.",
+"Somar módulos de todos + reserva antes de comprar.",
+"DR/DPS ocupam módulos; quadro justo fica sem reserva."
+],
+[
+"Quadro com barra única serve?",
+"Neutro e terra cairiam na mesma barra.",
+"Quadro com barras N e PE separadas; ligação chame um profissional.",
+"Neutro e terra separados preservam proteção do DR."
 ],
 [
 "Eletroduto amarelo ou laranja?",
@@ -2605,6 +2774,66 @@
 "Capacitor fica ligado enquanto motor gira.",
 "Permanente filme IEC 60252-1, nunca eletrolítico partida.",
 "Partida é segundos; ligado direto aquece, vaza ou estoura."
+],
+[
+"Qual bateria para solar ou nobreak de uso diário?",
+"Descarga dura horas e repete ciclos.",
+"Estacionária chumbo ou LiFePO4 com BMS dimensionada; nunca automotiva partida.",
+"Automotiva entrega corrente segundos e não tolera descarga profunda repetida."
+],
+[
+"Qual carregador para LiFePO4?",
+"Bateria é LiFePO4.",
+"Perfil LiFePO4, tensão ou corrente do manual, sem equalização nem flutuação contínua chumbo.",
+"Perfil errado passa tensão máxima ou força BMS desligar."
+],
+[
+"Lítio comum ou LiFePO4?",
+"Anúncio só diz “lítio”, sem química.",
+"Exigir química, V/célula, BMS e carregador; sem isso não comprar.",
+"LiFePO4 3,2V/célula; NMC 3,6-3,7V/célula: limites diferentes."
+],
+[
+"Como descartar bateria no fim da vida?",
+"Chumbo acabou ou lítio está estufado ou danificado.",
+"Não abrir, isolar polos, entregar loja ou logística reversa; lítio danificado, profissional.",
+"Chumbo ou ácido contamina; lítio danificado pode aquecer e incendiar."
+],
+[
+"Qual potência de chuveiro comprar?",
+"Escolheu modelo maior em watts.",
+"Só comprar se tensão, cabo, disjuntor e distância batem tabela manual.",
+"Potência maior pede corrente maior; circuito antigo pode aquecer."
+],
+[
+"Chuveiro para pressão baixa?",
+"Pressão fica abaixo mínima do modelo comum.",
+"Modelo turbo ou pressurizador dentro faixa declarada ou corrigir hidráulica; não aumentar watts.",
+"Sem pressão mínima, acionamento falha e resistência pode queimar."
+],
+[
+"Pode ligar chuveiro em benjamim ou tomada?",
+"Ponto não tem circuito exclusivo, terra e DR.",
+"Não instalar; providenciar circuito, terra e DR com profissional.",
+"Manual proíbe plugue ou tomada; emenda frouxa aquece e terra protege."
+],
+[
+"Qual CAT do multímetro?",
+"Mede quadro ou instalação fixa ou entrada energia.",
+"CAT III 600V no quadro, CAT IV entrada; pontas mesma categoria.",
+"Categoria cobre energia transitória do ponto, não só tensão."
+],
+[
+"Precisa true RMS e qual fusível?",
+"Mede inversor ou fonte/LED ou fusível queimou.",
+"True RMS; fusível exato alta interrupção fabricante, nunca comum qualquer.",
+"Onda distorcida engana medidor comum; fusível errado não interrompe curto."
+],
+[
+"Corrente e resistência como medir?",
+"Vai medir corrente ou resistência ou continuidade.",
+"Corrente só série circuito aberto; resistência só desligado ou descarregado.",
+"Corrente paralelo vira curto; resistência energizada lê errado e danifica."
 ]
 ],
 "M": [
@@ -2619,9 +2848,19 @@
 "LC 238/2026, art. 2º; LC 123/2006, art. 18-A"
 ],
 [
+"Abri o MEI no meio de 2027: qual limite?",
+"Limite proporcional: R$ 9.166,67 por mês, do início da atividade até dezembro; fração de mês conta mês inteiro.",
+"LC 238/2026, art. 2º, parágrafo único"
+],
+[
 "E em 2028, qual limite?",
 "A partir de 2028 o limite passa a R$ 140.000 por ano; em 2027 vale R$ 110.000, não antecipe.",
 "LC 238/2026, art. 1º (LC 123, art. 18-A, §1º)"
+],
+[
+"Qual o salário mínimo de 2027?",
+"R$ 1.743,00 por mês a partir de 1º de janeiro de 2027; é a base dos 5% de INSS do DAS.",
+"Decreto 13.219/2026, art. 1º"
 ],
 [
 "Quanto é o INSS dentro do DAS?",
@@ -2670,7 +2909,7 @@
 ],
 [
 "Nota para empresa (CNPJ)?",
-"Obrigatória: serviço se emite pela NFS-e de padrão nacional, no emissor web ou aplicativo, sem custo.",
+"Obrigatória: o serviço sai em nota NFS-e, padrão nacional, no emissor web ou aplicativo, sem custo.",
 "Res. CGSN 169/2022; LC 123, art. 26"
 ],
 [
@@ -2695,13 +2934,23 @@
 ],
 [
 "Quanto custa o empregado além do salário?",
-"3% de INSS patronal + 8% de FGTS = 11% da folha. EXEMPLO mínimo: 0,11 × R$ 1.743 = R$ 191,73/mês.",
+"3% de INSS patronal + 8% de FGTS = 11% da folha, mais férias e 13º. EXEMPLO mínimo: 0,11 × R$ 1.743 = R$ 191,73/mês.",
 "LC 123, art. 18-C, §1º, III (3%)"
 ],
 [
 "Com empregado, o que mais entra?",
 "ESocial: admissão, folha, férias e desligamento informados; sem empregado, MEI não usa eSocial.",
 "LC 123, art. 18-C, §§1º a 4º"
+],
+[
+"Empresa que contrata MEI eletricista paga INSS?",
+"Sim: empresa contratante recolhe contribuição patronal de 20% sobre o valor pago por serviço de eletricidade.",
+"LC 123, art. 18-B, §1º; Lei 8.212/1991, art. 22, III"
+],
+[
+"Esse INSS de 20% desconta do MEI?",
+"Não é desconto no pagamento do MEI: é obrigação da empresa contratante, além do valor contratado.",
+"LC 123, art. 18-B, caput"
 ],
 [
 "Passou do limite em até 20% em 2027?",
@@ -2730,7 +2979,7 @@
 "Com limite: só circuito desligado e testado; fio danificado ou dúvida, chame um profissional.",
 "Pode: executar em baixa tensão, desenergizado; não assina projeto nem laudo.",
 "Pode: executar e responder pelo serviço, na modalidade eletrotécnica.",
-"Pode: executar ou responder, se eletricista ou modalidade compatível.",
+"Pode: executar ou responder, se for engenheiro eletricista ou de modalidade compatível.",
 "Nenhum (morador ou eletricista); TRT (técnico); ART (engenheiro).",
 "NR-10, itens 10.8.1 a 10.8.4; Lei 13.639/2018, arts. 16 a 19; Lei 6.496/1977, art. 1º"
 ],
@@ -2739,7 +2988,7 @@
 "Não pode: chame um profissional; não abra nem altere quadro energizado.",
 "Com limite: executa baixa tensão conforme projeto; não assina projeto nem laudo.",
 "Com limite: projeta e dirige até 800 kVA de demanda; emite TRT.",
-"Pode: projeta, executa e responde, se modalidade compatível; emite ART.",
+"Pode: projeta, executa e responde, se a modalidade for compatível; emite ART.",
 "TRT (técnico) ou ART (engenheiro) quando assina; nenhum do eletricista sem conselho.",
 "Decreto 90.922/1985, art. 4º, §2º; Res. CFT 74/2019, arts. 3º, VI e 5º; NR-10, item 10.8"
 ],
@@ -2757,7 +3006,7 @@
 "Não pode: não assina projeto; contrate técnico ou engenheiro.",
 "Não pode: pode desenhar croqui de execução, mas não assina projeto oficial.",
 "Com limite: assina até 800 kVA de demanda, qualquer tensão; emite TRT.",
-"Pode: assina sem limite de 800 kVA, se modalidade compatível; emite ART.",
+"Pode: assina sem limite de 800 kVA, se a modalidade for compatível; emite ART.",
 "TRT (técnico) ou ART (engenheiro); projeto sem um dos dois não é oficial.",
 "Decreto 90.922/1985, art. 4º, §2º; Res. CFT 74/2019, arts. 1º, V, 3º, VI e 5º; Lei 5.194/1966, art. 7º"
 ],
@@ -2766,7 +3015,7 @@
 "Não pode: não assina laudo; contrate técnico ou engenheiro.",
 "Não pode: pode medir e relatar o achado, mas não assina laudo.",
 "Com limite: emite laudo da sua modalidade até 800 kVA; emite TRT.",
-"Pode: emite laudo se modalidade compatível; emite ART.",
+"Pode: emite laudo se a modalidade for compatível; emite ART.",
 "TRT (técnico) ou ART (engenheiro) junto do laudo.",
 "Res. CFT 74/2019, arts. 2º, VII, 3º, XIV e 5º; Lei 5.194/1966, art. 7º, c; Lei 13.639/2018, arts. 16 a 19"
 ],
@@ -2775,7 +3024,7 @@
 "Não pode: chame um profissional; não ligue inversor nem placa por conta própria.",
 "Com limite: monta e liga baixa tensão conforme projeto; não assina projeto nem homologação.",
 "Com limite: projeta e executa até 800 kVA; TRT para a distribuidora.",
-"Pode: projeta, executa e homologa, se modalidade compatível; ART.",
+"Pode: projeta, executa e homologa, se a modalidade for compatível; ART.",
 "TRT ou ART do responsável técnico para conexão na distribuidora.",
 "Res. CFT 74/2019, arts. 3º, IV, c e 5º; ANEEL Res. 1.000/2021, art. 33; Lei 6.496/1977, art. 1º"
 ],
@@ -2784,7 +3033,7 @@
 "Não pode: chame um profissional; não puxe circuito novo do quadro.",
 "Com limite: executa baixa tensão conforme manual e projeto; não assina projeto.",
 "Com limite: projeta e executa até 800 kVA; TRT se prédio ou distribuidora exigir.",
-"Pode: projeta e executa, se modalidade compatível; ART se exigida.",
+"Pode: projeta e executa, se a modalidade for compatível; ART se exigida.",
 "TRT ou ART quando condomínio, prédio ou distribuidora exigir; senão, nenhum do eletricista.",
 "Res. CFT 74/2019, arts. 3º, VI e 5º; NR-10, item 10.8; Lei 5.194/1966, art. 7º"
 ],
@@ -2793,7 +3042,7 @@
 "Não pode: chame um profissional; não ligue gerador direto na rede da casa.",
 "Com limite: liga baixa tensão com chave de transferência, conforme projeto; gás, chame um profissional.",
 "Com limite: projeta e executa até 800 kVA, inclusive grupo gerador; emite TRT.",
-"Pode: projeta e executa, se modalidade compatível; emite ART.",
+"Pode: projeta e executa, se a modalidade for compatível; emite ART.",
 "TRT (técnico) ou ART (engenheiro) quando assina projeto ou execução.",
 "Res. CFT 74/2019, arts. 3º, III, XIII e 5º; NR-10, item 10.8; Lei 5.194/1966, art. 7º"
 ],
@@ -2802,7 +3051,7 @@
 "Não pode: chame um profissional; não suba no telhado nem mexa no aterramento.",
 "Com limite: executa a instalação conforme projeto assinado; não projeta nem lauda.",
 "Com limite: projeta, instala e lauda SPDA até 800 kVA da instalação; emite TRT.",
-"Pode: projeta, instala e lauda, se modalidade compatível; emite ART.",
+"Pode: projeta, instala e lauda, se a modalidade for compatível; emite ART.",
 "TRT (técnico) ou ART (engenheiro) no projeto e no laudo.",
 "Res. CFT 74/2019, arts. 3º, XIII, XIV e 5º; Lei 5.194/1966, art. 7º, c"
 ],
@@ -2811,7 +3060,7 @@
 "Não pode: chame um profissional; área comum é do condomínio, não do morador.",
 "Com limite: manutenção em baixa tensão com autorização do síndico; não assina projeto nem laudo.",
 "Com limite: projeta e dirige até 800 kVA de demanda do prédio; emite TRT.",
-"Pode: projeta, executa e lauda, se modalidade compatível; emite ART.",
+"Pode: projeta, executa e lauda, se a modalidade for compatível; emite ART.",
 "TRT ou ART do responsável técnico; autorização escrita do síndico para executar.",
 "Res. CFT 74/2019, arts. 3º, VI e 5º; NR-10, itens 10.8.4 a 10.8.6; Lei 5.194/1966, art. 7º"
 ],
@@ -2820,7 +3069,7 @@
 "Não pode: chame um profissional; só pessoal autorizado da empresa intervém.",
 "Com limite: baixa tensão, com autorização formal da empresa e NR-10 válido; não assina projeto.",
 "Com limite: projeta e dirige até 800 kVA; acima disso, engenheiro; emite TRT.",
-"Pode: projeta, executa e responde, se modalidade compatível; emite ART.",
+"Pode: projeta, executa e responde, se a modalidade for compatível; emite ART.",
 "TRT ou ART do responsável técnico; autorização formal da empresa para quem executa.",
 "Decreto 90.922/1985, art. 4º, §2º; Res. CFT 74/2019, arts. 3º, VI, IX e 5º; NR-10, item 10.8"
 ],
@@ -2829,7 +3078,7 @@
 "Não pode: chame um profissional; nunca abra cabine nem chegue perto de barramento.",
 "Com limite: só em equipe autorizada, sob profissional habilitado, com curso SEP; nunca sozinho nem assina.",
 "Com limite: projeta e dirige até 800 kVA, qualquer tensão, com autorização NR-10; emite TRT.",
-"Pode: projeta e responde, se eletricista, com equipe autorizada NR-10; emite ART.",
+"Pode: projeta e responde, se for engenheiro eletricista, com equipe autorizada NR-10; emite ART.",
 "TRT (técnico, até 800 kVA) ou ART (engenheiro); autorização NR-10 de cada trabalhador.",
 "Res. CFT 74/2019, arts. 3º, I, II, XI e 5º, alterado pela Res. 94/2020; NR-10, itens 10.8.4 a 10.8.8"
 ]
@@ -2873,7 +3122,7 @@
 ],
 [
 "DAS do MEI",
-"Valor fixo do mês: EXEMPLO serviços de mar/2027, R$ 93,15 (aba LUNA MEI).",
+"Valor fixo do mês: EXEMPLO serviços de mar/2027, R$ 93,15.",
 "93.15",
 "Esquecer o DAS porque é pequeno."
 ],
@@ -3335,6 +3584,62 @@
 "70": "279",
 "95": "342",
 "120": "400"
+},
+"PVC 70 C|A2|cabo multipolar em eletroduto em parede isolante|2": {
+"1.5": "14",
+"2.5": "18.5",
+"4": "25",
+"6": "32",
+"10": "43",
+"16": "57",
+"25": "75",
+"35": "92",
+"50": "110",
+"70": "139",
+"95": "167",
+"120": "192"
+},
+"PVC 70 C|A2|cabo multipolar em eletroduto em parede isolante|3": {
+"1.5": "13",
+"2.5": "17.5",
+"4": "23",
+"6": "29",
+"10": "39",
+"16": "52",
+"25": "68",
+"35": "83",
+"50": "99",
+"70": "125",
+"95": "150",
+"120": "172"
+},
+"EPR/XLPE 90 C|A2|cabo multipolar em eletroduto em parede isolante|2": {
+"1.5": "18.5",
+"2.5": "25",
+"4": "33",
+"6": "42",
+"10": "57",
+"16": "76",
+"25": "99",
+"35": "121",
+"50": "145",
+"70": "183",
+"95": "220",
+"120": "253"
+},
+"EPR/XLPE 90 C|A2|cabo multipolar em eletroduto em parede isolante|3": {
+"1.5": "16.5",
+"2.5": "22",
+"4": "30",
+"6": "38",
+"10": "51",
+"16": "68",
+"25": "89",
+"35": "109",
+"50": "130",
+"70": "164",
+"95": "197",
+"120": "227"
 }
 },
 "fator": {
