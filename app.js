@@ -118,7 +118,7 @@ $('pvolta').addEventListener('click',function(){if(!antes)return;D=JSON.parse(an
 var CX=['dis','rede','fases','geral','dr','ramal','duto'],CB=['quadro','qext','padrao','lamp'];
 function ajustaCaixa(){CX.forEach(function(k){$('k_'+k).value=D.o[k]==null?'':D.o[k]});CB.forEach(function(k){$('k_'+k).checked=!!D.o[k]});avisoCaixa()}
 function avisoCaixa(){var a=[],G=R.geral;if(G.fraco)a.push('O disjuntor geral ou o cabo de entrada está pequeno: a demanda estimada é de '+G.I.toFixed(0)+' A.');if(R.quadro&&R.quadro.cheio)a.push('Passou de 72 módulos: a lista tem '+R.quadro.nq+' quadros.');
- $('ventr').textContent='Entrada calculada: disjuntor geral de '+G.dj+' A e cabo de '+nb(G.bit)+' mm².';$('acx').textContent=a.join(' ');norma()}
+ if(D.o.circ.length)$('ventr').textContent='Entrada calculada: disjuntor geral de '+G.dj+' A e cabo de '+nb(G.bit)+' mm².';else $('ventr').innerHTML='Seu projeto está vazio, então ainda não há conta da entrada. <a href="'+RAIZ+'projeto/">Montar o projeto</a>';$('acx').textContent=a.join(' ');norma()}
 /* ---------- o que a distribuidora pede ---------- */
 function norma(){var b=$('dist'),v=D.o.dis||'',n=R.geral.nor,G=R.geral,h='',F=['','uma fase','duas fases','três fases'][+D.o.fases];b.hidden=!v;$('dica').hidden=!!n;if(!v){b.innerHTML='';return}
  var V=function(x){return String(x).replace('.',',')};
@@ -256,7 +256,9 @@ campos();tudo();completa();
  $('moadd').addEventListener('change',function(){var k=this.value;if(!k)return;D.mo[k]={q:1,v:A.P[k].m};pinta();salvaLocal()});
  $('mousa').addEventListener('click',function(){D.mao=Math.round(som()*100)/100;$('mao').value=String(D.mao).replace('.',',');soma();salvaLocal();$('dmao').open=false;$('mao').focus()})})();
 if(aqui('ncli'))$('ncli').innerHTML=((le('fc_neg')||{}).clientes||[]).map(function(c){return'<option value="'+e(c.nome)+'">'}).join('');
-if(aqui('rlista')){$('texto').value=ses('fc_txt');if($('texto').value){$('perg').textContent=$('texto').value;responde()}else $('rlista').innerHTML='<li><p style="padding:14px 0;margin:0">Escreva na página inicial o que você precisa.</p></li>'}
+if(aqui('rlista')){if(/^#q=/.test(location.hash))try{ses('fc_txt',decodeURIComponent(location.hash.slice(3)).slice(0,300));history.replaceState(null,'',location.pathname)}catch(x){}$('texto').value=ses('fc_txt');if($('texto').value){$('perg').textContent=$('texto').value;responde()}else $('rlista').innerHTML='<li><p style="padding:14px 0;margin:0">Escreva na página inicial o que você precisa.</p></li>'}
+/* aparelho escolhido na página dele entra no projeto */
+if(/^#ap=/.test(location.hash)&&aqui('plist')&&FCW.pode){var ap=location.hash.slice(4).split(','),ac=FC.TIPOS[ap[0]]&&+ap[1]>=10&&+ap[1]<=25000?FC.novo(ap[0]):null;history.replaceState(null,'',location.pathname);if(ac&&D.o.circ.length<60){ac.w=+ap[1];ac.v=ap[2]==='220'?'220':'fn';ac.dist=Math.min(300,Math.max(1,+ap[3]||10));try{ac.nome=decodeURIComponent(ap[4]||'').slice(0,50)||ac.nome}catch(x){}if(D.ex||!D.o.circ.length){D=zero(D.p);if(ac.v==='220'&&+D.o.fases===1)D.o.fases=2}D.o.circ.push(ac);D.ex=false;tudo();ses('fc_msg',ac.nome+' entrou no projeto.')}}
 if((aqui('circ')||aqui('plist'))&&FCW.pode){$('mler').textContent=ses('fc_msg');ses('fc_msg','');$('novo').open=!D.o.circ.length}
 /* início: continuar ou cancelar o orçamento aberto. Cancelar pode ser desfeito até sair do site */
 function aberto(){return D.o.circ.length||(D.o.extra||[]).length}

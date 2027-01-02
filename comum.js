@@ -29,3 +29,14 @@ var ln=document.getElementById('lconta');if(ln&&S)ln.textContent=S.perfil==='USE
 /* menu do topo: marca a página atual e fecha ao tocar fora ou no Esc */
 (function(){var m=document.querySelector('.mnav');if(!m)return;[].forEach.call(m.querySelectorAll('a'),function(a){if(a.pathname===location.pathname)a.setAttribute('aria-current','page');a.addEventListener('click',function(){m.open=false})});
 document.addEventListener('click',function(ev){if(!m.contains(ev.target))m.open=false});document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();
+
+/* favoritos e páginas recentes: ficam só neste aparelho, sem conta */
+(function(){var le=function(k){try{return JSON.parse(localStorage.getItem(k)||'[]')||[]}catch(e){return[]}},gr=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+ raiz=new URL('.',document.currentScript.src).pathname,u=location.pathname.slice(raiz.length),h=document.querySelector('main h1'),fora=/^$|^(conta|admin|busca|resposta|sem-internet|404|clientes|agenda|empresa)/.test(u)||!h||document.querySelector('meta[name=robots]')&&!/^manual/.test(u),meus=document.getElementById('meus');
+if(!fora){var t=h.textContent.trim().slice(0,80),b=document.createElement('button');b.type='button';b.className='fav nimp';
+ var pinta=function(){var s=le('fc_fav').some(function(x){return x[0]===u});b.setAttribute('aria-pressed',s);b.textContent=s?'★ Favorito':'☆ Favoritar'};
+ b.onclick=function(){var l=le('fc_fav'),n=l.filter(function(x){return x[0]!==u});if(n.length===l.length)n.unshift([u,t]);gr('fc_fav',n.slice(0,40));pinta()};pinta();h.insertAdjacentElement('afterend',b);
+ gr('fc_rec',[[u,t]].concat(le('fc_rec').filter(function(x){return x[0]!==u})).slice(0,8))}
+if(meus){var lis=function(tit,l,k){if(!l.length)return;var H=document.createElement('h2'),U=document.createElement('ul'),B=document.createElement('button');H.textContent=tit;U.className='lk duas';l.forEach(function(x){if(!/^[a-z0-9\/#-]+$/.test(x[0]))return;var i=document.createElement('li'),a=document.createElement('a');a.href=raiz+x[0];a.textContent=x[1];i.appendChild(a);U.appendChild(i)});B.type='button';B.className='liga';B.textContent='Limpar';B.setAttribute('aria-label','Limpar '+tit.toLowerCase());B.onclick=function(){gr(k,[]);H.remove();U.remove();B.remove();if(!meus.childNodes.length)meus.hidden=true};meus.appendChild(H);meus.appendChild(U);meus.appendChild(B)};
+ var F=le('fc_fav');lis('Meus favoritos',F,'fc_fav');lis('Vistos há pouco',le('fc_rec').filter(function(x){return!F.some(function(y){return y[0]===x[0]})}).slice(0,meus.hasAttribute('data-curto')?4:8),'fc_rec');meus.hidden=!meus.childNodes.length}
+[].forEach.call(document.querySelectorAll('.atalhos a'),function(a){if(a.pathname===location.pathname)a.setAttribute('aria-current','page')})})();
