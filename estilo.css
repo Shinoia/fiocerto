@@ -189,3 +189,4 @@ body>*:not(.kit):not([vw]){zoom:var(--z)}
 .dupla{display:grid;gap:14px;margin-top:18px}@media(min-width:700px){.dupla{grid-template-columns:1fr 1fr}}
 .dupla a{display:block;background:var(--tinta);color:var(--papel);text-decoration:none;border-radius:6px;padding:20px}.dupla b{display:block;font:700 30px/1.1 Bar,sans-serif}.dupla span{display:block;margin-top:6px}
 #meus h2{margin-top:34px}
+.texto p,.texto li,.texto h1,.texto h2,.texto h3{overflow-wrap:anywhere}
